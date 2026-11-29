@@ -1,7 +1,7 @@
-// Run: node scripts/test-news-format.mjs   (checks that news-format.js renders posts correctly and can never emit unsafe HTML)
+// Run: node tests/test-news-format.mjs   (checks that js/news-format.js renders posts correctly and can never emit unsafe HTML)
 import fs from "node:fs";
 const mod = { exports: {} };
-new Function("module", "exports", fs.readFileSync(new URL("../news-format.js", import.meta.url), "utf8")).call({}, mod, mod.exports);
+new Function("module", "exports", fs.readFileSync(new URL("../js/news-format.js", import.meta.url), "utf8")).call({}, mod, mod.exports);
 const { render, excerpt, slide } = mod.exports;
 const BASE = "https://api.test";
 let pass = 0, fail = 0;

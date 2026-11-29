@@ -100,7 +100,7 @@
         if(!m)return;
         var chars=m.characters||[];
         // Levels from the Battle.net sign-in can be a few days old, so prefer the hourly guild roster when it knows the character.
-        return(chars.length?fetch(new URL("guild-data.json",base).href).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}):Promise.resolve({})).then(function(g){
+        return(chars.length?fetch(new URL("../guild-data.json",base).href).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}):Promise.resolve({})).then(function(g){
           var lv={};(g.roster||[]).forEach(function(x){lv[key(x.name+" "+(x.surname||""))]=x.level||0});
           var best=null;
           chars.forEach(function(x){
@@ -139,6 +139,6 @@
   var q=location.search,n=new Date(),m=n.getMonth(),dd=n.getDate();
   var season=(m===11&&dd>=21)||(m===0&&dd<=3);
   if(/xmas=off/.test(q)||!(season||/xmas=1/.test(q)))return;
-  var l=document.createElement("link");l.rel="stylesheet";l.href="christmas.css";document.head.appendChild(l);
-  var j=document.createElement("script");j.src="christmas.js";document.body.appendChild(j);
+  var l=document.createElement("link");l.rel="stylesheet";l.href="css/christmas.css";document.head.appendChild(l);
+  var j=document.createElement("script");j.src="js/christmas.js";document.body.appendChild(j);
 })();

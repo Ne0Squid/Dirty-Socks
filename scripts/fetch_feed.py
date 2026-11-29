@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Downloads the ForeverChanges patch-notes RSS feed and writes patch-notes.json.
+"""Downloads the ForeverChanges patch-notes RSS feed and writes data/patch-notes.json.
 
 Keeps the title, date, link and the feed's own short summary for each entry, plus a
 type (hotfix / build / other). Entries are remembered between runs, so history isn't
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 FEED_URL = os.environ.get("FEED_URL", "https://foreverchanges.pro/patch-notes/feed.xml")
-OUT_FILE = "patch-notes.json"
+OUT_FILE = "data/patch-notes.json"
 LINK_PREFIX = "https://foreverchanges.pro/"
 KEEP = 80
 

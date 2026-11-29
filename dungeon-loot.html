@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Dungeon Loot – Dirty Socks">
 <meta name="twitter:description" content="Level 50+ dungeon boss drops in WoW Forever, sorted by dungeon and boss.">
 <meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
-<script src="faction.js"></script>
+<script src="js/faction.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -100,7 +100,7 @@ table.loot{width:100%;border-collapse:collapse;font-size:.92rem}
 </head>
 <body>
 <nav></nav>
-<script src="nav.js"></script>
+<script src="js/nav.js"></script>
 
 <h1 class="sr">Dirty Socks</h1>
 
@@ -129,7 +129,7 @@ table.loot{width:100%;border-collapse:collapse;font-size:.92rem}
   <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
 </footer>
 
-<script src="tooltips.js"></script>
+<script src="js/tooltips.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -175,7 +175,7 @@ $("dungeons").addEventListener("click",e=>{const b=e.target.closest("[data-id]")
 $("q").addEventListener("input",draw);$("slot").addEventListener("change",draw);
 $("toggle").addEventListener("click",()=>{allOpen=!allOpen;document.querySelectorAll("#view details.boss").forEach(d=>d.open=allOpen);$("toggle").textContent=allOpen?"Collapse all":"Expand all"});
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(D.some(d=>slug(d.name)===id))pick(id,true)});
-fetch("dungeon-loot.json").then(r=>r.json()).then(j=>{
+fetch("data/dungeon-loot.json").then(r=>r.json()).then(j=>{
   const lv=s=>parseInt(s,10)||0;
   D=j.dungeons.slice().sort((a,b)=>lv(a.levels)-lv(b.levels)||a.name.localeCompare(b.name));TRASH=j.trash;
   const slots=[...new Set(D.flatMap(d=>d.bosses.flatMap(b=>b.items.map(i=>i.slot))).concat(Object.values(TRASH).flat().map(i=>i.slot)))].filter(s=>s&&s!=="Not yet discovered").sort();

@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Roster – Dirty Socks">
 <meta name="twitter:description" content="The Dirty Socks guild roster.">
 <meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
-<script src="faction.js"></script>
+<script src="js/faction.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -89,7 +89,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 </head>
 <body>
 <nav></nav>
-<script src="nav.js"></script>
+<script src="js/nav.js"></script>
 
 <h1 class="sr">Dirty Socks</h1>
 
@@ -131,10 +131,10 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 // ===== ROSTER AT A GLANCE =====
-// accounts.json groups characters that belong to the same player: { "groups": [["Squid Zero","Neo Squid"], ...] } (full names).
+// data/accounts.json groups characters that belong to the same player: { "groups": [["Squid Zero","Neo Squid"], ...] } (full names).
 // Blizzard doesn't say which characters share an account, so officers keep this list by hand.
 // Role of each class/spec. Armory specs: Feral Combat can't tell cat from bear, so it counts as Melee DPS
-// unless a character is listed under roleOverrides in accounts.json, e.g. {"Cameron Croucher":"Tank"}.
+// unless a character is listed under roleOverrides in data/accounts.json, e.g. {"Cameron Croucher":"Tank"}.
 const ROLES={
   Warrior:{Protection:"Tank",Arms:"Melee",Fury:"Melee"},
   Paladin:{Protection:"Tank",Holy:"Healer",Retribution:"Melee"},
@@ -226,7 +226,7 @@ document.getElementById("filters").addEventListener("click",e=>{const b=e.target
 document.getElementById("pager").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)showRoster(curClass,+b.dataset.p)});
 Promise.all([
   fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null),
-  fetch("accounts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+  fetch("data/accounts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))
 ]).then(([d,acc])=>{
   if(!d||!d.roster)return;
   drawGlance(d.roster,acc);

@@ -18,7 +18,7 @@ Sign-ups are stored in the worker's own database (a Durable Object). Nothing sen
    *Re-run all jobs*). The log ends with the service address: `https://dirty-socks-login.<your-name>.workers.dev`.
 5. **Tell Battle.net about it.** At <https://develop.battle.net/access/clients> open your client and add this to *Redirect URLs*:
    `https://dirty-socks-login.<your-name>.workers.dev/auth/callback`
-6. **Turn it on.** Put the service address into `auth-config.js` (`window.DS_API = "..."`). Until then `/signup` runs in demo mode.
+6. **Turn it on.** Put the service address into `js/auth-config.js` (`window.DS_API = "..."`). Until then `/signup` runs in demo mode.
 
 ## Officers
 Signed-in players see an *account ID* next to their BattleTag. Put officers' ids in `OFFICER_SUBS` in `wrangler.toml`
@@ -42,7 +42,7 @@ Every post has **its own page** at `dirtysocks.net/news/<title>` (the title turn
 **News slider** above Race to 60: the latest 5 posts as big slides (cover photo, bold title, the first ~280 characters of the message and a white **Read More** button that opens the
 post's page), with dots, arrows, swipe and arrow keys. It moves on its own every 7 seconds, stops when you hover, focus or touch it (or press the pause button) and never moves for
 people who ask for reduced motion. It hides itself while there are no posts. `/news` lists every post as a card.
-Everyone can read the news. Only **Web Admins** can post, edit or delete, on the **Post-News page** (`/post-news`, files `post-news.html` + `news-admin.js`). Web Admins get a
+Everyone can read the news. Only **Web Admins** can post, edit or delete, on the **Post-News page** (`/post-news`, files `post-news.html` + `js/news-admin.js`). Web Admins get a
 **Post news** item in the account menu (the dropdown under their name, top left); nobody else sees it, and for everyone else, signed in or not, `/post-news` shows the normal
 "page not found" screen. The page is not in the sitemap or the footer and is set to `noindex`. The home page news is read-only for everybody.
 Officers are a separate group: being an officer does not allow posting, and being a Web Admin does not give officer powers (someone can be both).
@@ -64,21 +64,21 @@ simply appear for those accounts.
   Facebook) and are listed in `sitemap.xml`. The same job also keeps the sitemap's "last changed" dates up to date. Deleted posts lose their page, edited posts are rewritten.
   **A brand-new post** does not have a page until the next build, so right after posting you can build it at once: GitHub -> Actions -> *Build news pages* -> *Run workflow* (about a minute).
   Until then `/news/<title>` still works, but through the fallback below.
-- **The fallback, and keeping built pages honest.** A post with no built page falls through to `404.html`, which loads `news-post.js`; that recognises `/news/<title>`, fetches the post from the Worker and
+- **The fallback, and keeping built pages honest.** A post with no built page falls through to `404.html`, which loads `js/news-post.js`; that recognises `/news/<title>`, fetches the post from the Worker and
   draws it in place (so it works the second you post it). Side effect: that fallback is served with status 404, so search engines skip it and link previews show the generic site card until the page is built.
-  Built pages also run `news-post.js`: it asks the Worker whether the post changed since the build and, if so, shows the new version; if the post was deleted it says so.
-  The layout of a built page is `404.html` itself and the post is drawn by `news-format.js` (`page()`), so the menu, footer and holiday theme never drift. If `404.html` is rearranged so the builder can
-  no longer find its markers, the job fails loudly (GitHub emails you) instead of writing broken pages. Tests: `node scripts/test-build-news.mjs`.
+  Built pages also run `js/news-post.js`: it asks the Worker whether the post changed since the build and, if so, shows the new version; if the post was deleted it says so.
+  The layout of a built page is `404.html` itself and the post is drawn by `js/news-format.js` (`page()`), so the menu, footer and holiday theme never drift. If `404.html` is rearranged so the builder can
+  no longer find its markers, the job fails loudly (GitHub emails you) instead of writing broken pages. Tests: `node tests/test-build-news.mjs`.
 - **Cover photo:** a separate section under the title on the Post-News page. Pick or drag in a wide photo (shrunk to at most 1920px / 800 KB), see the slide exactly as it will look on a computer
   or on a phone, and use the two sliders to choose which part stays in view (the site crops the picture to fit; the choice is saved as `fx`/`fy`, 0-100). Without a cover the slide shows the guild crest.
   A replaced or removed cover is deleted from storage. The cover is also the picture in the Discord alert (if there is none, the first picture in the text).
-- **Teaser:** the slide and the cards show the first ~280 characters of the message with the formatting marks stripped, cut at a word and ending in "…" (`excerpt()` in `news-format.js`).
+- **Teaser:** the slide and the cards show the first ~280 characters of the message with the formatting marks stripped, cut at a word and ending in "…" (`excerpt()` in `js/news-format.js`).
 
 ### Formatting and pictures
 The post form has a toolbar (bold, italic, heading, bullet and numbered lists, quote, link, divider, picture) and a Write / Preview switch. Under the hood a post is a small,
 safe Markdown: `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, `## heading`, `- list`, `1. list`, `> quote`, `---`, `[text](https://link)`, bare `https://` links and
-`![caption](img:ID)`. `news-format.js` (in the site root) turns it into HTML and escapes everything else, so a post cannot run script or load anything from another site; the same
-file renders the editor preview. `node scripts/test-news-format.mjs` checks it, including a fuzz run of hostile input. Posts written before formatting existed stay plain text.
+`![caption](img:ID)`. `js/news-format.js` turns it into HTML and escapes everything else, so a post cannot run script or load anything from another site; the same
+file renders the editor preview. `node tests/test-news-format.mjs` checks it, including a fuzz run of hostile input. Posts written before formatting existed stay plain text.
 - **Pictures:** the Picture button (or paste / drag into the box) shrinks the picture in the browser (longest side 1600px, WebP under about 780 KB; small ones and GIFs are kept as they are),
   uploads it, and adds a `![](img:ID)` line. Type a caption between the `[ ]`. The Worker accepts JPEG, PNG, WebP and GIF only, checks the real file bytes, caps a picture at 800 KB,
   a post at 12 pictures, the library at 120 pictures and an admin at 40 uploads an hour, and serves them publicly (cached for a year, no scripts possible). SVG is refused.
@@ -98,7 +98,7 @@ and a slot type that is full (for example 2 Healers in Barrow) cannot be picked.
 their sign-up, frees the slot again.
 
 The Recruitment page reads the public, read-only feed `GET /api/roster` (names and slots only, no BattleTags or notes) and
-drops each placed player into the first free row of that kind. Names pinned by hand in `raid-roster.json` still win, so clear that
+drops each placed player into the first free row of that kind. Names pinned by hand in `data/raid-roster.json` still win, so clear that
 file's entries once you place everyone from the sign-up page, otherwise a pinned name and a placed name can clash.
 If the feed cannot be reached the page simply shows the pinned names. Slot counts live in `LAYOUT` in `src/index.js` and in
 `RAIDS` in `recruitment.html`; change both together if a raid size changes.

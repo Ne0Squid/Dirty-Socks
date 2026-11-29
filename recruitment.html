@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Recruitment – Dirty Socks">
 <meta name="twitter:description" content="Join Dirty Socks, a WoW Forever raiding guild. Request a raid spot.">
 <meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
-<script src="faction.js"></script>
+<script src="js/faction.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -104,7 +104,7 @@ details.raid>summary .n{font-family:Inter,system-ui,sans-serif;font-weight:600;f
 </head>
 <body>
 <nav></nav>
-<script src="nav.js"></script>
+<script src="js/nav.js"></script>
 
 <main class="wrap">
 <h1 class="sr">Recruitment</h1>
@@ -135,7 +135,7 @@ details.raid>summary .n{font-family:Inter,system-ui,sans-serif;font-weight:600;f
   </div>
 </section>
 <script>
-// Signed in? Then there is nothing to request here: send them to the sign-up page instead. (The login keeps its session in ds-session; nav.js clears it when it ends.)
+// Signed in? Then there is nothing to request here: send them to the sign-up page instead. (The login keeps its session in ds-session; js/nav.js clears it when it ends.)
 (function(){
   function draw(){
     var on=false;try{on=!!localStorage.getItem("ds-session")}catch(e){}
@@ -160,12 +160,12 @@ details.raid>summary .n{font-family:Inter,system-ui,sans-serif;font-weight:600;f
   <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
 </footer>
 
-<script src="auth-config.js"></script>
+<script src="js/auth-config.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 // Who fills each slot comes from two places:
-//  - raid-roster.json pins a character to a slot number by hand (always wins), and
+//  - data/raid-roster.json pins a character to a slot number by hand (always wins), and
 //  - the sign-up service: officers place approved players in a slot (main / off / heal / dps / backup-by-role).
 // Everything else (class, spec) comes from the guild data. The last number in each slot row is its "cat" in the service (keep in step with LAYOUT in worker/src/index.js).
 const RAIDS=[
@@ -184,7 +184,7 @@ function draw(guild,assign,placed){
   document.getElementById("raids").innerHTML=RAIDS.map((r,ri)=>{
     const a=assign[r.id]||{},spec=[];let n=0;
     r.slots.forEach(([label,cls,count,cat])=>{for(let i=0;i<count;i++)spec.push({n:++n,label,cls,cat})});
-    // Placed players take the first free slot of their kind. Hand-pinned names (raid-roster.json) are never moved or doubled up.
+    // Placed players take the first free slot of their kind. Hand-pinned names (data/raid-roster.json) are never moved or doubled up.
     const pinned=new Set(Object.values(a).flatMap(x=>{const v=lc(x);return[v,v.split(" ")[0]]}));
     const fill={},extra=[];
     (placed[r.id]||[]).filter(p=>!pinned.has(lc(p.character))&&!pinned.has(lc(p.character).split(" ")[0])).forEach(p=>{
@@ -211,7 +211,7 @@ function draw(guild,assign,placed){
 const apiRoster=(window.DS_API?fetch(window.DS_API.replace(/\/+$/,"")+"/api/roster",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null));
 Promise.all([
   fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
-  fetch("raid-roster.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+  fetch("data/raid-roster.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
   apiRoster
 ]).then(([g,a,p])=>draw(g,a,(p&&p.raids)||{}));
 </script>

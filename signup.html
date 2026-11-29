@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Raid Sign-up – Dirty Socks">
 <meta name="twitter:description" content="Sign up for Dirty Socks raids with Battle.net.">
 <meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
-<script src="faction.js"></script>
+<script src="js/faction.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -132,7 +132,7 @@ h3.sec{font-size:1.15rem;margin:26px 0 12px}
 </head>
 <body>
 <nav></nav>
-<script src="nav.js"></script>
+<script src="js/nav.js"></script>
 <h1 class="sr">Raid Sign-up</h1>
 <main class="wrap">
 <section>
@@ -149,7 +149,7 @@ h3.sec{font-size:1.15rem;margin:26px 0 12px}
   </div>
   <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
 </footer>
-<script src="auth-config.js"></script>
+<script src="js/auth-config.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 (function(){
@@ -342,7 +342,7 @@ async function refresh(){
 }
 async function boot(){
   try{
-    const[g,a]=await Promise.all([fetch("guild-data.json").then(r=>r.json()).catch(()=>({})),fetch("accounts.json").then(r=>r.json()).catch(()=>({}))]);
+    const[g,a]=await Promise.all([fetch("guild-data.json").then(r=>r.json()).catch(()=>({})),fetch("data/accounts.json").then(r=>r.json()).catch(()=>({}))]);
     S.roster=g.roster||[];S.overrides=a.roleOverrides||{};
     S.byName={};S.roster.forEach(m=>S.byName[key(full(m))]=m);
   }catch(_){}

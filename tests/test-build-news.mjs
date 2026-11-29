@@ -1,10 +1,10 @@
-// Run: node scripts/test-build-news.mjs   (checks the nightly news-page builder: page content, safety, sitemap, and what it does when posts change or the service is down)
+// Run: node tests/test-build-news.mjs   (checks the nightly news-page builder: page content, safety, sitemap, and what it does when posts change or the service is down)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { buildPage, updateSitemap, loadFormatter, run, SITE } from "./build-news.mjs";
+import { buildPage, updateSitemap, loadFormatter, run, SITE } from "../scripts/build-news.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const F = loadFormatter(root), template = fs.readFileSync(path.join(root, "404.html"), "utf8");
@@ -24,7 +24,7 @@ ok(/<meta property="og:description" content="The raid is Thursday at 8 PM EST\./
 ok(!html.includes('content="noindex"'), "built pages can be indexed");
 ok(!html.includes('id="nlost"') && !html.includes("wandered off the map") && !html.includes("Clean-address fallback"), "the not-found screen is gone");
 ok(/<div id="npost" data-slug="raid-night" data-v="\d+"><article class="npage">/.test(html) && html.includes('<h1 class="nstitle">Raid night moved</h1>') && html.includes("<strong>Thursday</strong>"), "the post is in the page, formatted");
-ok(html.includes('<script src="news-post.js"></script>') && html.includes('<script src="nav.js"></script>') && html.includes('<footer>'), "menu, footer and scripts are kept");
+ok(html.includes('<script src="js/news-post.js"></script>') && html.includes('<script src="js/nav.js"></script>') && html.includes('<footer>'), "menu, footer and scripts are kept");
 ok(html.includes("November 27, 2026"), "dates use the guild's Eastern time (a 3 AM UTC post is the evening before)");
 ok(html.includes("Other post") && html.includes('href="/news/other"'), "More news links to the other posts");
 const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -63,8 +63,8 @@ const srv = http.createServer((req, res) => {
 });
 await new Promise((r) => srv.listen(0, r));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bn-"));
-fs.copyFileSync(path.join(root, "404.html"), path.join(tmp, "404.html")); fs.copyFileSync(path.join(root, "news-format.js"), path.join(tmp, "news-format.js"));
-fs.writeFileSync(path.join(tmp, "auth-config.js"), 'window.DS_API = "http://unused.example";'); fs.writeFileSync(path.join(tmp, "sitemap.xml"), xml);
+fs.mkdirSync(path.join(tmp, "js")); fs.copyFileSync(path.join(root, "404.html"), path.join(tmp, "404.html")); fs.copyFileSync(path.join(root, "js/news-format.js"), path.join(tmp, "js/news-format.js"));
+fs.writeFileSync(path.join(tmp, "js/auth-config.js"), 'window.DS_API = "http://unused.example";'); fs.writeFileSync(path.join(tmp, "sitemap.xml"), xml);
 const opts = { root: tmp, api: `http://127.0.0.1:${srv.address().port}` };
 const names = () => (fs.existsSync(path.join(tmp, "news")) ? fs.readdirSync(path.join(tmp, "news")).sort() : []);
 let r = await run(opts);

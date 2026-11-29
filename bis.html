@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Pre-Raid BiS – Dirty Socks">
 <meta name="twitter:description" content="Pre-raid best in slot gear lists for every class and spec in WoW Forever.">
 <meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
-<script src="faction.js"></script>
+<script src="js/faction.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -114,7 +114,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 </head>
 <body>
 <nav></nav>
-<script src="nav.js"></script>
+<script src="js/nav.js"></script>
 
 <h1 class="sr">Dirty Socks</h1>
 
@@ -138,8 +138,8 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
   <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
 </footer>
 
-<script src="auth-config.js"></script>
-<script src="tooltips.js"></script>
+<script src="js/auth-config.js"></script>
+<script src="js/tooltips.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -264,7 +264,7 @@ document.getElementById("view").addEventListener("click",e=>{
 document.getElementById("classes").addEventListener("click",e=>{const b=e.target.closest("[data-cls]");if(!b)return;const first=DATA.find(x=>x.cls===b.dataset.cls);pick(first.id)});
 document.getElementById("specs").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(DATA.some(x=>x.id===id))pick(id,true)});
-Promise.all([fetch("bis.json").then(r=>r.json()),fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([b,g])=>{
+Promise.all([fetch("data/bis.json").then(r=>r.json()),fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([b,g])=>{
   DATA=b.specs;GUILD=(g.roster||[]);
   const h=location.hash.slice(1),last=store.get("ds-bis-last");
   pick(DATA.some(x=>x.id===h)?h:DATA.some(x=>x.id===last)?last:"resto-druid",true);

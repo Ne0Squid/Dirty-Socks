@@ -2,7 +2,7 @@
 // (characters/<slug>.json). Everything is read defensively: Forever's responses are still being documented,
 // so a missing or differently shaped field just leaves that part out instead of breaking the run.
 //
-// Used by fetch-guild-data.mjs; tested by scripts/test-character-data.mjs.
+// Used by fetch-guild-data.mjs; tested by tests/test-character-data.mjs.
 
 const text = (v, n = 220) => (typeof v === "string" && v.trim() ? v.replace(/\s+/g, " ").trim().slice(0, n) : null);
 const list = (a) => (Array.isArray(a) ? a : []);

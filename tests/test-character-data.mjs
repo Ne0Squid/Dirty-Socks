@@ -1,6 +1,6 @@
 // Checks for scripts/character-data.mjs using sample payloads shaped like Blizzard's character endpoints.
-// Usage: node scripts/test-character-data.mjs
-import { parseEquipment, parseStats, parseMedia, parseProfile, parsePvp, parseReputations, mergeCharacter, finalize, fillIcons } from "./character-data.mjs";
+// Usage: node tests/test-character-data.mjs
+import { parseEquipment, parseStats, parseMedia, parseProfile, parsePvp, parseReputations, mergeCharacter, finalize, fillIcons } from "../scripts/character-data.mjs";
 let bad = 0;
 const ok = (c, n, x = "") => { console.log((c ? "  ok   " : " FAIL ") + n + (c ? "" : "  " + JSON.stringify(x))); if (!c) bad++; };
 

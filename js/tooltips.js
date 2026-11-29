@@ -1,5 +1,5 @@
 // Shared item tooltips: any element with data-tip="Item name" shows a WoW-style box on hover (tap on touch screens).
-// Data comes from item-stats.json. Call DSTips.ready(cb) to redraw once the data has loaded.
+// Data comes from data/item-stats.json. Call DSTips.ready(cb) to redraw once the data has loaded.
 (function () {
   const css = `.tip{position:fixed;z-index:80;max-width:min(340px,calc(100vw - 24px));background:#0b0d14;border:1px solid #3a3f52;border-radius:6px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.6);font-size:.85rem;line-height:1.45;pointer-events:none;color:#f2f2f2;font-weight:400;text-align:left;text-transform:none;letter-spacing:0}
 .tip[hidden]{display:none}.tip .tn{font-weight:700;font-size:.95rem;margin-bottom:2px}
@@ -38,16 +38,16 @@ a[data-wowhead]{color:#c9a8ff;text-decoration:underline dotted rgba(255,255,255,
     window.whTooltips = { colorLinks: true, iconizeLinks: false, renameLinks: false };
     const s = document.createElement("script"); s.src = "https://wow.zamimg.com/js/tooltips.js"; s.async = true; document.head.appendChild(s);
   }
-  // Wowhead's own tooltip is preferred whenever we know the item ID (from item-ids.json or item-stats.json).
+  // Wowhead's own tooltip is preferred whenever we know the item ID (from data/item-ids.json or data/item-stats.json).
   const wh = n => ids[key(n)] || (items[n] && items[n].id);
-  fetch("item-ids.json").then(r => r.ok ? r.json() : null).then(j => { if (j) { Object.entries(j).forEach(([k, v]) => ids[key(k)] = v); waiting.forEach(f => f()); } }).catch(() => {});
-  fetch("item-stats.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { items = j.items; waiting.forEach(f => f()); } }).catch(() => {});
+  fetch("data/item-ids.json").then(r => r.ok ? r.json() : null).then(j => { if (j) { Object.entries(j).forEach(([k, v]) => ids[key(k)] = v); waiting.forEach(f => f()); } }).catch(() => {});
+  fetch("data/item-stats.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.items) { items = j.items; waiting.forEach(f => f()); } }).catch(() => {});
   window.DSTips = {
     has: n => !!items[n],
     q: n => items[n] ? items[n].q : 1,
     ready: f => { waiting.push(f); if (Object.keys(items).length) f(); },
     // Wrap every item name inside a longer line ("A / B", "A (Horde: B)", "Name (where it drops)").
-    // An optional item id (from bis.json) wins over the name lookup: every class has its own "Royal Seal of Eldre'Thalas", for example.
+    // An optional item id (from data/bis.json) wins over the name lookup: every class has its own "Royal Seal of Eldre'Thalas", for example.
     line: (str, id) => {
       let paren = false, horde = false, first = true;
       return String(str).split(/( \/ |\(Horde: |\(|\))/).map(t => {

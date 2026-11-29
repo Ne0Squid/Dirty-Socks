@@ -5,7 +5,7 @@
 // What it does:   reads the posts from the login service (public feed, no password)  ->  writes news/<slug>.html for each one
 //                 (edited posts are rewritten, deleted posts are removed)  ->  keeps the post entries in sitemap.xml up to date.
 // The page layout comes from 404.html (so the menu, footer and holiday theme can never drift) and the post itself is drawn by
-// news-format.js, the same code the browser uses.  If the service cannot be reached, nothing is changed.
+// js/news-format.js, the same code the browser uses.  If the service cannot be reached, nothing is changed.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -18,7 +18,7 @@ const IMG_TOKEN = /!\[[^\]\n]*\]\(img:([a-z0-9]{6,40})\)/;
 
 export function loadFormatter(root) {
   const mod = { exports: {} };
-  new Function("module", "exports", fs.readFileSync(path.join(root, "news-format.js"), "utf8")).call({}, mod, mod.exports);
+  new Function("module", "exports", fs.readFileSync(path.join(root, "js/news-format.js"), "utf8")).call({}, mod, mod.exports);
   return mod.exports;
 }
 
@@ -61,11 +61,11 @@ export function buildPage(template, post, others, ctx) {
   swap(/<meta property="og:type" content="website">/, '<meta property="og:type" content="article">', "og:type");
   swap(/[ \t]*<meta property="og:image(:width|:height)?" content="[^"]*">\n?/g, "", "og:image tags");
   swap(/[ \t]*<meta name="twitter:image" content="[^"]*">\n?/, "", "twitter:image");
-  swap(/<script src="faction\.js"><\/script>/, `<!-- Built from a news post by scripts/build-news.mjs every night. Edit the post on Post News, not this file. -->\n${head}\n<script src="faction.js"></script>`, "the faction.js script");
+  swap(/<script src="js\/faction\.js"><\/script>/, `<!-- Built from a news post by scripts/build-news.mjs every night. Edit the post on Post News, not this file. -->\n${head}\n<script src="js/faction.js"></script>`, "the faction.js script");
   swap(/<script>\s*\/\* Clean-address fallback[\s\S]*?<\/script>\s*/, "", "the clean-address script");
   const article = F.page(post, others, { api });
   swap(/<section class="lost" id="nlost">[\s\S]*?<\/section>/, `<div id="npost" data-slug="${e(post.slug)}" data-v="${e(post.edited || post.at)}">${article}</div>`, "the not-found section");
-  if (!html.includes('<script src="news-post.js"></script>')) throw new Error("404.html no longer loads news-post.js");
+  if (!html.includes('<script src="js/news-post.js"></script>')) throw new Error("404.html no longer loads js/news-post.js");
   return html;
 }
 
@@ -83,9 +83,9 @@ export function updateSitemap(xml, posts, lastmodFor = () => null) {
 
 export async function run(opts = {}) {
   const root = opts.root || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const cfg = fs.readFileSync(path.join(root, "auth-config.js"), "utf8").match(/DS_API\s*=\s*"([^"]+)"/);
+  const cfg = fs.readFileSync(path.join(root, "js/auth-config.js"), "utf8").match(/DS_API\s*=\s*"([^"]+)"/);
   const api = String(opts.api || process.env.NEWS_API || (cfg && cfg[1]) || "").replace(/\/+$/, "");
-  if (!api) throw new Error("No login-service address (set NEWS_API or DS_API in auth-config.js)");
+  if (!api) throw new Error("No login-service address (set NEWS_API or DS_API in js/auth-config.js)");
   const F = loadFormatter(root), dir = path.join(root, "news");
   const getJson = async (p) => { const r = await fetch(api + p, { headers: { Accept: "application/json" } }); return r.status === 404 ? "gone" : r.ok ? r.json() : null; };
 

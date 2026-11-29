@@ -1,4 +1,4 @@
-// Builds item-stats.json (tooltip data) for every item in dungeon-loot.json, using Endgame Tools' WoW Forever item pages.
+// Builds data/item-stats.json (tooltip data) for every item in data/dungeon-loot.json, using Endgame Tools' WoW Forever item pages.
 // Usage: node scripts/fetch-item-stats.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36" };
@@ -9,8 +9,8 @@ const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) =>
 const decode = s => s.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const get = async u => { for (let n = 0; n < 3; n++) { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.text(); } catch {} await new Promise(r => setTimeout(r, 800)); } return null; };
 
-const j = JSON.parse(readFileSync("dungeon-loot.json", "utf8"));
-const bis = JSON.parse(readFileSync("bis.json", "utf8"));
+const j = JSON.parse(readFileSync("data/dungeon-loot.json", "utf8"));
+const bis = JSON.parse(readFileSync("data/bis.json", "utf8"));
 // BiS entries can read "A / B" or "A (Horde: B)" or "Name (where it drops)"; pull out just the item names.
 function itemNames(str) {
   const out = []; let paren = false, horde = false;
@@ -26,12 +26,12 @@ const indexRaw = await get(`${BASE}/search.json`);
 if (!indexRaw) { console.error("Item index unavailable; keeping existing data."); process.exit(0); }
 const indexJson = JSON.parse(indexRaw);
 const build = indexJson.build;
-let prev = null; try { prev = JSON.parse(readFileSync("item-stats.json", "utf8")); } catch {}
+let prev = null; try { prev = JSON.parse(readFileSync("data/item-stats.json", "utf8")); } catch {}
 const force = process.env.FORCE === "1";
 const sameItems = prev && Object.keys(prev.items).concat(prev.missing || []).length === names.length;
 if (!force && prev && prev.build === build && sameItems) { console.log(`Build ${build} unchanged; nothing to do.`); process.exit(0); }
 // Manual overrides: item name -> item ID (for items whose names don't match the database, e.g. tier 0.5 sets).
-let manual = {}; try { manual = Object.fromEntries(Object.entries(JSON.parse(readFileSync("item-ids.json", "utf8"))).map(([k, v]) => [norm(k), v])); } catch {}
+let manual = {}; try { manual = Object.fromEntries(Object.entries(JSON.parse(readFileSync("data/item-ids.json", "utf8"))).map(([k, v]) => [norm(k), v])); } catch {}
 const idx = indexJson.rows.map(r => ({ id: r[0], name: r[1], k: norm(r[1]) }));
 const byK = new Map(); idx.forEach(r => { if (!byK.has(r.k)) byK.set(r.k, r); });
 const out = {}, unmatched = [];
@@ -62,5 +62,5 @@ let k = 0, fail = 0;
 await Promise.all(Array.from({ length: 6 }, async () => { while (k < jobs.length) { const { n, r } = jobs[k++]; const html = await get(`${BASE}/${r.id}`); const p = html && parse(html); if (p) out[n] = { id: r.id, ...(r.name !== n ? { as: r.name } : {}), ...p }; else { fail++; unmatched.push(n); } } }));
 if (prev && Object.keys(out).length < Object.keys(prev.items).length * 0.9) { console.error(`Only ${Object.keys(out).length} items fetched (had ${Object.keys(prev.items).length}); keeping existing data.`); process.exit(0); }
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
-writeFileSync("item-stats.json", JSON.stringify({ source: "endgametools.com", build, fetched: new Date().toISOString().slice(0, 10), items: sorted, missing: unmatched.sort() }, null, 0));
+writeFileSync("data/item-stats.json", JSON.stringify({ source: "endgametools.com", build, fetched: new Date().toISOString().slice(0, 10), items: sorted, missing: unmatched.sort() }, null, 0));
 console.log(`items ${Object.keys(out).length}/${names.length}, missing ${unmatched.length}`, unmatched);
