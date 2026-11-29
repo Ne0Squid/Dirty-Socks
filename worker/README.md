@@ -39,7 +39,7 @@ If Discord is down or the address is wrong the sign-up itself is unaffected. To 
 
 ## News (Web Admins post, everyone reads)
 Every post has **its own page** at `dirtysocks.net/news/<title>` (the title turned into a web address: `Raid night: moved!` becomes `/news/raid-night-moved`), and the home page has a
-**News slider** above Race to 60: the latest 5 posts as big slides (cover photo, bold title, the first ~280 characters of the message and a white **Read More** button that opens the
+**News slider** at the top of the home page, under the welcome banner: the latest 5 posts as big slides (cover photo, bold title, the first ~280 characters of the message and a white **Read More** button that opens the
 post's page), with dots, arrows, swipe and arrow keys. It moves on its own every 7 seconds, stops when you hover, focus or touch it (or press the pause button) and never moves for
 people who ask for reduced motion. It hides itself while there are no posts. `/news` lists every post as a card.
 Everyone can read the news. Only **Web Admins** can post, edit or delete, on the **Post-News page** (`/post-news`, files `post-news.html` + `js/news-admin.js`). Web Admins get a

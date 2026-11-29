@@ -68,32 +68,17 @@ main.wrap{padding-top:10px}
 @media (max-width:480px){#countdown{padding:5px 11px}#cdtitle{display:none}}
 .member{display:flex;align-items:center;gap:10px}
 .member a{color:inherit;text-decoration:none}.member a:hover{color:var(--accent);text-decoration:underline}
-.leader{text-align:center}.leader h3{font-size:1.4rem;margin-top:4px}.leader a{color:inherit;text-decoration:none}.leader a:hover{color:var(--accent);text-decoration:underline}
-.lvl{font-family:Cinzel,Georgia,serif;font-size:2.4rem;color:var(--accent);line-height:1.2;margin-top:6px}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}.bar span{display:block;height:100%;background:var(--accent)}
-.raid-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.raid-head h3{font-size:1.2rem}
-.dgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:14px}
 .dung{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:.9rem}
 .dung .chk{width:18px;height:18px;border:2px solid var(--line);border-radius:50%;flex:none;display:grid;place-items:center;font-size:.65rem;font-style:normal;line-height:1}
 .dung.done{border-color:var(--accent)}.dung.done .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .bosslist{display:grid;gap:6px;margin-top:14px}.bosslist .dung{padding:6px 10px;font-size:.85rem}
 .dn small{display:block;color:var(--muted);font-size:.75rem;line-height:1.2}
-.dung .new{margin-left:auto;font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .raid-title{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .addon-link{display:block;max-width:640px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .15s}
 .addon-link:hover{transform:translateY(-2px)}
 .addon-link img{display:block;width:100%;height:auto}
-.leader{border-color:#e0b24a}
-.lbrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.lbrow:first-child{border-top:0}
-.lbpos{width:1.4rem;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--accent)}
-.lbval{margin-left:auto;font-weight:600;text-align:right}
-.lbrow small{display:block;color:var(--muted);font-size:.78rem;line-height:1.2}
-.lbrow a{color:inherit;text-decoration:none}.lbrow a:hover{color:var(--accent);text-decoration:underline}
-.cico{width:38px;height:38px;border-radius:8px;border:2px solid;flex:none;object-fit:cover}
-.lbrow .cico{width:30px;height:30px;border-radius:7px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
 .tag{margin-left:auto;font-size:.75rem;color:var(--muted);text-align:right;white-space:nowrap}
 footer{padding:0 max(20px,calc((100% - 1200px)/2));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer a{color:var(--accent);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
@@ -146,20 +131,6 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
   <div id="newslist"></div>
 </section>
 
-<section id="race">
-  <h2>Race to 60</h2>
-  <div class="grid" id="leaders"></div>
-  <div class="card" id="chasers" style="margin-top:14px" hidden><h3 style="font-size:1.2rem;margin-bottom:6px">Standings</h3><div id="chasebody"></div></div>
-</section>
-
-
-<section id="dungeons">
-  <h2>Dungeon Checklist</h2>
-  <div class="card"><div class="raid-head"><h3 id="dungtitle"></h3><span class="muted" id="dungsub"></span></div><div class="bar"><span id="dungbar"></span></div></div>
-  <div class="dgrid" id="dunglist"></div>
-  <p class="muted" style="margin-top:12px">Listed by starting level, with suggested level ranges. Dungeons marked “New” were added in WoW Forever.</p>
-</section>
-
 <section id="raidprog">
   <h2>Raid Progression</h2>
   <div class="grid" id="raids"></div>
@@ -184,117 +155,11 @@ Created by: <b>NickFL</b></p>
 </footer>
 
 <script>
-// Fallback data, used only if guild-data.json can't be loaded.
-const fallback={generated:"2026-11-12T02:17:13.558Z",founded:1793984794000,roster:[
- {name:"Scott",surname:"Frost",level:34,cls:"Paladin",color:"#f58cba",rank:0},
- {name:"Needmore",surname:"Beers",level:36,cls:"Warrior",color:"#c79c6e",rank:1},
- {name:"Orken",surname:"Magorken",level:36,cls:"Shaman",color:"#0070de",rank:1},
- {name:"Squid",surname:"Zero",level:34,cls:"Druid",color:"#ff7d0a",rank:1},
- {name:"Plucky",surname:"Recks",level:30,cls:"Mage",color:"#3fc7eb",rank:1},
- {name:"Capo",surname:"Shoots",level:24,cls:"Hunter",color:"#abd473",rank:1},
- {name:"Emo",surname:"Erling",level:15,cls:"Priest",color:"#c8c8c8",rank:1},
- {name:"Rowdy",surname:"Highland",level:13,cls:"Warrior",color:"#c79c6e",rank:1},
- {name:"Mr",surname:"Capo",level:12,cls:"Mage",color:"#3fc7eb",rank:1},
- {name:"Mrs",surname:"Capo",level:12,cls:"Hunter",color:"#abd473",rank:1},
- {name:"Capos",surname:"Bank",level:1,cls:"Warrior",color:"#c79c6e",rank:1},
- {name:"Zimmy",surname:"Zambony",level:29,cls:"Paladin",color:"#f58cba",rank:3},
- {name:"Ember",surname:"Highland",level:13,cls:"Hunter",color:"#abd473",rank:4},
- {name:"Parttimedad",surname:"Parttimedad",level:5,cls:"Druid",color:"#ff7d0a",rank:4}
-]};
-
-const fmt=d=>new Date(d).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
-const fmtTime=d=>new Date(d).toLocaleString("en-US",{month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
-const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
-let sorted=[];
-// Character pages are built for level 10 and up (as on Blizzard's armory), so lower levels stay plain text.
-const nameLink=m=>{const t=m.name+" "+(m.surname||"");return m.level>=10?`<a href="/character?c=${encodeURIComponent((m.name+"-"+(m.surname||"")).toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-"))}">${t}</a>`:t};
-// ===== LEADERBOARD + PROFESSIONS =====
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slugOf=m=>(m.name+"-"+(m.surname||"")).toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-");
-const fmtDayUTC=k=>new Date(k+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
-let lvlHistory=null,lbMode="";
-function weeklyGains(list){
-  const days=lvlHistory&&lvlHistory.days?Object.keys(lvlHistory.days).sort():[];
-  if(days.length<2)return null;
-  const today=days[days.length-1];
-  const cut=new Date(today+"T00:00:00Z");cut.setUTCDate(cut.getUTCDate()-7);
-  const cutKey=cut.toISOString().slice(0,10);
-  const rows=[];let since=null;
-  list.forEach(m=>{
-    const s=slugOf(m);
-    const have=days.filter(k=>k<today&&lvlHistory.days[k][s]!=null);
-    if(!have.length)return;
-    const older=have.filter(k=>k<=cutKey);
-    const base=older.length?older[older.length-1]:have[0];
-    if(!since||base<since)since=base;
-    rows.push({m,val:m.level-lvlHistory.days[base][s]});
-  });
-  return {rows,since};
-}
-let classIcons={};
-const cico=m=>classIcons[m.cls]?`<img class="cico" src="${esc(classIcons[m.cls])}" alt="${esc(m.cls)}" style="border-color:${m.color}" loading="lazy" onerror="this.outerHTML='<span class=&quot;dot&quot; style=&quot;background:${m.color}&quot;></span>'">`:`<span class="dot" style="background:${m.color}"></span>`;
-function render(d){
-  classIcons=d.classIcons||{};
-  const roster=d.roster, maxLevel=Math.max(...roster.map(m=>m.level));
-  const classes=[...new Set(roster.map(m=>m.cls))].sort();
-  // Finish order: the day each character first shows level 60 in the saved daily history (same-day finishes sort by name).
-  const hist=(d.history&&d.history.days)||{},histDays=Object.keys(hist).sort();
-  const doneOn=m=>{const s=slugOf(m);return histDays.find(k=>hist[k][s]>=60)||""};
-  // The Hall of Fame list (guild-data.json "fame") is the real finish order and date (US Eastern, like the Hall of Fame page); the daily history above is only the fallback.
-  const famePos={},fameAt={};((d.fame&&d.fame.reached60)||[]).forEach((w,i)=>{famePos[w.slug]=i;fameAt[w.slug]=w.at});
-  const fmtDayET=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/New_York"});
-  const doneLabel=m=>{const a=fameAt[slugOf(m)];if(a)return fmtDayET(a);const k=doneOn(m);return k?fmtDayUTC(k):""};
-  const place=m=>{const p=famePos[slugOf(m)];return p==null?1e6:p};
-  const finished=roster.filter(m=>m.level>=60).sort((a,b)=>place(a)-place(b)||doneOn(a).localeCompare(doneOn(b))||a.name.localeCompare(b.name));
-  const byLevel=(a,b)=>b.level-a.level||a.name.localeCompare(b.name);
-  const leaders=finished.length?[finished[0]]:roster.filter(m=>m.level===maxLevel);
-  const cardNote=m=>{if(m.level>=60){const k=doneLabel(m);return "Won the race to 60"+(k?" · "+k:"")}return leaders.length>1?"Tied for the lead":"Leading the race"};
-  document.getElementById("leaders").innerHTML=leaders.map(m=>`<div class="card leader" style="border-top:4px solid ${m.color}"><div class="muted">${cardNote(m)}</div><h3>${nameLink(m)}</h3><div class="muted">${m.cls}</div><div class="lvl">Level ${m.level}</div><div class="bar"><span style="width:${Math.min(100,m.level/60*100)}%"></span></div><span class="muted">${m.level>=60?"Max level":(60-m.level)+" levels to go"}</span></div>`).join("");
-  const rest=finished.length?[...finished.slice(1),...roster.filter(m=>m.level<60).sort(byLevel)]:roster.filter(m=>m.level<maxLevel).sort(byLevel);
-  const chase=rest.slice(0,Math.max(4,finished.length>1?finished.length-1:0));
-  document.getElementById("chasers").hidden=!chase.length;
-  document.getElementById("chasebody").innerHTML=chase.map((m,i)=>{const k=m.level>=60?doneLabel(m):"";return `<div class="lbrow"><span class="lbpos">${i+2}</span>${cico(m)}<span><strong>${nameLink(m)}</strong><small>${esc(m.spec?m.spec+" ":"")}${esc(m.cls)}</small></span><span class="lbval">${m.level>=60?"Reached 60"+(k?" · "+k:""):"Level "+m.level}</span></div>`}).join("");
-  sorted=roster.filter(m=>m.level>=10).sort((a,b)=>a.rank-b.rank||b.level-a.level); // characters under level 10 stay hidden
-  lvlHistory=d.history||null;
-}
 document.getElementById("yr").textContent=new Date().getFullYear();
-// ===== DUNGEON CHECKLIST: add a dungeon’s name to "cleared" once the guild has beaten it =====
-const cleared=["Wetlands","The Stockade","The Drowned City","Krol’dok Stronghold","Blackmaw Hold"]; // dungeons Blizzard’s statistics don’t track; everything else is checked automatically
-const clearedOn={"Wetlands":"Nov 10","The Stockade":"Nov 10","Scarlet Monastery":"Nov 12","The Drowned City":"Nov 12","Krol’dok Stronghold":"Nov 17","Blackmaw Hold":"Nov 24"}; // optional dates for hand-ticked dungeons
-const dungeons=[ // [name, lowest level, highest level, new in Forever?]
- ["Ragefire Chasm",13,18],["Hall of Thanes",13,18,1],["Ruins of Lordaeron",15,20,1],["The Deadmines",17,20],
- ["Wailing Caverns",18,24],["Shadowfang Keep",21,26],["Blackfathom Deeps",23,28],["Wetlands",24,29,1],
- ["The Stockade",25,29],["City of Dalaran",28,33,1],["Gnomeregan",29,34],["Razorfen Kraul",30,38],
- ["Scarlet Monastery",30,46],["The Drowned City",35,40,1],["Uldaman",37,45],["Razorfen Downs",37,45],
- ["Zul’Farrak",40,47],["Krol’dok Stronghold",40,45,1],["Maraudon",45,51],["Alcaz Prison",48,53,1],
- ["Sunken Temple",50,55],["Blackrock Depths",52,60],["Blackmaw Hold",55,60,1],["Blackrock Spire",57,60],
- ["Shaper’s Terrace",58,60,1],["Dire Maul",58,60],["Stratholme",58,60],["Scholomance",58,60]
-];
-// ==========================================================================================
-// Dungeons are also checked off automatically when a guild member has killed the final boss
-// (read from the "Dungeons & Raids" statistics saved in guild-data.json). The hand list above still counts.
 const dkey=n=>String(n).toLowerCase().replace(/[’']/g,"").replace(/^the\s+/,"").trim();
-function autoCleared(bk){
-  const out=new Set();
-  Object.keys(bk||{}).forEach(stat=>{const m=stat.match(/\(([^)]+)\)\s*$/);if(m)out.add(dkey(m[1]))});
-  return out;
-}
 // When a dungeon or boss was first cleared: the earliest kill time Blizzard shows, or the first run that noticed the kill.
 function killTime(bk,test){let best=null;for(const n in (bk||{})){if(!test(n))continue;const e=bk[n],t=e.first!=null?e.first:(e.seen?Date.parse(e.seen):null);if(t!=null&&(best==null||t<best))best=t}return best}
 function fmtKill(t){if(t==null)return"";const d=new Date(t),y=d.getFullYear()!==new Date().getFullYear();return d.toLocaleDateString("en-US",y?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"})}
-function drawDungeons(bk){
-  const auto=autoCleared(bk);
-  const list=dungeons.map(([name,min,max,isNew])=>({name,min,max,isNew:!!isNew})).sort((a,b)=>a.min-b.min||a.max-b.max);
-  const when=d=>{const t=killTime(bk,n=>{const m=n.match(/\(([^)]+)\)\s*$/);return m&&dkey(m[1])===dkey(d.name)});const txt=t!=null?fmtKill(t):clearedOn[d.name];return txt?`<small>Cleared ${txt}</small>`:""};
-  const isDone=d=>cleared.includes(d.name)||auto.has(dkey(d.name));
-  const done=list.filter(isDone).length;
-  document.getElementById("dungtitle").textContent=done+" / "+list.length+" dungeons cleared";
-  document.getElementById("dungsub").textContent=done===list.length?"All cleared!":"Keep going!";
-  document.getElementById("dungbar").style.width=(done/list.length*100)+"%";
-  document.getElementById("dunglist").innerHTML=list.map(d=>{const ok=isDone(d);return `<div class="dung${ok?" done":""}"><i class="chk">${ok?"✓":""}</i><span class="dn">${d.name}<small>Level ${d.min}–${d.max}</small>${when(d)}</span>${d.isNew?'<span class="new">New</span>':""}</div>`}).join("");
-}
-drawDungeons(null);
-
 // ===== RAID PROGRESS: change "killed" by hand after each boss kill =====
 const raids=[ // bosses: a name, or [name, ...other words the kill statistic might use]
  {name:"The Barrow Deeps",size:10,bosses:["Deepscar Matriarch","Elder Tangleclaw","Khalith the Dreadspinner",["Well of Sorrow","Well of Sorrows"],"Amethrax","Del’lynar Songwood",["Ravus and Darlissa","Ravus","Darlissa"],"Sonya Darkhallow"]},
@@ -332,8 +197,8 @@ function drawRaids(bk){
 drawRaids(null);
 fetch("guild-data.json",{cache:"no-cache"})
   .then(r=>r.ok?r.json():Promise.reject())
-  .then(j=>{render({generated:j.generated,founded:(j.raw&&j.raw.guild&&j.raw.guild.created_timestamp)||fallback.founded,roster:j.roster,history:j.history,fame:j.fame,icons:j.professionIcons,classIcons:j.classIcons,recipes:j.recipes});drawDungeons(j.bossKills);drawRaids(j.bossKills)})
-  .catch(()=>render({...fallback,saved:true}));
+  .then(j=>drawRaids(j.bossKills))
+  .catch(()=>{});
 </script>
 </body>
 </html>
