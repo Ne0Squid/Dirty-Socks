@@ -47,18 +47,19 @@ a[data-wowhead]{color:#c9a8ff;text-decoration:underline dotted rgba(255,255,255,
     q: n => items[n] ? items[n].q : 1,
     ready: f => { waiting.push(f); if (Object.keys(items).length) f(); },
     // Wrap every item name inside a longer line ("A / B", "A (Horde: B)", "Name (where it drops)").
-    line: str => {
-      let paren = false, horde = false;
+    // An optional item id (from bis.json) wins over the name lookup: every class has its own "Royal Seal of Eldre'Thalas", for example.
+    line: (str, id) => {
+      let paren = false, horde = false, first = true;
       return String(str).split(/( \/ |\(Horde: |\(|\))/).map(t => {
         if (t === "(Horde: ") { paren = true; horde = true; return esc(t); }
         if (t === "(") { paren = true; horde = false; return esc(t); }
         if (t === ")") { paren = false; horde = false; return esc(t); }
         if (t === " / ") return esc(t);
         const n = t.trim();
-        return /^[A-Za-z]/.test(n) && (!paren || horde) && (items[n] || wh(n)) ? esc(t.slice(0, t.indexOf(n))) + window.DSTips.span(n) + esc(t.slice(t.indexOf(n) + n.length)) : esc(t);
+        return /^[A-Za-z]/.test(n) && (!paren || horde) && (items[n] || wh(n) || (first && id)) ? esc(t.slice(0, t.indexOf(n))) + window.DSTips.span(n, first ? id : 0, first = false) + esc(t.slice(t.indexOf(n) + n.length)) : esc(t);
       }).join("");
     },
     // Wrap an item name in a tooltip span (plain text if there is no data for it).
-    span: n => !wh(n) ? `<span${items[n] ? ` class="has-tip q${items[n].q}"` : ""} data-tip="${esc(n)}">${esc(n)}</span>` : (setTimeout(wowhead, 0), `<a href="https://www.wowhead.com/forever/item=${wh(n)}" target="_blank" rel="noopener" data-wowhead="item=${wh(n)}&domain=forever">${esc(n)}</a>`),
+    span: (n, id) => { const w = id || wh(n); return !w ? `<span${items[n] ? ` class="has-tip q${items[n].q}"` : ""} data-tip="${esc(n)}">${esc(n)}</span>` : (setTimeout(wowhead, 0), `<a href="https://www.wowhead.com/forever/item=${w}" target="_blank" rel="noopener" data-wowhead="item=${w}&domain=forever">${esc(n)}</a>`); },
   };
 })();
