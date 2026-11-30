@@ -163,7 +163,7 @@ function mapHtml(){
   const ms=cur.maps;if(!ms||!ms.length)return"";
   const i=Math.min(floorSel[slug(cur.name)]||0,ms.length-1),m=ms[i];
   const btns=ms.length>1?`<div class="floors" role="group" aria-label="Floor">${ms.map((f,j)=>`<button type="button" class="chip" data-floor="${j}" aria-pressed="${j===i}">${esc(f.label)}</button>`).join("")}</div>`:"";
-  return `<details class="card dmap"${mapOpen?" open":""}><summary><span class="bt">Dungeon map</span><span class="muted">${ms.length>1?ms.length+" floors":""}</span></summary>${btns}<div class="mapwrap"><a class="maplink" href="${esc(m.img)}" target="_blank" rel="noopener" title="Open full size"><img class="mapimg" src="${esc(m.img)}" alt="${esc(mapAlt(m,ms.length))}" width="875" height="585" decoding="async" onerror="this.parentNode.outerHTML='<p class=&quot;empty&quot;>The map could not be loaded.</p>'"></a></div></details>`;
+  return `<details class="card dmap"${mapOpen?" open":""}><summary><span class="bt">Dungeon map</span><span class="muted">${ms.length>1?ms.length+" floors":""}</span></summary>${btns}<div class="mapwrap"><div class="maplink"><img class="mapimg" src="${esc(m.img)}" alt="${esc(mapAlt(m,ms.length))}" width="875" height="585" decoding="async" onerror="this.parentNode.outerHTML='<p class=&quot;empty&quot;>The map could not be loaded.</p>'"></div></div></details>`;
 }
 function pick(id,fromHash){
   cur=D.find(d=>slug(d.name)===id)||D[0];
@@ -201,8 +201,8 @@ $("view").addEventListener("click",e=>{
   const j=+b.dataset.floor,m=cur.maps[j];if(!m)return;
   floorSel[slug(cur.name)]=j;
   b.parentNode.querySelectorAll("[data-floor]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const img=b.closest("details").querySelector(".mapimg"),a=img&&img.closest("a");
-  if(img){img.src=m.img;img.alt=mapAlt(m,cur.maps.length)}if(a)a.href=m.img;
+  const img=b.closest("details").querySelector(".mapimg");
+  if(img){img.src=m.img;img.alt=mapAlt(m,cur.maps.length)}
 });
 $("dungeons").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
 $("q").addEventListener("input",draw);$("slot").addEventListener("change",draw);
