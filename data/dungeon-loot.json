@@ -8,7 +8,9 @@
   "Boss type: Rare = may not spawn every run; Summoned = needs an item or quest to call; Event = only during a world event; Ring of Law = one of these is chosen at random; Tribute chest = Dire Maul North tribute run.",
   "Shaper's Terrace: the site lists 'Vitrix' with the combined drops of Bolt, Cinder and Snowtalon. It is kept as listed.",
   "Drop chance is only filled in where the source showed one. Quest rewards are not included.",
-  "Stratholme: the site lists both sides together; bosses are split into Live and Undead using the standard layout."
+  "Stratholme: the site lists both sides together; bosses are split into Live and Undead using the standard layout.",
+  "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet.",
+  "Dungeon maps are Wowhead's layout images (none exist for Blackrock Spire, Blackmaw Hold or Shaper's Terrace). Pins use boss spawn points from the open CMaNGOS Classic database, lined up against the map art, so treat them as approximate. Bosses that are summoned, random or roam are not pinned."
  ],
  "dungeons": [
   {
@@ -19,6 +21,8 @@
      "n": 1,
      "name": "Withermaw",
      "type": "Boss",
+     "npc": 247195,
+     "model": 140708,
      "items": [
       {
        "item": "Cloak of the Fleshborer",
@@ -215,11 +219,22 @@
   {
    "name": "Blackrock Depths",
    "levels": "52-60",
+   "map": {
+    "id": 1584,
+    "x0": 0,
+    "y0": 0,
+    "x1": 100,
+    "y1": 100
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Lord Roccor",
      "type": "Boss",
+     "npc": 9025,
+     "model": 5781,
+     "px": 40.8,
+     "py": 61.6,
      "items": [
       {
        "item": "Idol of Ferocity",
@@ -251,6 +266,10 @@
      "n": 2,
      "name": "High Interrogator Gerstahn",
      "type": "Boss",
+     "npc": 9018,
+     "model": 8761,
+     "px": 39.6,
+     "py": 89.3,
      "items": [
       {
        "item": "Enthralled Sphere",
@@ -282,6 +301,10 @@
      "n": 3,
      "name": "Houndmaster Grebmar",
      "type": "Boss",
+     "npc": 9319,
+     "model": 9212,
+     "px": 41.1,
+     "py": 68.0,
      "items": [
       {
        "item": "Crusader's Armor",
@@ -319,6 +342,8 @@
      "n": 4,
      "name": "Anub'shiah",
      "type": "Ring of Law (random)",
+     "npc": 9031,
+     "model": 3004,
      "items": [
       {
        "item": "Savage Gladiator Greaves",
@@ -350,6 +375,8 @@
      "n": 5,
      "name": "Eviscerator",
      "type": "Ring of Law (random)",
+     "npc": 9029,
+     "model": 523,
      "items": [
       {
        "item": "Savage Gladiator Grips",
@@ -381,6 +408,8 @@
      "n": 6,
      "name": "Gorosh the Dervish",
      "type": "Ring of Law (random)",
+     "npc": 9027,
+     "model": 8760,
      "items": [
       {
        "item": "Savage Gladiator Chain",
@@ -412,6 +441,8 @@
      "n": 7,
      "name": "Grizzle",
      "type": "Ring of Law (random)",
+     "npc": 9028,
+     "model": 7873,
      "items": [
       {
        "item": "Savage Gladiator Shoulders",
@@ -449,6 +480,8 @@
      "n": 8,
      "name": "Hedrum the Creeper",
      "type": "Ring of Law (random)",
+     "npc": 9032,
+     "model": 8271,
      "items": [
       {
        "item": "Savage Gladiator Helm",
@@ -480,6 +513,8 @@
      "n": 9,
      "name": "Ok'thor the Breaker",
      "type": "Ring of Law (random)",
+     "npc": 9030,
+     "model": 11538,
      "items": [
       {
        "item": "Savage Gladiator Leggings",
@@ -511,6 +546,10 @@
      "n": 10,
      "name": "Pyromancer Loregrain",
      "type": "Boss",
+     "npc": 9024,
+     "model": 8762,
+     "px": 44.5,
+     "py": 72.5,
      "items": [
       {
        "item": "Flamestrider Robes",
@@ -542,6 +581,10 @@
      "n": 11,
      "name": "Lord Incendius",
      "type": "Boss",
+     "npc": 9017,
+     "model": 1204,
+     "px": 46.1,
+     "py": 44.1,
      "items": [
       {
        "item": "Cinderhide Armsplints",
@@ -579,6 +622,10 @@
      "n": 12,
      "name": "Warder Stilgiss",
      "type": "Boss",
+     "npc": 9041,
+     "model": 9089,
+     "px": 51.0,
+     "py": 48.1,
      "items": [
       {
        "item": "Boreal Mantle",
@@ -610,6 +657,10 @@
      "n": 13,
      "name": "Verek",
      "type": "Boss",
+     "npc": 9042,
+     "model": 9019,
+     "px": 47.9,
+     "py": 52.3,
      "items": [
       {
        "item": "Verek's Collar",
@@ -635,6 +686,10 @@
      "n": 14,
      "name": "Fineous Darkvire",
      "type": "Boss",
+     "npc": 9056,
+     "model": 8704,
+     "px": 49.4,
+     "py": 39.7,
      "items": [
       {
        "item": "Chief Architect's Monocle",
@@ -666,6 +721,10 @@
      "n": 15,
      "name": "Bael'Gar",
      "type": "Boss",
+     "npc": 9016,
+     "model": 12162,
+     "px": 22.8,
+     "py": 59.4,
      "items": [
       {
        "item": "Lavacrest Leggings",
@@ -697,6 +756,10 @@
      "n": 16,
      "name": "General Angerforge",
      "type": "Boss",
+     "npc": 9033,
+     "model": 8756,
+     "px": 31.0,
+     "py": 63.2,
      "items": [
       {
        "item": "Force of Will",
@@ -734,6 +797,10 @@
      "n": 17,
      "name": "Golem Lord Argelmach",
      "type": "Boss",
+     "npc": 8983,
+     "model": 8759,
+     "px": 31.3,
+     "py": 48.4,
      "items": [
       {
        "item": "Naglering",
@@ -765,6 +832,8 @@
      "n": 18,
      "name": "Hurley Blackbreath",
      "type": "Boss",
+     "npc": 9537,
+     "model": 8658,
      "items": [
       {
        "item": "Ragefury Eyepatch",
@@ -796,6 +865,10 @@
      "n": 19,
      "name": "Phalanx",
      "type": "Boss",
+     "npc": 9502,
+     "model": 8177,
+     "px": 43.7,
+     "py": 49.5,
      "items": [
       {
        "item": "Bloodfist",
@@ -833,6 +906,10 @@
      "n": 20,
      "name": "Plugger Spazzring",
      "type": "Boss",
+     "npc": 9499,
+     "model": 8652,
+     "px": 40.9,
+     "py": 44.7,
      "items": [
       {
        "item": "Barman Shanker",
@@ -858,6 +935,10 @@
      "n": 21,
      "name": "Ambassador Flamelash",
      "type": "Boss",
+     "npc": 9156,
+     "model": 8329,
+     "px": 44.3,
+     "py": 35.9,
      "items": [
       {
        "item": "Circle of Flame",
@@ -895,6 +976,10 @@
      "n": 22,
      "name": "Panzor the Invincible",
      "type": "Rare",
+     "npc": 8923,
+     "model": 8270,
+     "px": 41.1,
+     "py": 24.5,
      "items": [
       {
        "item": "Rock Golem Bulwark",
@@ -926,6 +1011,10 @@
      "n": 23,
      "name": "Doom'rel",
      "type": "Boss (The Seven)",
+     "npc": 9039,
+     "model": 8687,
+     "px": 46.6,
+     "py": 15.0,
      "items": [
       {
        "item": "Legplates of the Eternal Guardian",
@@ -939,6 +1028,10 @@
      "n": 24,
      "name": "Anger'rel",
      "type": "Boss (The Seven)",
+     "npc": 9035,
+     "model": 8686,
+     "px": 43.7,
+     "py": 19.5,
      "items": [
       {
        "item": "Ghostshroud",
@@ -952,6 +1045,10 @@
      "n": 25,
      "name": "Magmus",
      "type": "Boss",
+     "npc": 9938,
+     "model": 12162,
+     "px": 65.6,
+     "py": 7.6,
      "items": [
       {
        "item": "Magmus Stone",
@@ -989,6 +1086,10 @@
      "n": 26,
      "name": "Princess Moira Bronzebeard",
      "type": "Boss",
+     "npc": 8929,
+     "model": 8705,
+     "px": 74.3,
+     "py": 4.4,
      "items": [
       {
        "item": "Swiftwalker Boots",
@@ -1020,6 +1121,10 @@
      "n": 27,
      "name": "Emperor Dagran Thaurissan",
      "type": "Final boss",
+     "npc": 9019,
+     "model": 8807,
+     "px": 74.4,
+     "py": 10.7,
      "items": [
       {
        "item": "Emperor's Seal",
@@ -1100,6 +1205,8 @@
      "n": 1,
      "name": "Highlord Omokk",
      "type": "Boss",
+     "npc": 9196,
+     "model": 11565,
      "items": [
       {
        "item": "Slamshot Shoulders",
@@ -1143,6 +1250,8 @@
      "n": 2,
      "name": "Shadow Hunter Vosh'gajin",
      "type": "Boss",
+     "npc": 9236,
+     "model": 9732,
      "items": [
       {
        "item": "Funeral Cuffs",
@@ -1186,6 +1295,8 @@
      "n": 3,
      "name": "War Master Voone",
      "type": "Boss",
+     "npc": 9237,
+     "model": 9733,
      "items": [
       {
        "item": "Kayser's Boots of Precision",
@@ -1235,6 +1346,8 @@
      "n": 4,
      "name": "Mother Smolderweb",
      "type": "Boss",
+     "npc": 10596,
+     "model": 9929,
      "items": [
       {
        "item": "Venomspitter",
@@ -1266,6 +1379,8 @@
      "n": 5,
      "name": "Urok Doomhowl",
      "type": "Summoned",
+     "npc": 10584,
+     "model": 11583,
      "items": [
       {
        "item": "Slaghide Gauntlets",
@@ -1297,6 +1412,8 @@
      "n": 6,
      "name": "Quartermaster Zigris",
      "type": "Boss",
+     "npc": 9736,
+     "model": 9738,
      "items": [
       {
        "item": "Cloudrunner Girdle",
@@ -1316,6 +1433,8 @@
      "n": 7,
      "name": "Halycon",
      "type": "Boss",
+     "npc": 10220,
+     "model": 9567,
      "items": [
       {
        "item": "Ironweave Bracers",
@@ -1347,6 +1466,8 @@
      "n": 8,
      "name": "Gizrul the Slavener",
      "type": "Boss",
+     "npc": 10268,
+     "model": 9564,
      "items": [
       {
        "item": "Rhombeard Protector",
@@ -1378,6 +1499,8 @@
      "n": 9,
      "name": "Spirestone Butcher",
      "type": "Rare",
+     "npc": 9219,
+     "model": 11574,
      "items": [
       {
        "item": "Butcher's Apron",
@@ -1397,6 +1520,8 @@
      "n": 10,
      "name": "Spirestone Lord Magus",
      "type": "Rare",
+     "npc": 9217,
+     "model": 11578,
      "items": [
       {
        "item": "Globe of D'sak",
@@ -1422,6 +1547,8 @@
      "n": 11,
      "name": "Spirestone Battle Lord",
      "type": "Rare",
+     "npc": 9218,
+     "model": 11576,
      "items": [
       {
        "item": "Swiftdart Battleboots",
@@ -1441,6 +1568,8 @@
      "n": 12,
      "name": "Bannok Grimaxe",
      "type": "Rare",
+     "npc": 9596,
+     "model": 9668,
      "items": [
       {
        "item": "Chiselbrand Girdle",
@@ -1466,6 +1595,8 @@
      "n": 13,
      "name": "Crystal Fang",
      "type": "Rare",
+     "npc": 10376,
+     "model": 9755,
      "items": [
       {
        "item": "Fallbrush Handgrips",
@@ -1491,6 +1622,8 @@
      "n": 14,
      "name": "Ghok Bashguud",
      "type": "Rare",
+     "npc": 9718,
+     "model": 11809,
      "items": [
       {
        "item": "Hurd Smasher",
@@ -1516,6 +1649,8 @@
      "n": 15,
      "name": "Burning Felguard",
      "type": "Rare",
+     "npc": 10263,
+     "model": 5047,
      "items": [
       {
        "item": "Demonskin Gloves",
@@ -1535,6 +1670,8 @@
      "n": 16,
      "name": "Mor Grayhoof",
      "type": "Summoned",
+     "npc": 16080,
+     "model": 15997,
      "items": [
       {
        "item": "Idol of Rejuvenation",
@@ -1572,6 +1709,8 @@
      "n": 17,
      "name": "Overlord Wyrmthalak",
      "type": "Final boss",
+     "npc": 9568,
+     "model": 8711,
      "items": [
       {
        "item": "Relentless Scythe",
@@ -1634,6 +1773,8 @@
      "n": 1,
      "name": "Pyroguard Emberseer",
      "type": "Boss",
+     "npc": 9816,
+     "model": 2172,
      "items": [
       {
        "item": "Wildfire Cape",
@@ -1671,6 +1812,8 @@
      "n": 2,
      "name": "Solakar Flamewreath",
      "type": "Boss",
+     "npc": 10264,
+     "model": 9581,
      "items": [
       {
        "item": "Dustfeather Sash",
@@ -1708,6 +1851,8 @@
      "n": 3,
      "name": "Jed Runewatcher",
      "type": "Rare",
+     "npc": 10509,
+     "model": 9686,
      "items": [
       {
        "item": "Starfire Tiara",
@@ -1733,6 +1878,8 @@
      "n": 4,
      "name": "Goraluk Anvilcrack",
      "type": "Boss",
+     "npc": 10899,
+     "model": 10222,
      "items": [
       {
        "item": "Handcrafted Mastersmith Girdle",
@@ -1764,6 +1911,8 @@
      "n": 5,
      "name": "Gyth",
      "type": "Boss",
+     "npc": 10339,
+     "model": 9806,
      "items": [
       {
        "item": "Gyth's Skull",
@@ -1801,6 +1950,8 @@
      "n": 6,
      "name": "Warchief Rend Blackhand",
      "type": "Boss",
+     "npc": 10429,
+     "model": 9778,
      "items": [
       {
        "item": "Blackhand Doomsaw",
@@ -1886,6 +2037,8 @@
      "n": 7,
      "name": "The Beast",
      "type": "Boss",
+     "npc": 10430,
+     "model": 10193,
      "items": [
       {
        "item": "Pip's Skinner",
@@ -1953,6 +2106,8 @@
      "n": 8,
      "name": "Lord Valthalak",
      "type": "Summoned",
+     "npc": 16042,
+     "model": 14308,
      "items": [
       {
        "item": "Ironweave Cowl",
@@ -2008,6 +2163,8 @@
      "n": 9,
      "name": "General Drakkisath",
      "type": "Final boss",
+     "npc": 10363,
+     "model": 10115,
      "items": [
       {
        "item": "Blackblade of Shahram",
@@ -2125,11 +2282,22 @@
   {
    "name": "Dire Maul: East",
    "levels": "54-60",
+   "map": {
+    "id": 2557,
+    "x0": 53.7,
+    "y0": 45.2,
+    "x1": 77.7,
+    "y1": 73.9
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Pusillin",
      "type": "Boss (chase)",
+     "npc": 14354,
+     "model": 7552,
+     "px": 61.2,
+     "py": 61.1,
      "items": [
       {
        "item": "Obsidian Bauble",
@@ -2149,6 +2317,10 @@
      "n": 2,
      "name": "Zevrim Thornhoof",
      "type": "Boss",
+     "npc": 11490,
+     "model": 11335,
+     "px": 69.8,
+     "py": 67.9,
      "items": [
       {
        "item": "Gloves of Shadowy Mist",
@@ -2186,6 +2358,10 @@
      "n": 3,
      "name": "Hydrospawn",
      "type": "Boss",
+     "npc": 13280,
+     "model": 5489,
+     "px": 69.4,
+     "py": 64.2,
      "items": [
       {
        "item": "Breakwater Legguards",
@@ -2223,6 +2399,10 @@
      "n": 4,
      "name": "Lethtendris",
      "type": "Boss",
+     "npc": 14327,
+     "model": 14378,
+     "px": 70.2,
+     "py": 66.5,
      "items": [
       {
        "item": "Lethtendris's Wand",
@@ -2254,6 +2434,10 @@
      "n": 5,
      "name": "Pimgib",
      "type": "Boss",
+     "npc": 14349,
+     "model": 14380,
+     "px": 69.3,
+     "py": 65.7,
      "items": [
       {
        "item": "Pimgib's Collar",
@@ -2267,6 +2451,8 @@
      "n": 6,
      "name": "Isalien",
      "type": "Summoned",
+     "npc": 16097,
+     "model": 16000,
      "items": [
       {
        "item": "Totem of Tides",
@@ -2310,6 +2496,10 @@
      "n": 7,
      "name": "Alzzin the Wildshaper",
      "type": "Final boss",
+     "npc": 11492,
+     "model": 14416,
+     "px": 69.1,
+     "py": 51.2,
      "items": [
       {
        "item": "Gloves of Restoration",
@@ -2379,11 +2569,22 @@
   {
    "name": "Dire Maul: North",
    "levels": "54-60",
+   "map": {
+    "id": 2557,
+    "x0": 28.1,
+    "y0": 15.4,
+    "x1": 59.7,
+    "y1": 53.3
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Stomper Kreeg",
      "type": "Boss",
+     "npc": 14322,
+     "model": 11545,
+     "px": 50.9,
+     "py": 39.9,
      "items": [
       {
        "item": "Kreeg's Mug",
@@ -2397,6 +2598,10 @@
      "n": 2,
      "name": "Guard Fengus",
      "type": "Boss",
+     "npc": 14321,
+     "model": 11561,
+     "px": 45.3,
+     "py": 46.9,
      "items": [
       {
        "item": "Robe of Combustion",
@@ -2452,6 +2657,10 @@
      "n": 3,
      "name": "Captain Kromcrush",
      "type": "Boss",
+     "npc": 14325,
+     "model": 11564,
+     "px": 37.6,
+     "py": 32.8,
      "items": [
       {
        "item": "Monstrous Glaive",
@@ -2483,6 +2692,10 @@
      "n": 4,
      "name": "Cho'Rush the Observer",
      "type": "Boss",
+     "npc": 14324,
+     "model": 11537,
+     "px": 36.9,
+     "py": 21.7,
      "items": [
       {
        "item": "Mana Channeling Wand",
@@ -2514,6 +2727,10 @@
      "n": 5,
      "name": "King Gordok",
      "type": "Final boss",
+     "npc": 11501,
+     "model": 11583,
+     "px": 38.0,
+     "py": 22.6,
      "items": [
       {
        "item": "Barbarous Blade",
@@ -2569,6 +2786,8 @@
      "n": 6,
      "name": "Mizzle the Crafty",
      "type": "Tribute chest",
+     "npc": 14353,
+     "model": 14406,
      "items": [
       {
        "item": "Redoubt Cloak",
@@ -2656,11 +2875,22 @@
   {
    "name": "Dire Maul: West",
    "levels": "54-60",
+   "map": {
+    "id": 2557,
+    "x0": 19.9,
+    "y0": 52.6,
+    "x1": 43.9,
+    "y1": 77.2
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Tendris Warpwood",
      "type": "Boss",
+     "npc": 11489,
+     "model": 14383,
+     "px": 37.8,
+     "py": 64.8,
      "items": [
       {
        "item": "Petrified Bark Shield",
@@ -2692,6 +2922,10 @@
      "n": 2,
      "name": "Illyanna Ravenoak",
      "type": "Boss",
+     "npc": 11488,
+     "model": 11270,
+     "px": 35.5,
+     "py": 69.8,
      "items": [
       {
        "item": "Well Balanced Axe",
@@ -2723,6 +2957,10 @@
      "n": 3,
      "name": "Magister Kalendris",
      "type": "Boss",
+     "npc": 11487,
+     "model": 14384,
+     "px": 34.3,
+     "py": 63.8,
      "items": [
       {
        "item": "Flamescarred Shoulders",
@@ -2760,6 +2998,10 @@
      "n": 4,
      "name": "Tsu'zee",
      "type": "Rare",
+     "npc": 11467,
+     "model": 11250,
+     "px": 34.8,
+     "py": 58.8,
      "items": [
       {
        "item": "Murmuring Ring",
@@ -2785,6 +3027,10 @@
      "n": 5,
      "name": "Immol'thar",
      "type": "Boss",
+     "npc": 11496,
+     "model": 14173,
+     "px": 26.1,
+     "py": 67.5,
      "items": [
       {
        "item": "Vigilance Charm",
@@ -2852,6 +3098,8 @@
      "n": 6,
      "name": "Lord Hel'nurath",
      "type": "Summoned (Warlock mount quest)",
+     "npc": 14506,
+     "model": 14556,
      "items": [
       {
        "item": "Fel Hardened Bracers",
@@ -2883,6 +3131,10 @@
      "n": 7,
      "name": "Revanchion",
      "type": "Event",
+     "npc": 14690,
+     "model": 14695,
+     "px": 35.1,
+     "py": 71.2,
      "items": [
       {
        "item": "Cloak of Revanchion",
@@ -2908,6 +3160,10 @@
      "n": 8,
      "name": "Prince Tortheldrin",
      "type": "Final boss",
+     "npc": 11486,
+     "model": 11256,
+     "px": 32.6,
+     "py": 58.6,
      "items": [
       {
        "item": "Chestplate of Tranquility",
@@ -2977,11 +3233,20 @@
   {
    "name": "Scholomance",
    "levels": "58-60",
+   "map": {
+    "id": 2057,
+    "x0": 0,
+    "y0": 0,
+    "x1": 95.8,
+    "y1": 100
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Kirtonos the Herald",
      "type": "Summoned",
+     "npc": 10506,
+     "model": 7534,
      "items": [
       {
        "item": "Gravestone War Axe",
@@ -3043,6 +3308,10 @@
      "n": 2,
      "name": "Jandice Barov",
      "type": "Boss",
+     "npc": 10503,
+     "model": 11073,
+     "px": 41.9,
+     "py": 15.8,
      "items": [
       {
        "item": "Ghostloom Leggings",
@@ -3098,6 +3367,10 @@
      "n": 3,
      "name": "Rattlegore",
      "type": "Boss",
+     "npc": 11622,
+     "model": 12073,
+     "px": 24.8,
+     "py": 50.0,
      "items": [
       {
        "item": "Rattlecage Buckler",
@@ -3147,6 +3420,10 @@
      "n": 4,
      "name": "Marduk Blackpool",
      "type": "Boss",
+     "npc": 10433,
+     "model": 10248,
+     "px": 34.1,
+     "py": 46.3,
      "items": [
       {
        "item": "Ebon Hilt of Marduk",
@@ -3178,6 +3455,10 @@
      "n": 5,
      "name": "Vectus",
      "type": "Boss",
+     "npc": 10432,
+     "model": 2606,
+     "px": 37.8,
+     "py": 48.6,
      "items": [
       {
        "item": "Skullsmoke Pants",
@@ -3209,6 +3490,10 @@
      "n": 6,
      "name": "Ras Frostwhisper",
      "type": "Boss",
+     "npc": 10508,
+     "model": 7919,
+     "px": 30.1,
+     "py": 92.4,
      "items": [
       {
        "item": "Alanna's Embrace",
@@ -3294,6 +3579,8 @@
      "n": 7,
      "name": "Kormok",
      "type": "Summoned",
+     "npc": 16118,
+     "model": 16020,
      "items": [
       {
        "item": "Amalgam's Band",
@@ -3331,6 +3618,8 @@
      "n": 8,
      "name": "Death Knight Darkreaver",
      "type": "Summoned",
+     "npc": 14516,
+     "model": 14591,
      "items": [
       {
        "item": "Specter's Blade",
@@ -3362,6 +3651,10 @@
      "n": 9,
      "name": "Lord Blackwood",
      "type": "Event",
+     "npc": 14695,
+     "model": 14699,
+     "px": 28.5,
+     "py": 33.6,
      "items": [
       {
        "item": "Lord Blackwood's Blade",
@@ -3387,6 +3680,8 @@
      "n": 10,
      "name": "Darkmaster Gandling",
      "type": "Final boss",
+     "npc": 1853,
+     "model": 11070,
      "items": [
       {
        "item": "Don Mauricio's Band of Domination",
@@ -3755,11 +4050,20 @@
   {
    "name": "Stratholme: Live",
    "levels": "58-60",
+   "map": {
+    "id": 2017,
+    "x0": 7.2,
+    "y0": 38.6,
+    "x1": 62.7,
+    "y1": 87.4
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Skul",
      "type": "Rare",
+     "npc": 10393,
+     "model": 2606,
      "items": [
       {
        "item": "Skul's Cold Embrace",
@@ -3785,6 +4089,8 @@
      "n": 2,
      "name": "Hearthsinger Forresten",
      "type": "Rare",
+     "npc": 10558,
+     "model": 10482,
      "items": [
       {
        "item": "Magister's Boots",
@@ -3816,6 +4122,8 @@
      "n": 3,
      "name": "Postmaster Malown",
      "type": "Summoned",
+     "npc": 11143,
+     "model": 10669,
      "items": [
       {
        "item": "The Postmaster's Tunic",
@@ -3859,6 +4167,10 @@
      "n": 4,
      "name": "The Unforgiven",
      "type": "Boss",
+     "npc": 10516,
+     "model": 10771,
+     "px": 49.8,
+     "py": 48.3,
      "items": [
       {
        "item": "Mask of the Unforgiven",
@@ -3890,6 +4202,8 @@
      "n": 5,
      "name": "Timmy the Cruel",
      "type": "Boss",
+     "npc": 10808,
+     "model": 571,
      "items": [
       {
        "item": "Vambraces of the Sadist",
@@ -3927,6 +4241,10 @@
      "n": 6,
      "name": "Cannon Master Willey",
      "type": "Boss",
+     "npc": 10997,
+     "model": 10674,
+     "px": 16.5,
+     "py": 63.1,
      "items": [
       {
        "item": "Willey's Portable Howitzer",
@@ -3994,6 +4312,10 @@
      "n": 7,
      "name": "Archivist Galford",
      "type": "Boss",
+     "npc": 10811,
+     "model": 10544,
+     "px": 27.8,
+     "py": 75.1,
      "items": [
       {
        "item": "Tome of Knowledge",
@@ -4031,6 +4353,8 @@
      "n": 8,
      "name": "Sothos and Jarien's Heirlooms",
      "type": "Summoned",
+     "npc": 16101,
+     "model": 16018,
      "items": [
       {
        "item": "Ironweave Robe",
@@ -4062,6 +4386,10 @@
      "n": 9,
      "name": "Balzaphon",
      "type": "Event",
+     "npc": 14684,
+     "model": 7919,
+     "px": 53.5,
+     "py": 46.7,
      "items": [
       {
        "item": "Chains of the Lich",
@@ -4087,6 +4415,10 @@
      "n": 10,
      "name": "Grand Crusader Dathrohan / Balnazzar",
      "type": "Final boss",
+     "npc": 10813,
+     "model": 10691,
+     "px": 23.8,
+     "py": 79.2,
      "items": [
       {
        "item": "Star of Mystaria",
@@ -4168,11 +4500,22 @@
   {
    "name": "Stratholme: Undead",
    "levels": "58-60",
+   "map": {
+    "id": 2017,
+    "x0": 32.7,
+    "y0": 6.2,
+    "x1": 80.5,
+    "y1": 63.5
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Stonespine",
      "type": "Rare",
+     "npc": 10809,
+     "model": 7856,
+     "px": 62.7,
+     "py": 35.6,
      "items": [
       {
        "item": "Stoneskin Gargoyle Cape",
@@ -4198,6 +4541,10 @@
      "n": 2,
      "name": "Baroness Anastari",
      "type": "Boss",
+     "npc": 10436,
+     "model": 10698,
+     "px": 69.5,
+     "py": 34.3,
      "items": [
       {
        "item": "Banshee Finger",
@@ -4259,6 +4606,10 @@
      "n": 3,
      "name": "Nerub'enkan",
      "type": "Boss",
+     "npc": 10437,
+     "model": 9793,
+     "px": 56.8,
+     "py": 34.3,
      "items": [
       {
        "item": "Husk of Nerub'enkan",
@@ -4320,6 +4671,10 @@
      "n": 4,
      "name": "Maleki the Pallid",
      "type": "Boss",
+     "npc": 10438,
+     "model": 10546,
+     "px": 64.9,
+     "py": 15.8,
      "items": [
       {
        "item": "Skull of Burning Shadows",
@@ -4381,6 +4736,10 @@
      "n": 5,
      "name": "Magistrate Barthilas",
      "type": "Boss",
+     "npc": 10435,
+     "model": 10433,
+     "px": 62.9,
+     "py": 53.9,
      "items": [
       {
        "item": "Idol of Brutality",
@@ -4424,6 +4783,8 @@
      "n": 6,
      "name": "Ramstein the Gorger",
      "type": "Boss",
+     "npc": 10439,
+     "model": 12818,
      "items": [
       {
        "item": "Animated Chain Necklace",
@@ -4473,6 +4834,10 @@
      "n": 7,
      "name": "Baron Rivendare",
      "type": "Final boss",
+     "npc": 10440,
+     "model": 10729,
+     "px": 43.7,
+     "py": 15.8,
      "items": [
       {
        "item": "Cape of the Black Baron",
@@ -4614,11 +4979,20 @@
   {
    "name": "The Temple of Atal'Hakkar",
    "levels": "52-58",
+   "map": {
+    "id": 1477,
+    "x0": 14.2,
+    "y0": 0,
+    "x1": 81.7,
+    "y1": 97.5
+   },
    "bosses": [
     {
      "n": 1,
      "name": "Atal'alarion",
      "type": "Boss",
+     "npc": 8580,
+     "model": 7873,
      "items": [
       {
        "item": "Darkwater Bracers",
@@ -4644,6 +5018,8 @@
      "n": 2,
      "name": "Spawn of Hakkar",
      "type": "Boss",
+     "npc": 5708,
+     "model": 4065,
      "items": [
       {
        "item": "Slitherscale Boots",
@@ -4663,6 +5039,8 @@
      "n": 3,
      "name": "Jammal'an the Prophet",
      "type": "Boss",
+     "npc": 5710,
+     "model": 6708,
      "items": [
       {
        "item": "Wanderer's Gloves",
@@ -4694,6 +5072,8 @@
      "n": 4,
      "name": "Ogom the Wretched",
      "type": "Boss",
+     "npc": 5711,
+     "model": 6709,
      "items": [
       {
        "item": "Blade of the Wretched",
@@ -4719,6 +5099,8 @@
      "n": 5,
      "name": "Shade of Hakkar",
      "type": "Boss",
+     "npc": 8440,
+     "model": 7690,
      "items": [
       {
        "item": "Embrace of the Wind Serpent",
@@ -4732,6 +5114,8 @@
      "n": 6,
      "name": "Shade of Eranikus",
      "type": "Final boss",
+     "npc": 5709,
+     "model": 7806,
      "items": [
       {
        "item": "Dragon's Call",

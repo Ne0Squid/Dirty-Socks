@@ -87,6 +87,24 @@ details.boss>summary:focus-visible{outline:2px solid var(--accent);outline-offse
 .badge{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
 .badge.fin{color:var(--accent);border-color:var(--accent)}
 .cnt{margin-left:auto;color:var(--muted);font-size:.85rem}
+.por{flex:none;width:52px;height:52px;border-radius:10px;background:#12151a;border:1px solid var(--line);overflow:hidden;display:block}
+.por img{display:block;width:100%;height:100%;object-fit:contain}
+details.boss.flash>summary{animation:flash 1.4s ease-out}
+@keyframes flash{0%,35%{background:color-mix(in srgb,var(--accent) 28%,transparent)}100%{background:transparent}}
+details.dmap{padding:0;margin-bottom:14px;overflow:hidden}
+details.dmap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;flex-wrap:wrap}
+details.dmap>summary::-webkit-details-marker{display:none}
+details.dmap>summary::before{content:"";width:0;height:0;border-left:6px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent;flex:none;transition:transform .15s}
+details.dmap[open]>summary::before{transform:rotate(90deg)}
+details.dmap>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mapwrap{background:#000;border-top:1px solid var(--line);display:flex;justify-content:center}
+.mapbox{position:relative;overflow:hidden;width:100%}
+.mapimg{position:absolute;display:block;max-width:none;height:auto;aspect-ratio:1024/683;user-select:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-text);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.7);font:700 .72rem/1 Inter,system-ui,sans-serif;padding:0;cursor:pointer;display:grid;place-items:center;transition:transform .12s}
+.pin.fin{border-color:#ffd25a;box-shadow:0 0 0 2px #000,0 0 8px #ffd25a}
+.pin:hover,.pin.on,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.3);z-index:3;outline:none}
+.pin:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent)}
+.mapnote{margin:0;padding:10px 16px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;line-height:1.5}
 .tw{overflow-x:auto;border-top:1px solid var(--line)}
 table.loot{width:100%;border-collapse:collapse;font-size:.92rem}
 .loot th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 16px;font-weight:600;border-bottom:1px solid var(--line)}
@@ -95,7 +113,8 @@ table.loot{width:100%;border-collapse:collapse;font-size:.92rem}
 .loot .it{font-weight:600}.loot .mu{color:var(--muted)}
 .res{margin-top:22px}
 .empty{color:var(--muted);padding:18px 4px}
-@media (max-width:640px){.loot th:nth-child(3),.loot td:nth-child(3){display:none}details.boss>summary{padding:12px}.loot td,.loot th{padding:8px 12px}}
+@media (max-width:640px){.loot th:nth-child(3),.loot td:nth-child(3){display:none}details.boss>summary{padding:12px}.loot td,.loot th{padding:8px 12px}.por{width:44px;height:44px}.pin{width:22px;height:22px;font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){details.boss.flash>summary{animation:none}.pin{transition:none}}
 </style>
 </head>
 <body>
@@ -143,6 +162,19 @@ function rows(items){
   const showC=items.some(i=>i.chance);
   return `<div class="tw"><table class="loot"><thead><tr><th>Item</th><th>Slot</th><th>Type</th>${showC?"<th>Drop chance</th>":""}</tr></thead><tbody>${items.map(i=>`<tr><td class="it">${DSTips.span(i.item)}</td><td class="${i.slot==="Not yet discovered"?"mu":""}">${esc(i.slot==="Not yet discovered"?"Slot unknown":i.slot||"")}</td><td class="mu">${esc(i.kind||"")}</td>${showC?`<td class="mu">${esc(chance(i))}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
 }
+const thumb=id=>`https://wow.zamimg.com/modelviewer/classicplus/webthumbs/npc/${id&255}/${id}.webp`;
+const mapUrl=id=>`https://wow.zamimg.com/images/wow/classicplus/maps/enus/original/${id}.jpg`;
+let mapOpen=innerWidth>640;
+function mapHtml(list){
+  const m=cur.map;if(!m)return"";
+  const cw=m.x1-m.x0,ch=m.y1-m.y0,asp=(cw*1024)/(ch*683);
+  const pinned=list.filter(b=>b.px!=null),loose=list.filter(b=>b.px==null);
+  const pins=pinned.map(b=>`<button type="button" class="pin${b.type==="Final boss"?" fin":""}" data-pin="${b.n}" style="left:${((b.px-m.x0)/cw*100).toFixed(2)}%;top:${((b.py-m.y0)/ch*100).toFixed(2)}%" title="${b.n}. ${esc(b.name)}" aria-label="Boss ${b.n}: ${esc(b.name)}">${b.n}</button>`).join("");
+  const note=pinned.length
+    ?`Pins show where each boss stands in the game data. Click one to jump to its loot.${loose.length?` Not pinned (summoned, random or roaming): ${loose.map(b=>esc(b.name)).join(", ")}.`:""}`
+    :`Layout only: boss positions are not marked on this map yet.`;
+  return `<details class="card dmap"${mapOpen?" open":""}><summary><span class="bt">Dungeon map</span><span class="muted">${pinned.length?`${pinned.length} of ${list.length} bosses pinned`:"layout only"}</span></summary><div class="mapwrap"><div class="mapbox" style="aspect-ratio:${asp.toFixed(3)};max-width:${Math.round(480*asp)}px"><img class="mapimg" src="${mapUrl(m.id)}" alt="Layout of ${esc(cur.name)}" loading="lazy" decoding="async" style="left:${(-m.x0/cw*100).toFixed(2)}%;top:${(-m.y0/ch*100).toFixed(2)}%;width:${(10000/cw).toFixed(2)}%" onerror="this.parentNode.innerHTML='<p style=&quot;color:#bbb;padding:24px;margin:0&quot;>The map image could not be loaded.</p>'">${pins}</div></div><p class="mapnote">${note} Map art from Wowhead; positions from the open CMaNGOS database, lined up by eye, so expect them to be slightly off.</p></details>`;
+}
 const badge=t=>t==="Boss"?"":`<span class="badge${t==="Final boss"?" fin":""}">${esc(t.replace(/^Boss \((.*)\)$/,"$1"))}</span>`;
 function pick(id,fromHash){
   cur=D.find(d=>slug(d.name)===id)||D[0];
@@ -166,11 +198,24 @@ function draw(){
   const bosses=cur.bosses.map(b=>({b,items:b.items.filter(slotOk)})).filter(x=>x.items.length);
   const trash=(TRASH[cur.trashGroup]||[]).filter(slotOk);
   const drops=bosses.reduce((n,x)=>n+x.items.length,0);
+  const por=cur.bosses.filter(b=>b.model).length*2>=cur.bosses.length;
+  const portrait=b=>por?`<span class="por">${b.model?`<img src="${thumb(b.model)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`:"";
   view.innerHTML=`<div class="dhead"><h3>${esc(cur.name)}</h3><span class="muted">Level ${esc(cur.levels)} · ${cur.bosses.length} bosses · ${drops} ${sv()?esc(sv().toLowerCase())+" ":""}drops</span></div>`
-  +(bosses.length?bosses.map(({b,items})=>`<details class="card boss"${allOpen?" open":""}><summary><span class="bn">${b.n}</span><span class="bt">${esc(b.name)}</span>${badge(b.type)}<span class="cnt">${items.length} ${items.length===1?"item":"items"}</span></summary>${rows(items)}</details>`).join(""):`<p class="empty">No ${esc(sv().toLowerCase())} drops from bosses in this dungeon.</p>`)
+  +(bosses.length?mapHtml(bosses.map(x=>x.b)):"")
+  +(bosses.length?bosses.map(({b,items})=>`<details class="card boss" data-n="${b.n}"${allOpen?" open":""}><summary><span class="bn">${b.n}</span>${portrait(b)}<span class="bt">${esc(b.name)}</span>${badge(b.type)}<span class="cnt">${items.length} ${items.length===1?"item":"items"}</span></summary>${rows(items)}</details>`).join(""):`<p class="empty">No ${esc(sv().toLowerCase())} drops from bosses in this dungeon.</p>`)
   +(trash.length?`<details class="card boss"${allOpen?" open":""}><summary><span class="bn"></span><span class="bt">Trash drops</span><span class="badge">Not tied to a boss</span><span class="cnt">${trash.length} items</span></summary>${cur.trashGroup!==cur.name?`<p class="muted" style="margin:0;padding:10px 16px;border-top:1px solid var(--line)">Shared across ${esc(cur.trashGroup)}.</p>`:""}${rows(trash)}</details>`:"");
   $("toggle").textContent=allOpen?"Collapse all":"Expand all";
 }
+$("view").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("dmap"))mapOpen=e.target.open},true);
+$("view").addEventListener("click",e=>{
+  const pin=e.target.closest("[data-pin]");if(!pin)return;
+  const card=$("view").querySelector(`details.boss[data-n="${pin.dataset.pin}"]`);if(!card)return;
+  card.open=true;card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
+  card.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+});
+const hot=(e,on)=>{const c=e.target.closest&&e.target.closest("details.boss[data-n]");if(!c)return;const p=$("view").querySelector(`[data-pin="${c.dataset.n}"]`);if(p)p.classList.toggle("on",on)};
+$("view").addEventListener("mouseover",e=>hot(e,true));$("view").addEventListener("mouseout",e=>hot(e,false));
+$("view").addEventListener("focusin",e=>hot(e,true));$("view").addEventListener("focusout",e=>hot(e,false));
 $("dungeons").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
 $("q").addEventListener("input",draw);$("slot").addEventListener("change",draw);
 $("toggle").addEventListener("click",()=>{allOpen=!allOpen;document.querySelectorAll("#view details.boss").forEach(d=>d.open=allOpen);$("toggle").textContent=allOpen?"Collapse all":"Expand all"});
