@@ -87,8 +87,8 @@ details.boss>summary:focus-visible{outline:2px solid var(--accent);outline-offse
 .badge{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
 .badge.fin{color:var(--accent);border-color:var(--accent)}
 .cnt{margin-left:auto;color:var(--muted);font-size:.85rem}
-.por{flex:none;width:52px;height:52px;border-radius:10px;background:#12151a;border:1px solid var(--line);overflow:hidden;display:block}
-.por img{display:block;width:100%;height:100%;object-fit:contain}
+.por{flex:none;width:60px;height:60px;border-radius:10px;background:#12151a;border:1px solid var(--line);overflow:hidden;display:block}
+.por img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.55);transform-origin:50% 45%}
 details.boss.flash>summary{animation:flash 1.4s ease-out}
 @keyframes flash{0%,35%{background:color-mix(in srgb,var(--accent) 28%,transparent)}100%{background:transparent}}
 details.dmap{padding:0;margin-bottom:14px;overflow:hidden}
@@ -113,7 +113,7 @@ table.loot{width:100%;border-collapse:collapse;font-size:.92rem}
 .loot .it{font-weight:600}.loot .mu{color:var(--muted)}
 .res{margin-top:22px}
 .empty{color:var(--muted);padding:18px 4px}
-@media (max-width:640px){.loot th:nth-child(3),.loot td:nth-child(3){display:none}details.boss>summary{padding:12px}.loot td,.loot th{padding:8px 12px}.por{width:44px;height:44px}.pin{width:22px;height:22px;font-size:.66rem}}
+@media (max-width:640px){.loot th:nth-child(3),.loot td:nth-child(3){display:none}details.boss>summary{padding:12px}.loot td,.loot th{padding:8px 12px}.por{width:50px;height:50px}.pin{width:22px;height:22px;font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){details.boss.flash>summary{animation:none}.pin{transition:none}}
 </style>
 </head>
@@ -199,7 +199,7 @@ function draw(){
   const trash=(TRASH[cur.trashGroup]||[]).filter(slotOk);
   const drops=bosses.reduce((n,x)=>n+x.items.length,0);
   const por=cur.bosses.filter(b=>b.model).length*2>=cur.bosses.length;
-  const portrait=b=>por?`<span class="por">${b.model?`<img src="${thumb(b.model)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`:"";
+  const portrait=b=>por?`<span class="por">${b.model?`<img src="${thumb(b.model)}" alt="" width="60" height="60" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`:"";
   view.innerHTML=`<div class="dhead"><h3>${esc(cur.name)}</h3><span class="muted">Level ${esc(cur.levels)} · ${cur.bosses.length} bosses · ${drops} ${sv()?esc(sv().toLowerCase())+" ":""}drops</span></div>`
   +(bosses.length?mapHtml(bosses.map(x=>x.b)):"")
   +(bosses.length?bosses.map(({b,items})=>`<details class="card boss" data-n="${b.n}"${allOpen?" open":""}><summary><span class="bn">${b.n}</span>${portrait(b)}<span class="bt">${esc(b.name)}</span>${badge(b.type)}<span class="cnt">${items.length} ${items.length===1?"item":"items"}</span></summary>${rows(items)}</details>`).join(""):`<p class="empty">No ${esc(sv().toLowerCase())} drops from bosses in this dungeon.</p>`)
