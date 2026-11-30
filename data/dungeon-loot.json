@@ -9,12 +9,39 @@
   "Shaper's Terrace: the site lists 'Vitrix' with the combined drops of Bolt, Cinder and Snowtalon. It is kept as listed.",
   "Drop chance is only filled in where the source showed one. Quest rewards are not included.",
   "Stratholme: the site lists both sides together; bosses are split into Live and Undead using the standard layout.",
-  "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet."
+  "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet.",
+  "Dungeon maps are from the Dungeon Maps addon by KullThran, used with permission. The Lower Blackrock Spire map is not on the page yet."
  ],
  "dungeons": [
   {
    "name": "Blackmaw Hold",
    "levels": "55-60",
+   "maps": [
+    {
+     "label": "Floor 1",
+     "img": "images/dungeon-maps/blackmaw-hold-1.webp"
+    },
+    {
+     "label": "Floor 2",
+     "img": "images/dungeon-maps/blackmaw-hold-2.webp"
+    },
+    {
+     "label": "Floor 3",
+     "img": "images/dungeon-maps/blackmaw-hold-3.webp"
+    },
+    {
+     "label": "Floor 4",
+     "img": "images/dungeon-maps/blackmaw-hold-4.webp"
+    },
+    {
+     "label": "Floor 5",
+     "img": "images/dungeon-maps/blackmaw-hold-5.webp"
+    },
+    {
+     "label": "Floor 6",
+     "img": "images/dungeon-maps/blackmaw-hold-6.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -218,6 +245,16 @@
   {
    "name": "Blackrock Depths",
    "levels": "52-60",
+   "maps": [
+    {
+     "label": "Floor 1",
+     "img": "images/dungeon-maps/blackrock-depths-1.webp"
+    },
+    {
+     "label": "Floor 2",
+     "img": "images/dungeon-maps/blackrock-depths-2.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -1720,6 +1757,12 @@
   {
    "name": "Blackrock Spire: Upper",
    "levels": "56-60",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/upper-blackrock-spire.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -2234,6 +2277,16 @@
   {
    "name": "Dire Maul: East",
    "levels": "54-60",
+   "maps": [
+    {
+     "label": "Floor 1",
+     "img": "images/dungeon-maps/dire-maul-east-1.webp"
+    },
+    {
+     "label": "Floor 2",
+     "img": "images/dungeon-maps/dire-maul-east-2.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -2502,6 +2555,12 @@
   {
    "name": "Dire Maul: North",
    "levels": "54-60",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/dire-maul-north.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -2791,6 +2850,20 @@
   {
    "name": "Dire Maul: West",
    "levels": "54-60",
+   "maps": [
+    {
+     "label": "Floor 1",
+     "img": "images/dungeon-maps/dire-maul-west-1.webp"
+    },
+    {
+     "label": "Floor 2",
+     "img": "images/dungeon-maps/dire-maul-west-2.webp"
+    },
+    {
+     "label": "Floor 3",
+     "img": "images/dungeon-maps/dire-maul-west-3.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -3128,6 +3201,24 @@
   {
    "name": "Scholomance",
    "levels": "58-60",
+   "maps": [
+    {
+     "label": "Floor 1",
+     "img": "images/dungeon-maps/scholomance-1.webp"
+    },
+    {
+     "label": "Floor 2",
+     "img": "images/dungeon-maps/scholomance-2.webp"
+    },
+    {
+     "label": "Floor 3",
+     "img": "images/dungeon-maps/scholomance-3.webp"
+    },
+    {
+     "label": "Floor 4",
+     "img": "images/dungeon-maps/scholomance-4.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -3675,6 +3766,12 @@
   {
    "name": "Shaper's Terrace",
    "levels": "58-60",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/shapers-terrace.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -3926,6 +4023,12 @@
   {
    "name": "Stratholme: Live",
    "levels": "58-60",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/stratholme-living.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -4359,6 +4462,12 @@
   {
    "name": "Stratholme: Undead",
    "levels": "58-60",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/stratholme-undead.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
@@ -4819,6 +4928,12 @@
   {
    "name": "The Temple of Atal'Hakkar",
    "levels": "52-58",
+   "maps": [
+    {
+     "label": "Map",
+     "img": "images/dungeon-maps/sunken-temple.webp"
+    }
+   ],
    "bosses": [
     {
      "n": 1,
