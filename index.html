@@ -102,6 +102,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <script src="js/news-format.js"></script>
 <script src="js/news-slider.js" defer></script>
 <script src="js/nav.js"></script>
+<script src="js/raids.js"></script>
 
 <section class="splash" aria-label="Welcome">
   <h1 class="sr">Dirty Socks</h1>
@@ -134,7 +135,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <section id="raidprog">
   <h2>Raid Progression</h2>
   <div class="grid" id="raids"></div>
-  <p class="muted" style="margin-top:12px">All three raids unlock for level 60 characters on December 9, 2026.</p>
+  <p class="muted" id="raidnote" style="margin-top:12px">All three raids unlock for level 60 characters on December 9, 2026.</p>
 </section>
 <section id="waypath">
   <h2>Waypath+ addon</h2>
@@ -161,15 +162,13 @@ const dkey=n=>String(n).toLowerCase().replace(/[’']/g,"").replace(/^the\s+/,""
 function killTime(bk,test){let best=null;for(const n in (bk||{})){if(!test(n))continue;const e=bk[n],t=e.first!=null?e.first:(e.seen?Date.parse(e.seen):null);if(t!=null&&(best==null||t<best))best=t}return best}
 function fmtKill(t){if(t==null)return"";const d=new Date(t),y=d.getFullYear()!==new Date().getFullYear();return d.toLocaleDateString("en-US",y?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"})}
 // ===== RAID PROGRESS: change "killed" by hand after each boss kill =====
-const raids=[ // bosses: a name, or [name, ...other words the kill statistic might use]
- {name:"The Barrow Deeps",size:10,bosses:["Deepscar Matriarch","Elder Tangleclaw","Khalith the Dreadspinner",["Well of Sorrow","Well of Sorrows"],"Amethrax","Del’lynar Songwood",["Ravus and Darlissa","Ravus","Darlissa"],"Sonya Darkhallow"]},
- {name:"Hyjal Summit",size:20,bosses:["Bandalar","Ancient of Decay","Time-Lost Battalion","Sylvestris Dusksong","Old Gloomlurker","Gharalis the Abyssal","Kathris the Haunted","Anara Chillwind","Elder Minderel","Tracker Stillwind","Council of Thorns","Nythus the Dreambound","The Wild King"]},
- {name:"Onyxia’s Lair",size:40,bosses:["Onyxia"],note:"Requires the Drakefire Amulet to enter"}
-];
+const raids=DS_RAIDS.raids; // the raid list lives in js/raids.js
 // Bosses are checked off automatically from the guild’s boss kill statistics.
 // To tick one by hand (if the statistics miss it), add its name here:
 const raidKilledByHand=[];
-const raidsOpen=new Date("2026-12-09T00:00:00");
+const raidsOpen=DS_RAIDS.open;
+// After the raids open, the note under the raid cards stops announcing the unlock date.
+if(new Date()>=raidsOpen)document.getElementById("raidnote").textContent="The raids are open. Bosses are checked off automatically from the guild’s kill statistics.";
 // =====================================================================
 (function(){
   const units=document.getElementById("cdunits"),box=document.getElementById("countdown");

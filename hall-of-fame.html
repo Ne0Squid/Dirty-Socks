@@ -101,6 +101,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <body>
 <nav></nav>
 <script src="js/nav.js"></script>
+<script src="js/raids.js"></script>
 
 <h1 class="sr">Dirty Socks</h1>
 
@@ -121,11 +122,11 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
   <h2>Guild Awards</h2>
   <div class="awards" id="awards"></div>
 </section>
-<!-- Guild Firsts is parked until we have better categories: delete the "hidden" attribute to show it again. -->
-<section style="padding-top:8px" hidden>
-  <h2>Guild Firsts</h2>
+<!-- Raid Firsts shows up by itself when the raids open (the date is in js/raids.js). -->
+<section id="raidfirsts" style="padding-top:8px" hidden>
+  <h2>Raid Firsts</h2>
   <div class="card"><table class="firsts" id="firsts"></table></div>
-  <p class="muted" style="margin-top:12px">Dates are the earliest kill recorded by the Armory for each boss. Raid firsts will be added when the raids unlock on December 9, 2026.</p>
+  <p class="muted" style="margin-top:12px">The first boss kill in each raid, as recorded by the Armory.</p>
 </section>
 </main>
 
@@ -170,6 +171,18 @@ function autoCleared(bk){
 // When a dungeon or boss was first cleared: the earliest kill time Blizzard shows, or the first run that noticed the kill.
 function killTime(bk,test){let best=null;for(const n in (bk||{})){if(!test(n))continue;const e=bk[n],t=e.first!=null?e.first:(e.seen?Date.parse(e.seen):null);if(t!=null&&(best==null||t<best))best=t}return best}
 function fmtKill(t){if(t==null)return"";const d=new Date(t),y=d.getFullYear()!==new Date().getFullYear();return d.toLocaleDateString("en-US",y?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"})}
+// The earliest kill among a raid's bosses. A kill statistic belongs to a raid when its "(Place)" is the raid's name or it names one of the raid's bosses.
+function raidFirst(raid,bk){
+  let best=null;
+  for(const stat in (bk||{})){
+    const e=bk[stat],t=e.first!=null?e.first:(e.seen?Date.parse(e.seen):null);if(t==null)continue;
+    const place=(stat.match(/\(([^)]+)\)\s*$/)||[])[1]||"";
+    const boss=raid.bosses.map(b=>Array.isArray(b)?b:[b]).find(ws=>ws.some(w=>dkey(stat).includes(dkey(w))));
+    if(!(place&&dkey(place)===dkey(raid.name))&&!boss)continue;
+    if(!best||t<best.t)best={t,boss:boss?boss[0]:stat.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s+kills?$/i,"")};
+  }
+  return best;
+}
 function drawDungeons(bk){
   const auto=autoCleared(bk);
   const list=dungeons.map(([name,min,max,isNew])=>({name,min,max,isNew:!!isNew})).sort((a,b)=>a.min-b.min||a.max-b.max);
@@ -224,15 +237,13 @@ function draw(g){
     const w=list[0];
     return `<div class="card award"><h3>${t}</h3><p class="muted desc">${d}</p>`+(w?`<div class="win"><strong>${esc(full(w.m))}</strong><span class="val">${f(w.v)}</span></div>`+list.slice(1).map((r,k)=>`<div class="runner"><span>${k+2}. ${esc(full(r.m))}</span><span>${f(r.v)}</span></div>`).join(""):`<p class="muted" style="margin:0">Nobody yet.</p>`)+`</div>`;
   }).join("");
-  // ---- Firsts: earliest recorded kill for each boss, plus the raids that are still locked
-  const kills=Object.entries(g.bossKills||{}).filter(([,b])=>b.first).map(([n,b])=>({n,t:b.first,place:(n.match(/\(([^)]+)\)\s*$/)||[])[1]||""})).sort((a,b)=>a.t-b.t);
-  const nice=n=>n.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s+kills?$/i,"");
-  const rows=kills.slice(0,5).map((k,i)=>`<tr><td>${i==0?"First Blood · ":""}<strong>${esc(nice(k.n))}</strong> <span class="muted">${esc(k.place)}</span></td><td>${dfmt(k.t)}</td></tr>`);
-  ["The Barrow Deeps","Hyjal Summit","Onyxia's Lair"].forEach(r=>{
-    const k=kills.find(x=>x.place.toLowerCase().replace(/’/g,"'")===r.toLowerCase());
-    rows.push(k?`<tr><td>First ${esc(r)} kill · <strong>${esc(nice(k.n))}</strong></td><td>${dfmt(k.t)}</td></tr>`:`<tr><td class="lock">First ${esc(r)} kill</td><td>Unlocks Dec 9</td></tr>`);
-  });
-  document.getElementById("firsts").innerHTML=rows.join("");
+  // ---- Raid Firsts: the earliest recorded boss kill in each raid. The section appears when the raids open.
+  document.getElementById("raidfirsts").hidden=new Date()<DS_RAIDS.open;
+  document.getElementById("firsts").innerHTML=DS_RAIDS.raids.map(r=>{
+    const f=raidFirst(r,g.bossKills);
+    const rn=r.name.replace(/^The\s+/,""); // "First Barrow Deeps kill", not "First The Barrow Deeps kill"
+    return f?`<tr><td>First ${esc(rn)} kill · <strong>${esc(f.boss)}</strong></td><td>${dfmt(f.t)}</td></tr>`:`<tr><td class="lock">First ${esc(rn)} kill</td><td>Not yet</td></tr>`;
+  }).join("");
 }
 drawDungeons(null);
 fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(draw);

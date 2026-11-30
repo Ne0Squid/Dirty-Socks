@@ -8,7 +8,7 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 |---|---|
 | `*.html` (root) | The pages. They stay in the root so the clean URLs work (`/roster`, `/bis`, ...). `404.html` doubles as the template for the built news pages. |
 | `css/` | Shared styles (`news.css`, `christmas.css`). Most page styles are inline in each page. |
-| `js/` | Shared scripts: `nav.js` (menu and login), `auth-config.js`, `tooltips.js`, `faction.js`, the news scripts and `christmas.js`. |
+| `js/` | Shared scripts: `nav.js` (menu and login), `auth-config.js`, `tooltips.js`, `faction.js`, `raids.js` (the raid list and when raids open), the news scripts and `christmas.js`. |
 | `data/` | Hand-edited and bot-updated site data: `bis.json`, `dungeon-loot.json`, `item-ids.json`, `item-stats.json`, `patch-notes.json`, `raid-roster.json`, `accounts.json`. |
 | `guild-data.json`, `characters/` | Written hourly by the *Update guild data* workflow. The Worker reads `guild-data.json` from the site root, so these two stay in the root. |
 | `news/` | Static news pages, rebuilt nightly by `scripts/build-news.mjs` (don't edit by hand). |
