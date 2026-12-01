@@ -108,7 +108,7 @@ details.dmap>summary:focus-visible{outline:2px solid var(--accent);outline-offse
 .maplink{display:block;position:relative;width:100%;max-width:869px;line-height:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000}
 .mapimg{display:block;width:100%;height:auto;aspect-ratio:869/579}
 .mapwrap{position:relative}
-.pin{position:absolute;width:4.4%;min-width:28px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid transparent;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .12s,box-shadow .12s}
+.pin{position:absolute;width:4.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid transparent;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .12s,box-shadow .12s}
 .pin:hover,.pin:focus-visible{border-color:#fff;box-shadow:0 0 0 2px var(--accent),0 0 14px 4px rgba(255,214,102,.7);outline:none}
 .pintip{position:absolute;z-index:3;max-width:min(260px,80%);background:rgba(10,12,16,.96);color:#f4ead2;border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:600 12px/1.3 Inter,system-ui,sans-serif;line-height:1.3;pointer-events:none;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .pintip[hidden]{display:none}
@@ -239,7 +239,14 @@ function goBoss(n){
   setTimeout(()=>el.classList.remove("hit"),1900);
   const s=el.querySelector("summary");if(s)s.focus({preventScroll:true});
 }
-$("view").addEventListener("click",e=>{const p=e.target.closest(".pin");if(p){hideTip();goBoss(p.dataset.n)}});
+$("view").addEventListener("click",e=>{
+  let p=e.target.closest(".pin");
+  if(!p&&e.target.closest(".maplink")){ // a tap that just misses a small icon still picks the nearest one
+    let best=24;
+    e.target.closest(".maplink").querySelectorAll(".pin").forEach(x=>{const r=x.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<best){best=d;p=x}});
+  }
+  if(p){hideTip();goBoss(p.dataset.n)}
+});
 $("view").addEventListener("pointerover",e=>{const p=e.target.closest&&e.target.closest(".pin");if(p&&e.pointerType!=="touch")showTip(p)});
 $("view").addEventListener("pointerout",e=>{if(e.target.closest&&e.target.closest(".pin"))hideTip()});
 $("view").addEventListener("focusin",e=>{const p=e.target.closest&&e.target.closest(".pin");if(p)showTip(p)});
