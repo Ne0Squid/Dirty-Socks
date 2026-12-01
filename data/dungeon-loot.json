@@ -18,11 +18,35 @@
    "maps": [
     {
      "label": "Floor 1",
-     "img": "images/dungeon-maps/blackmaw-hold-1.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-1.webp",
+     "pins": [
+      {
+       "boss": "Bonesnout the Unbroken",
+       "x": 71.35,
+       "y": 77.03
+      },
+      {
+       "boss": "Moontouched Wanderer",
+       "x": 59.15,
+       "y": 83.94
+      },
+      {
+       "boss": "Impaan the Imprisoner",
+       "x": 42.58,
+       "y": 69.78
+      }
+     ]
     },
     {
      "label": "Floor 2",
-     "img": "images/dungeon-maps/blackmaw-hold-2.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-2.webp",
+     "pins": [
+      {
+       "boss": "Withermaw",
+       "x": 71.69,
+       "y": 26.6
+      }
+     ]
     },
     {
      "label": "Floor 3",
@@ -30,19 +54,47 @@
     },
     {
      "label": "Floor 4",
-     "img": "images/dungeon-maps/blackmaw-hold-4.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-4.webp",
+     "pins": [
+      {
+       "boss": "Unbound Spirit",
+       "x": 58.8,
+       "y": 34.72
+      }
+     ]
     },
     {
      "label": "Floor 5",
-     "img": "images/dungeon-maps/blackmaw-hold-5.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-5.webp",
+     "pins": [
+      {
+       "boss": "Elder Shaman Bloodmane",
+       "x": 44.99,
+       "y": 35.92
+      }
+     ]
     },
     {
      "label": "Floor 6",
-     "img": "images/dungeon-maps/blackmaw-hold-6.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-6.webp",
+     "pins": [
+      {
+       "boss": "Blackmaw Behemoth",
+       "x": 56.04,
+       "y": 34.37
+      }
+     ]
     },
     {
      "label": "Floor 7",
-     "img": "images/dungeon-maps/blackmaw-hold-7.webp"
+     "img": "images/dungeon-maps/blackmaw-hold-7.webp",
+     "pins": [
+      {
+       "boss": "Varrox Bleakhoof",
+       "x": 63.98,
+       "y": 58.38
+      }
+     ]
     }
    ],
    "bosses": [
@@ -251,11 +303,122 @@
    "maps": [
     {
      "label": "Floor 1",
-     "img": "images/dungeon-maps/blackrock-depths-1.webp"
+     "img": "images/dungeon-maps/blackrock-depths-1.webp",
+     "pins": [
+      {
+       "boss": "Lord Incendius",
+       "x": 56.62,
+       "y": 30.74
+      },
+      {
+       "boss": "Lord Roccor",
+       "x": 55.81,
+       "y": 66.67
+      },
+      {
+       "boss": "Fineous Darkvire",
+       "x": 63.75,
+       "y": 20.73
+      },
+      {
+       "boss": "Houndmaster Grebmar",
+       "x": 53.74,
+       "y": 56.99
+      },
+      {
+       "boss": "Bael'Gar",
+       "x": 25.32,
+       "y": 53.02
+      },
+      {
+       "boss": "High Interrogator Gerstahn",
+       "x": 47.64,
+       "y": 91.88
+      }
+     ]
     },
     {
      "label": "Floor 2",
-     "img": "images/dungeon-maps/blackrock-depths-2.webp"
+     "img": "images/dungeon-maps/blackrock-depths-2.webp",
+     "pins": [
+      {
+       "boss": "Magmus",
+       "x": 79.86,
+       "y": 11.4
+      },
+      {
+       "boss": "Pyromancer Loregrain",
+       "x": 55.12,
+       "y": 94.47
+      },
+      {
+       "boss": [
+        "Anub'shiah",
+        "Eviscerator",
+        "Gorosh the Dervish",
+        "Grizzle",
+        "Hedrum the Creeper",
+        "Ok'thor the Breaker"
+       ],
+       "label": "Ring of Law",
+       "x": 52.93,
+       "y": 88.26
+      },
+      {
+       "boss": "Emperor Dagran Thaurissan",
+       "x": 88.26,
+       "y": 11.4
+      },
+      {
+       "boss": "Ambassador Flamelash",
+       "x": 53.97,
+       "y": 48.19
+      },
+      {
+       "boss": "Phalanx",
+       "x": 53.51,
+       "y": 62.87
+      },
+      {
+       "boss": "Golem Lord Argelmach",
+       "x": 36.71,
+       "y": 64.77
+      },
+      {
+       "boss": "Hurley Blackbreath",
+       "x": 45.8,
+       "y": 59.93
+      },
+      {
+       "boss": "Warder Stilgiss",
+       "x": 60.41,
+       "y": 65.63
+      },
+      {
+       "boss": [
+        "Doom'rel",
+        "Anger'rel"
+       ],
+       "label": "The Seven",
+       "x": 54.09,
+       "y": 24.35
+      },
+      {
+       "boss": "Plugger Spazzring",
+       "x": 49.48,
+       "y": 62.18
+      },
+      {
+       "boss": "Princess Moira Bronzebeard",
+       "x": 95.05,
+       "y": 11.57
+      },
+      {
+       "boss": "General Angerforge",
+       "x": 36.48,
+       "y": 82.04
+      }
+     ]
     }
    ],
    "bosses": [
@@ -1763,7 +1926,62 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/upper-blackrock-spire.webp"
+     "img": "images/dungeon-maps/upper-blackrock-spire.webp",
+     "pins": [
+      {
+       "boss": "Pyroguard Emberseer",
+       "x": 13.35,
+       "y": 28.5
+      },
+      {
+       "boss": "Solakar Flamewreath",
+       "x": 22.9,
+       "y": 41.28
+      },
+      {
+       "boss": "Gyth",
+       "x": 61.8,
+       "y": 39.03
+      },
+      {
+       "boss": "Warchief Rend Blackhand",
+       "x": 61.8,
+       "y": 43.01
+      },
+      {
+       "boss": "The Beast",
+       "x": 79.63,
+       "y": 50.26
+      },
+      {
+       "boss": "Lord Valthalak",
+       "x": 81.01,
+       "y": 56.13
+      },
+      {
+       "boss": "General Drakkisath",
+       "x": 46.14,
+       "y": 72.71
+      },
+      {
+       "boss": [
+        "Jed Runewatcher",
+        "Goraluk Anvilcrack"
+       ],
+       "label": "Jed Runewatcher / Goraluk Anvilcrack",
+       "x": 43.27,
+       "y": 43.52
+      },
+      {
+       "boss": [
+        "Jed Runewatcher",
+        "Goraluk Anvilcrack"
+       ],
+       "label": "Jed Runewatcher / Goraluk Anvilcrack",
+       "x": 48.22,
+       "y": 43.35
+      }
+     ]
     }
    ],
    "bosses": [
@@ -2283,11 +2501,40 @@
    "maps": [
     {
      "label": "Floor 1",
-     "img": "images/dungeon-maps/dire-maul-east-1.webp"
+     "img": "images/dungeon-maps/dire-maul-east-1.webp",
+     "pins": [
+      {
+       "boss": "Pusillin",
+       "x": 76.29,
+       "y": 44.21
+      },
+      {
+       "boss": "Lethtendris",
+       "x": 44.07,
+       "y": 47.84
+      }
+     ]
     },
     {
      "label": "Floor 2",
-     "img": "images/dungeon-maps/dire-maul-east-2.webp"
+     "img": "images/dungeon-maps/dire-maul-east-2.webp",
+     "pins": [
+      {
+       "boss": "Alzzin the Wildshaper",
+       "x": 56.85,
+       "y": 28.5
+      },
+      {
+       "boss": "Hydrospawn",
+       "x": 53.86,
+       "y": 71.16
+      },
+      {
+       "boss": "Zevrim Thornhoof",
+       "x": 57.77,
+       "y": 73.92
+      }
+     ]
     }
    ],
    "bosses": [
@@ -2561,7 +2808,34 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/dire-maul-north.webp"
+     "img": "images/dungeon-maps/dire-maul-north.webp",
+     "pins": [
+      {
+       "boss": "Stomper Kreeg",
+       "x": 61.33,
+       "y": 68.91
+      },
+      {
+       "boss": "Guard Fengus",
+       "x": 49.6,
+       "y": 77.72
+      },
+      {
+       "boss": "Captain Kromcrush",
+       "x": 31.99,
+       "y": 50.26
+      },
+      {
+       "boss": "Cho'Rush the Observer",
+       "x": 30.26,
+       "y": 28.67
+      },
+      {
+       "boss": "King Gordok",
+       "x": 32.11,
+       "y": 22.63
+      }
+     ]
     }
    ],
    "bosses": [
@@ -2856,15 +3130,51 @@
    "maps": [
     {
      "label": "Floor 1",
-     "img": "images/dungeon-maps/dire-maul-west-1.webp"
+     "img": "images/dungeon-maps/dire-maul-west-1.webp",
+     "pins": [
+      {
+       "boss": "Tendris Warpwood",
+       "x": 33.83,
+       "y": 53.37
+      },
+      {
+       "boss": "Illyanna Ravenoak",
+       "x": 20.48,
+       "y": 77.2
+      }
+     ]
     },
     {
      "label": "Floor 2",
-     "img": "images/dungeon-maps/dire-maul-west-2.webp"
+     "img": "images/dungeon-maps/dire-maul-west-2.webp",
+     "pins": [
+      {
+       "boss": "Tsu'zee",
+       "x": 32.45,
+       "y": 13.99
+      },
+      {
+       "boss": "Magister Kalendris",
+       "x": 34.06,
+       "y": 44.73
+      }
+     ]
     },
     {
      "label": "Floor 3",
-     "img": "images/dungeon-maps/dire-maul-west-3.webp"
+     "img": "images/dungeon-maps/dire-maul-west-3.webp",
+     "pins": [
+      {
+       "boss": "Immol'thar",
+       "x": 35.21,
+       "y": 57.17
+      },
+      {
+       "boss": "Prince Tortheldrin",
+       "x": 62.37,
+       "y": 22.8
+      }
+     ]
     }
    ],
    "bosses": [
@@ -3211,15 +3521,56 @@
     },
     {
      "label": "Floor 2",
-     "img": "images/dungeon-maps/scholomance-2.webp"
+     "img": "images/dungeon-maps/scholomance-2.webp",
+     "pins": [
+      {
+       "boss": "Kirtonos the Herald",
+       "x": 49.71,
+       "y": 3.97
+      },
+      {
+       "boss": "Marduk Blackpool",
+       "x": 44.53,
+       "y": 63.56
+      },
+      {
+       "boss": "Vectus",
+       "x": 48.45,
+       "y": 65.8
+      }
+     ]
     },
     {
      "label": "Floor 3",
-     "img": "images/dungeon-maps/scholomance-3.webp"
+     "img": "images/dungeon-maps/scholomance-3.webp",
+     "pins": [
+      {
+       "boss": "Rattlegore",
+       "x": 31.53,
+       "y": 64.25
+      }
+     ]
     },
     {
      "label": "Floor 4",
-     "img": "images/dungeon-maps/scholomance-4.webp"
+     "img": "images/dungeon-maps/scholomance-4.webp",
+     "pins": [
+      {
+       "boss": "Jandice Barov",
+       "x": 67.32,
+       "y": 5.7
+      },
+      {
+       "boss": "Darkmaster Gandling",
+       "x": 68.47,
+       "y": 29.88
+      },
+      {
+       "boss": "Ras Frostwhisper",
+       "x": 40.85,
+       "y": 88.08
+      }
+     ]
     }
    ],
    "bosses": [
@@ -3772,7 +4123,59 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/shapers-terrace.webp"
+     "img": "images/dungeon-maps/shapers-terrace.webp",
+     "pins": [
+      {
+       "boss": "Vitrix",
+       "x": 51.21,
+       "y": 29.71
+      },
+      {
+       "boss": "Venomridge",
+       "x": 37.51,
+       "y": 62.18
+      },
+      {
+       "boss": "Direhorn Matriarch",
+       "x": 84.81,
+       "y": 59.93
+      },
+      {
+       "boss": "Titanosaur",
+       "x": 8.52,
+       "y": 40.07
+      },
+      {
+       "boss": "Nanaya",
+       "x": 73.65,
+       "y": 58.72
+      },
+      {
+       "boss": "Thunderhoof",
+       "x": 63.06,
+       "y": 73.23
+      },
+      {
+       "boss": "Bolt",
+       "x": 42.81,
+       "y": 69.95
+      },
+      {
+       "boss": "Tor'Rel",
+       "x": 64.67,
+       "y": 38.34
+      },
+      {
+       "boss": "Snowtalon",
+       "x": 10.93,
+       "y": 13.82
+      },
+      {
+       "boss": "Cinder",
+       "x": 14.04,
+       "y": 62.52
+      }
+     ]
     }
    ],
    "bosses": [
@@ -4029,7 +4432,49 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/stratholme-living.webp"
+     "img": "images/dungeon-maps/stratholme-living.webp",
+     "pins": [
+      {
+       "boss": "Archivist Galford",
+       "x": 27.5,
+       "y": 74.61
+      },
+      {
+       "boss": "Timmy the Cruel",
+       "x": 49.71,
+       "y": 17.62
+      },
+      {
+       "boss": "Cannon Master Willey",
+       "x": 4.49,
+       "y": 50.6
+      },
+      {
+       "boss": "The Unforgiven",
+       "x": 73.65,
+       "y": 20.03
+      },
+      {
+       "boss": "Hearthsinger Forresten",
+       "x": 60.76,
+       "y": 32.3
+      },
+      {
+       "boss": "Grand Crusader Dathrohan / Balnazzar",
+       "x": 20.6,
+       "y": 81.52
+      },
+      {
+       "boss": "Postmaster Malown",
+       "x": 55.93,
+       "y": 68.05
+      },
+      {
+       "boss": "Skul",
+       "x": 57.65,
+       "y": 64.94
+      }
+     ]
     }
    ],
    "bosses": [
@@ -4468,7 +4913,44 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/stratholme-undead.webp"
+     "img": "images/dungeon-maps/stratholme-undead.webp",
+     "pins": [
+      {
+       "boss": "Magistrate Barthilas",
+       "x": 56.85,
+       "y": 15.72
+      },
+      {
+       "boss": "Baron Rivendare",
+       "x": 37.4,
+       "y": 19.52
+      },
+      {
+       "boss": "Stonespine",
+       "x": 65.13,
+       "y": 48.53
+      },
+      {
+       "boss": "Maleki the Pallid",
+       "x": 67.55,
+       "y": 22.45
+      },
+      {
+       "boss": "Nerub'enkan",
+       "x": 57.42,
+       "y": 45.77
+      },
+      {
+       "boss": "Baroness Anastari",
+       "x": 74.68,
+       "y": 46.63
+      },
+      {
+       "boss": "Ramstein the Gorger",
+       "x": 45.8,
+       "y": 19.52
+      }
+     ]
     }
    ],
    "bosses": [
@@ -4934,7 +5416,34 @@
    "maps": [
     {
      "label": "Map",
-     "img": "images/dungeon-maps/sunken-temple.webp"
+     "img": "images/dungeon-maps/sunken-temple.webp",
+     "pins": [
+      {
+       "boss": "Ogom the Wretched",
+       "x": 79.17,
+       "y": 39.21
+      },
+      {
+       "boss": "Jammal'an the Prophet",
+       "x": 76.29,
+       "y": 45.08
+      },
+      {
+       "boss": "Atal'alarion",
+       "x": 50.17,
+       "y": 45.08
+      },
+      {
+       "boss": "Shade of Eranikus",
+       "x": 66.86,
+       "y": 87.05
+      },
+      {
+       "boss": "Shade of Hakkar",
+       "x": 24.28,
+       "y": 44.91
+      }
+     ]
     }
    ],
    "bosses": [
