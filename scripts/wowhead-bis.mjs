@@ -222,7 +222,8 @@ export function check(bis) {
 
 // ---------- command line ----------
 
-if (typeof process !== "undefined" && process.argv && /wowhead-bis\.mjs$/.test(process.argv[1] || "")) {
+const isCli = typeof process !== "undefined" && process.argv && process.argv[1] && import.meta.url === (await import("node:url")).pathToFileURL(process.argv[1]).href;
+if (isCli) {
   const { readFileSync, writeFileSync } = await import("node:fs");
   const [cmd, file] = process.argv.slice(2), path = "data/bis.json";
   const bis = JSON.parse(readFileSync(path, "utf8"));
