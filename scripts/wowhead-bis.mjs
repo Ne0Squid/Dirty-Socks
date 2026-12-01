@@ -195,6 +195,40 @@ export async function refresh(fetchText, current, opts = {}) {
   return res;
 }
 
+// ---------- helpers for running refresh() from a browser tab ----------
+
+// Starts a refresh in the background (browser tools give up after about 45 seconds, and 28 guides take about a minute)
+// and returns a job to poll: job.state is "running", "done" or "failed"; job.result is refresh()'s answer once done.
+export function startRefresh(current, opts = {}) {
+  const job = { state: "running", done: 0, total: current.specs.length, result: null, error: null };
+  const get = u => fetch(u, { credentials: "include" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); });
+  (async () => {
+    const acc = { changed: [], unchanged: [], skipped: [] };
+    for (const s of current.specs) {
+      const r = await refresh(get, current, { only: [s.id] });
+      for (const k of Object.keys(acc)) acc[k].push(...r[k]);
+      job.done++; await new Promise(r => setTimeout(r, opts.pause === undefined ? 250 : opts.pause));
+    }
+    job.result = acc; job.state = "done";
+  })().catch(e => { job.error = String(e); job.state = "failed"; });
+  return job;
+}
+
+// A short plain-text account of a refresh() result, for commit messages and reports.
+export function summarize(res) {
+  const lines = [`${res.changed.length} spec(s) changed, ${res.unchanged.length} unchanged, ${res.skipped.length} skipped.`];
+  for (const c of res.changed) lines.push(`${c.id}: ${c.changes.length ? c.changes.join("; ") : "wording only (no BiS item changed)"}${c.kept.length ? ` [kept as before: ${c.kept.join(", ")}]` : ""}`);
+  for (const k of res.skipped) lines.push(`SKIPPED ${k.id}: ${k.reason}`);
+  return lines.join("\n");
+}
+
+// Saves the changed specs as dirty-socks-bis-patch.json in the browser's Downloads folder (works in Chrome; the in-app browser ignores downloads).
+export function download(res) {
+  const blob = new Blob([JSON.stringify({ generated: new Date().toISOString(), ...res })], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dirty-socks-bis-patch.json";
+  document.body.appendChild(a); a.click(); a.remove(); return blob.size;
+}
+
 // ---------- merging into data/bis.json, and checking it ----------
 
 export function applyPatch(bis, patch, today) {

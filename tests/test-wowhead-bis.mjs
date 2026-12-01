@@ -1,5 +1,5 @@
 // Run: node tests/test-wowhead-bis.mjs   (checks scripts/wowhead-bis.mjs reads Wowhead BiS guides and builds the lists correctly)
-import { extractGuide, describeSource, parseSections, parseEnchants, buildSpec, refresh, applyPatch, check, GUIDES } from "../scripts/wowhead-bis.mjs";
+import { summarize, extractGuide, describeSource, parseSections, parseEnchants, buildSpec, refresh, applyPatch, check, GUIDES } from "../scripts/wowhead-bis.mjs";
 let pass = 0, fail = 0;
 const ok = (c, name, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "  ok  " : " FAIL "} ${name}${c ? "" : "  " + extra}`); };
 
@@ -77,6 +77,9 @@ ok(/only \d+ of 17 slots/.test(buildSpec(few, g).skip || ""), "a guide that cove
 const res = await refresh(async u => { if (u.includes("bad")) throw new Error("boom"); return html; }, { specs: [{ ...old, id: "resto-druid" }, { ...old, id: "fury-warrior" }, { ...old, id: "nope" }] }, { only: ["resto-druid", "fury-warrior", "nope"] });
 ok(res.changed.length === 2 && res.skipped.length === 1 && res.skipped[0].id === "nope", "refresh sorts specs into changed / skipped", JSON.stringify(res.skipped));
 ok(Object.keys(GUIDES).length === 28 && GUIDES["feral-cat-druid"].endsWith("bis-gear-dps") && GUIDES["feral-tank-druid"].endsWith("bis-gear-tank"), "all 28 specs have a guide, with Feral's two odd URLs");
+
+const sum = summarize({ changed: [{ id: "a-b", changes: ["Head: X -> Y"], kept: ["Shield"] }, { id: "c-d", changes: [], kept: [] }], unchanged: ["e"], skipped: [{ id: "f", reason: "layout not recognised" }] });
+ok(/2 spec\(s\) changed, 1 unchanged, 1 skipped/.test(sum) && sum.includes("a-b: Head: X -> Y [kept as before: Shield]") && sum.includes("c-d: wording only") && sum.includes("SKIPPED f: layout not recognised"), "the summary lists changes, kept rows and skipped specs", sum);
 
 const bis = { updated: "2026-01-01", specs: [old, { ...old, id: "other" }] };
 const patched = applyPatch(structuredClone(bis), [r.spec], "2026-12-02");
