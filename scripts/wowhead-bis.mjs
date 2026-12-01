@@ -29,7 +29,7 @@ const SECTIONS = {
   "Hands": ["Hands"], "Waist": ["Waist"], "Legs": ["Legs"], "Feet": ["Feet"],
   "Ring 1": ["Rings", "Ring"], "Ring 2": ["Rings", "Ring"], "Trinket 1": ["Trinkets", "Trinket"], "Trinket 2": ["Trinkets", "Trinket"],
   "Main Hand": ["1H Weapons", "Weapons", "1H Slow Weapons", "1H Dagger Weapons"], "Off Hand": ["Offhands", "Shield"],
-  "Two-Hand": ["2H Weapons"], "Staff": ["2H Weapons"], "Shield": ["Shield"],
+  "Two-Hand": ["2H Weapons", "Weapons"], "Staff": ["2H Weapons", "Weapons"], "Shield": ["Shield"],
   "Ranged": ["Ranged", "Ranged Weapon", "Idols"], "Wand": ["Wands", "Wand", "Idols"], "Idol": ["Idols"], "Libram": ["Libram", "Librams", "Idols"], "Totem": ["Relics", "Idols", "Totems"],
 };
 const PAIRED = new Set(["Ring 1", "Ring 2", "Trinket 1", "Trinket 2"]);
@@ -128,7 +128,9 @@ function pickItem(cell, N) {
   const m = cell.match(/^\s*\[item=(\d+)\]\s*$/);
   if (m) return { id: +m[1], name: nameOf(N, "item", m[1]) || null };
   const first = cell.match(/\[item=(\d+)\]/);
-  return { id: null, name: text(cell.replace(/\s*\n+\s*/g, " / "), N) || null, firstId: first ? +first[1] : null };
+  // Several items in one cell ("A / B", "A (with B)"): the page wants plain "A / B" or "A + B", with no brackets inside a name.
+  const name = text(cell.replace(/\s*\n+\s*/g, " / "), N).replace(/\s*\(with ([^)]*)\)/gi, " + $1").replace(/[()]/g, "").replace(/\s+/g, " ").trim();
+  return { id: null, name: name || null, firstId: first ? +first[1] : null };
 }
 
 // ---------- building one spec ----------
@@ -209,7 +211,7 @@ export function check(bis) {
     for (const it of s.items) {
       if (slots.has(it.slot)) bad.push(`${s.id}: ${it.slot} appears twice`); slots.add(it.slot);
       if (!it.item || /^(item|npc|quest|spell) \d+$/.test(it.item)) bad.push(`${s.id}/${it.slot}: unresolved item name "${it.item}"`);
-      if (/\[|\]/.test(JSON.stringify(it))) bad.push(`${s.id}/${it.slot}: leftover markup`);
+      if ([it.item, it.where, it.enchant, ...(it.alts || [])].some(x => typeof x === "string" && /[\[\]]/.test(x))) bad.push(`${s.id}/${it.slot}: leftover markup`);
       if (!Array.isArray(it.alts)) bad.push(`${s.id}/${it.slot}: alts is not a list`);
       for (const a of it.alts || []) if (/ \(.*\(/.test(a)) bad.push(`${s.id}/${it.slot}: nested brackets in "${a}"`);
     }
