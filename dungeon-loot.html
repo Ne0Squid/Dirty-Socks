@@ -59,8 +59,23 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
 </style>
 <style>
-.chips[hidden]{display:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tiles[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;margin:0;overflow:hidden;cursor:pointer;background:#10151c;color:#fff;border:2px solid var(--line);border-radius:10px;font:inherit;text-align:left;transition:border-color .15s,box-shadow .15s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82) saturate(.85);transition:filter .2s,transform .4s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,9,.9) 0%,rgba(5,6,9,.5) 34%,rgba(5,6,9,0) 64%);pointer-events:none}
+.tile .tt{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.tile .tname{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.02rem;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.tile .tlvl{font-size:.78rem;color:#d4cdbd;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.tile:hover{border-color:var(--accent)}
+.tile:hover img{filter:none;transform:scale(1.04)}
+.tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 8px 24px rgba(0,0,0,.4)}
+.tile[aria-pressed="true"] img{filter:none}
+.tile[aria-pressed="true"] .tlvl{color:#fff}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (max-width:560px){.tiles{gap:8px}.tile{border-radius:8px}.tile .tt{left:8px;right:8px;bottom:7px}.tile .tname{font-size:.74rem;line-height:1.15}.tile .tlvl{font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){.tile img{transition:filter .2s}.tile:hover img{transform:none}}
 .chip{display:inline-flex;align-items:baseline;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600}
 .chip small{font-weight:400;color:var(--muted);font-size:.78rem}
 .chip:hover{border-color:var(--accent)}
@@ -129,7 +144,7 @@ details.boss.hit{animation:hit 1.8s ease-out}
 <section>
   <h2>End-Game Dungeon Loot</h2>
   <p class="muted" style="margin:-6px 0 18px">What drops from every boss in the level 50+ dungeons, in the order you meet them. Loot is still being discovered, so some lists may be incomplete.</p>
-  <div class="chips" id="dungeons" role="group" aria-label="Dungeon"></div>
+  <div class="tiles" id="dungeons" role="group" aria-label="Dungeon"></div>
   <div class="tools">
     <input type="search" id="q" placeholder="Search for an item or boss in every dungeon…" aria-label="Search items and bosses">
     <select id="slot" aria-label="Filter by slot"><option value="">All slots</option></select>
@@ -180,7 +195,9 @@ function mapHtml(){
 function pick(id,fromHash){
   cur=D.find(d=>slug(d.name)===id)||D[0];
   if(!fromHash){try{history.replaceState(null,"","#"+slug(cur.name))}catch(_){}}
-  $("dungeons").innerHTML=D.map(d=>`<button type="button" class="chip" aria-pressed="${d===cur}" data-id="${slug(d.name)}">${esc(d.name)} <small>${esc(d.levels)}</small></button>`).join("");
+  const box=$("dungeons");
+  if(box.children.length!==D.length)box.innerHTML=D.map(d=>`<button type="button" class="tile" aria-pressed="false" data-id="${slug(d.name)}"><img src="images/dungeon-tiles/${slug(d.name)}.webp" alt="" width="600" height="400" decoding="async"><span class="tt"><span class="tname">${esc(d.name)}</span><span class="tlvl">Level ${esc(String(d.levels).replace("-","–"))}</span></span></button>`).join("");
+  [...box.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===slug(cur.name)));
   draw();
 }
 function draw(){
