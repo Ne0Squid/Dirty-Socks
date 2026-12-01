@@ -118,7 +118,7 @@ const fmtDay = iso => new Date(iso).toLocaleDateString("en-US", { month: "long",
 const hhmm = iso => new Date(iso).toISOString().slice(11, 16) + " UTC";
 const LABEL = { hotfix: "hotfix", notes: "patch", "known-issues": "known-issues" };
 
-// One post -> one entry in the shape data/patch-notes.json uses (id, title, date, link, summary, kind), plus a few extras for the test page.
+// One post -> one entry as the site shows them (id, title, date, link, summary, kind), plus a few extras (author, sections, classes).
 export function entryOf(post) {
   const topic = post.topic_title || post.title || "", kind = kindOf(topic), o = outline(post.cooked);
   const posted = post.created_at || null, lead = dayOf(plain(post.excerpt).split("\n")[0]);   // the tracker list carries a short excerpt that starts with the date line

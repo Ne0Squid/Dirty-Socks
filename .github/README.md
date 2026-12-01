@@ -9,7 +9,7 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 | `*.html` (root) | The pages. They stay in the root so the clean URLs work (`/roster`, `/bis`, ...). `404.html` doubles as the template for the built news pages. |
 | `css/` | Shared styles (`news.css`, `christmas.css`, `blue-notes.css` for the class colours). Most page styles are inline in each page. |
 | `js/` | Shared scripts: `blue-notes.js` (the Blizzard patch-note cards, class colours and filter), `nav.js` (menu and login), `auth-config.js`, `tooltips.js`, `faction.js`, `raids.js` (the raid list and when raids open), the news scripts and `christmas.js`. |
-| `data/` | Hand-edited and bot-updated site data: `bis.json`, `dungeon-loot.json`, `item-ids.json`, `item-stats.json`, `patch-notes.json`, `raid-roster.json`, `accounts.json`. |
+| `data/` | Hand-edited and bot-updated site data: `bis.json`, `dungeon-loot.json`, `item-ids.json`, `item-stats.json`, `raid-roster.json`, `accounts.json`. |
 | `guild-data.json`, `characters/` | Written hourly by the *Update guild data* workflow. The Worker reads `guild-data.json` from the site root, so these two stay in the root. |
 | `news/` | Static news pages, rebuilt nightly by `scripts/build-news.mjs` (don't edit by hand). |
 | `images/` | Pictures used by the pages. |
@@ -60,4 +60,4 @@ Things to know:
 - Everything pulled is kept in the Worker's own storage (the same Durable Object as the sign-ups): `blue:<id>` per hotfix / patch-notes / known-issues post, `body:<id>` for its full text (re-fetched at most hourly in case Blizzard edits it). The newest posts' texts are saved on each visit, a few at a time, so they are kept before anyone opens them. If Blizzard's forum is down or refuses, the saved posts are served and marked `stale` (the page says so); a post Blizzard later removes stays on our page.
 - The tracker list has no post text, so the page loads the newest five posts' text straight away and the rest when opened.
 - `scripts/blue-posts.mjs` turns posts into entries: keeps hotfix / patch-notes / known-issues topics, takes the day from the bold date line each post opens with (the topic is renamed daily, so its title is no guide), counts changes per section, and cleans the HTML (`safeHtml`: formatting tags only, no attributes, https links only). `markClasses` tags each class's block so `css/blue-notes.css` can colour it; the class buttons filter the notes.
-- Only if nothing has ever been saved and Blizzard's forum can't be reached does the page fall back to the older ForeverChanges summaries (`data/patch-notes.json`, still updated by the *Update patch notes* workflow).
+- If nothing has ever been saved and Blizzard's forum can't be reached, the page says the notes couldn't be loaded and links to the forum.
