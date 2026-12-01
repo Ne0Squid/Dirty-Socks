@@ -223,11 +223,14 @@ export function summarize(res) {
   return lines.join("\n");
 }
 
-// Saves the changed specs as dirty-socks-bis-patch.json in the browser's Downloads folder (works in Chrome; the in-app browser ignores downloads).
+// Saves refresh()'s answer as dirty-socks-bis-patch-<date>-<time>.json in the browser's Downloads folder (works in Chrome; the in-app browser ignores downloads)
+// and returns {name, size}. The time stamp keeps the name unique, so the caller can pick up exactly that one file.
 export function download(res) {
-  const blob = new Blob([JSON.stringify({ generated: new Date().toISOString(), ...res })], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dirty-socks-bis-patch.json";
-  document.body.appendChild(a); a.click(); a.remove(); return blob.size;
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const name = `dirty-socks-bis-patch-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
+  const blob = new Blob([JSON.stringify({ generated: d.toISOString(), ...res })], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); return { name, size: blob.size };
 }
 
 // ---------- merging into data/bis.json, and checking it ----------
