@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blue Posts Test – Dirty Socks</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="images/favicon.png?v=2" type="image/png">
+<script src="js/faction.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+main.wrap{padding-top:34px}
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.banner{padding:0;line-height:0}
+.banner img{display:block;width:100%;height:clamp(110px,30vw,480px);object-fit:cover;object-position:center 35%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{padding:44px 0}
+h2{font-size:1.6rem;color:var(--accent);margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:9px 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:.9rem;border:0;cursor:pointer;font-family:inherit}
+#entries{display:grid;gap:14px;margin-top:18px}
+.pn-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pn-badge{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.pn-hotfix{border-color:var(--accent);color:var(--accent)}
+.pn-build{border-color:var(--blue);color:var(--blue)}
+.pn-new{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.pn-date{margin-left:auto;color:var(--muted);font-size:.9rem}
+.pn-title{font-size:1.15rem;margin:0 0 6px}
+.pn-sum{margin:0 0 10px}
+.pn-credit{margin-top:14px}
+#more{margin:16px auto 0;display:block}
+.embed-box{margin-top:18px}
+.embed-box iframe{display:block;width:100%;height:80vh;min-height:500px;border:1px solid var(--line);border-radius:8px;margin-top:14px;background:#fff}
+footer{padding:0 max(20px,calc((100% - 1200px)/2));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 40px;padding:36px 0 30px}
+.fcol h3{font-family:Cinzel,Georgia,serif;font-size:.95rem;letter-spacing:.06em;color:var(--text);margin:0 0 12px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcol li a{color:var(--muted);font-weight:400;font-size:.92rem}.fcol li a:hover{color:var(--accent);text-decoration:none}
+.fbrandlink{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.25rem;letter-spacing:.03em}.fbrandlink:hover{text-decoration:none}
+.fbrandlink img{height:54px;width:auto;display:block}
+.ftag{margin:10px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data-faction="alliance"] .fbrandlink .fl-horde{display:none}
+.fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
+.fbase .tm{text-align:right}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
+</style>
+<style>
+.testbar{background:#3a2a05;color:#ffe9a8;border:1px solid #b8860b;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.92rem}
+.testbar b{letter-spacing:.04em}
+.src{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+#drop{margin-top:12px;border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);font-size:.92rem}
+#drop.over{border-color:var(--accent);color:var(--text)}
+#status{margin:14px 0 0;font-size:.92rem}
+#status.err{color:var(--accent);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:.82rem;color:var(--muted)}
+.chip b{color:var(--text)}
+.pn-hl{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:.92rem}
+.pn-known-issues,.pn-notes{border-color:var(--blue);color:var(--blue)}
+.pn-by{color:var(--muted);font-size:.85rem}
+details.skip{margin-top:18px}
+details.skip summary{cursor:pointer;font-weight:600}
+details.skip ul{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav></nav>
+<script src="js/nav.js"></script>
+
+<h1 class="sr">Dirty Socks</h1>
+
+<main class="wrap">
+<section>
+  <div class="testbar"><b>TEST PAGE.</b> Not linked from the site, not in the sitemap, and hidden from search engines. It tries out reading Blizzard&rsquo;s blue-post feed and turning the WoW: Forever hotfix posts into patch-note entries. The real Patch Notes page is not affected.</div>
+  <h2>Blizzard blue posts: patch notes test</h2>
+  <div class="card">
+    <p style="margin:0">Pick where the posts come from. Only posts in the <b id="catname">WoW Forever Bug Report</b> category (ID <b id="catid">352</b>) that are hotfix, patch-notes or known-issues topics are kept; everything else is listed under &ldquo;Skipped&rdquo; with the reason.</p>
+    <div class="src">
+      <button class="btn" id="live" type="button">Try the live pull from this browser</button>
+      <label class="btn alt" for="file">Load a saved posts.json</label><input type="file" id="file" accept=".json,application/json" hidden>
+      <button class="btn alt" id="sample" type="button">Load made-up sample data</button>
+    </div>
+    <div id="drop">…or drop a saved <code>posts.json</code> file here. To save one: open <a id="feedlink" href="https://us.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json" target="_blank" rel="noopener">the tracker feed</a> in your browser and use Ctrl+S.</div>
+    <p id="status" class="muted" role="status"></p>
+    <div class="chips" id="chips" hidden></div>
+  </div>
+  <div id="entries"></div>
+  <details class="card skip" id="skipbox" hidden><summary id="skipsum"></summary><ul id="skiplist"></ul></details>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand"><div class="fbrandlink"><img class="fl-horde" src="images/logo-horde-sm.png" alt="" width="52" height="54"><img class="fl-alliance" src="images/logo-alliance-sm.png" alt="" width="52" height="54"><span>Dirty Socks</span></div><p class="ftag">Socks ain’t clean</p></div>
+    <div class="fcol"><h3>Navigation</h3><ul><li><a href="/">Home</a></li><li><a href="/news">News</a></li><li><a href="/roster">Roster</a></li><li><a href="/hall-of-fame">Hall of Fame</a></li><li><a href="/recruitment">Recruitment</a></li></ul></div>
+    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Pre-Raid BiS</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
+    <div class="fcol"><h3>Links</h3><ul><li><a href="https://discord.gg/M8pxZVJV4t" target="_blank" rel="noopener">Discord</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
+</footer>
+
+<script type="module">
+import { FEED_URL, FORUM, CATEGORY, buildFeed, pullLive } from "./scripts/blue-posts.mjs";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDay=d=>new Date(d).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const fmtTime=d=>new Date(d).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+const KINDS={hotfix:"Hotfix","known-issues":"Known issues",notes:"Patch notes",other:"Update"};
+const $=id=>document.getElementById(id);
+$("yr").textContent=new Date().getFullYear();
+$("catname").textContent=CATEGORY.name; $("catid").textContent=CATEGORY.id;
+let sampleMode=false;
+
+function card(e){
+  const kind=KINDS[e.kind]?e.kind:"other";
+  const link=String(e.link||"").startsWith(FORUM+"/")?e.link:FORUM+"/";
+  return `<article class="card"><div class="pn-top"><span class="pn-badge pn-${kind}">${KINDS[kind]}</span><span class="pn-by">${e.author?"posted by "+esc(e.author)+(e.posted?", "+esc(fmtTime(e.posted)):""):""}</span><span class="pn-date">${e.date?fmtDay(e.date):""}</span></div><h3 class="pn-title">${esc(e.title)}</h3><p class="pn-sum">${esc(e.summary)}</p>${e.highlights&&e.highlights.length?`<ul class="pn-hl">${e.highlights.map(h=>"<li>"+esc(h)+"</li>").join("")}</ul>`:""}<a href="${esc(link)}" target="_blank" rel="noopener">Read Blizzard&rsquo;s full post &rarr;</a></article>`;
+}
+function show(json,from){
+  const f=buildFeed(json);
+  $("entries").innerHTML=f.entries.length?f.entries.map(card).join(""):'<div class="card"><p style="margin:0">No hotfix, patch-notes or known-issues posts from this category were found in that data.</p></div>';
+  $("chips").hidden=false;
+  $("chips").innerHTML=`<span class="chip">Source: <b>${esc(from)}</b></span><span class="chip">Posts read: <b>${f.total}</b></span><span class="chip">In the category: <b>${f.inCategory}</b></span><span class="chip">Kept as patch notes: <b>${f.entries.length}</b></span>`;
+  $("skipbox").hidden=!f.skipped.length;
+  $("skipsum").textContent=`Skipped: ${f.skipped.length} post${f.skipped.length===1?"":"s"}`;
+  $("skiplist").innerHTML=f.skipped.map(s=>`<li>${esc(s.title)} <span class="pn-by">(${esc(s.reason)})</span></li>`).join("");
+  setStatus(sampleMode?"Showing made-up sample data, not real Blizzard posts.":`Done: ${f.entries.length} patch-note entr${f.entries.length===1?"y":"ies"} from ${f.total} posts.`,false);
+}
+function setStatus(t,err){const s=$("status");s.textContent=t;s.className=err?"err":"muted"}
+
+$("sample").addEventListener("click",async()=>{
+  try{sampleMode=true;setStatus("Loading…");const j=await fetch("data/blue-posts-sample.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(new Error("HTTP "+r.status)));show(j,"made-up sample")}
+  catch(e){setStatus("Couldn’t load the sample: "+e.message,true)}
+});
+$("live").addEventListener("click",async()=>{
+  sampleMode=false;setStatus("Asking Blizzard’s forum for the tracker feed…");
+  try{
+    const posts=await pullLive(u=>fetch(u,{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():Promise.reject(new Error("the forum answered HTTP "+r.status))),{pages:3});
+    show(posts,"live pull ("+posts.length+" posts)");
+  }catch(e){
+    setStatus("The live pull didn’t work from this browser ("+(e&&e.message||e)+"). That usually means the forum doesn’t allow other websites to read its JSON directly (CORS). Open the feed link below, save it with Ctrl+S, and load the saved file instead.",true);
+  }
+});
+async function fromFile(f){
+  if(!f)return;sampleMode=false;
+  try{const j=JSON.parse(await f.text());show(j,"file "+f.name)}
+  catch(e){setStatus("That file isn’t readable JSON ("+e.message+").",true)}
+}
+$("file").addEventListener("change",e=>{fromFile(e.target.files[0]);e.target.value=""});
+const drop=$("drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>fromFile(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>
