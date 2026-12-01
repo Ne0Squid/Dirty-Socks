@@ -59,6 +59,22 @@ export function plain(html) {
     .split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
 }
 
+// Blizzard's post HTML, cleaned for showing on our page: only plain formatting tags survive, every attribute is dropped (a link keeps an https address),
+// and scripts, pictures, frames and anything else are removed. The text inside stays.
+const ALLOW = new Set(["p", "strong", "b", "em", "i", "ul", "ol", "li", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code", "a"]);
+export function safeHtml(html) {
+  return String(html || "")
+    .replace(/<(script|style|iframe|object|embed|svg|math|template)\b[\s\S]*?<\/\1\s*>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/gi, (m, slash, tag, attrs) => {
+      tag = tag.toLowerCase(); if (!ALLOW.has(tag)) return "";
+      if (slash) return `</${tag}>`;
+      if (tag !== "a") return `<${tag}>`;
+      const h = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs), u = h ? (h[1] ?? h[2]) : "";
+      return /^https:\/\/[^\s<>`"']+$/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener noreferrer">` : "<a>";
+    })
+    .replace(/<(?!\/?[a-z])/gi, "&lt;");
+}
+
 export function kindOf(title) {
   const t = String(title || "");
   if (/hotfix/i.test(t)) return "hotfix";
@@ -109,13 +125,16 @@ const LABEL = { hotfix: "hotfix", notes: "patch", "known-issues": "known-issues"
 // One post -> one entry in the shape data/patch-notes.json uses (id, title, date, link, summary, kind), plus a few extras for the test page.
 export function entryOf(post) {
   const topic = post.topic_title || post.title || "", kind = kindOf(topic), o = outline(post.cooked);
-  const posted = post.created_at || null, date = o.day || (posted ? posted.slice(0, 10) + "T12:00:00+00:00" : null);
+  const posted = post.created_at || null, lead = dayOf(plain(post.excerpt).split("\n")[0]);   // the tracker list carries a short excerpt that starts with the date line
+  const date = o.day || lead || (posted ? posted.slice(0, 10) + "T12:00:00+00:00" : null);
   let summary;
   if (o.sections.length) {
     const list = o.sections.map(s => `${s.name} (${s.changes})`).join(", ");
     summary = `Blizzard’s ${kind === "hotfix" ? "hotfix notes" : kind === "known-issues" ? "known issues list" : "notes"}${posted ? `, posted at ${hhmm(posted)}` : ""}: ${o.changes} change${o.changes === 1 ? "" : "s"} in ${list}.`;
-  } else {
+  } else if (post.cooked) {
     const t = plain(post.cooked).replace(/\n+/g, " "); summary = t.length > 240 ? t.slice(0, 237).trimEnd() + "…" : t;
+  } else {
+    summary = `Blizzard’s ${kind === "hotfix" ? "hotfix notes" : kind === "known-issues" ? "known issues list" : "notes"}${posted ? `, posted at ${hhmm(posted)}` : ""}.`;
   }
   const slug = post.topic_slug || "x";
   return {

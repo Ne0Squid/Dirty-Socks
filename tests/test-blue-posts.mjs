@@ -1,6 +1,6 @@
 // node tests/test-blue-posts.mjs
 import fs from "node:fs";
-import { postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, pullLive, CATEGORY } from "../scripts/blue-posts.mjs";
+import { safeHtml, postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, pullLive, CATEGORY } from "../scripts/blue-posts.mjs";
 
 let pass = 0, fail = 0;
 const ok = (c, m, extra) => { if (c) pass++; else { fail++; console.log("FAIL:", m, extra === undefined ? "" : "-> " + extra); } };
@@ -25,6 +25,20 @@ ok(o.sections.map(s => `${s.name}:${s.changes}`).join() === "Classes:2,Dungeons:
 ok(o.changes === 3 && o.bullets.length === 3 && o.bullets[0].startsWith("Fixed one thing"), "totals and highlights", JSON.stringify(o));
 ok(outline("").sections.length === 0 && outline(null).day === null, "an empty post has no outline");
 ok(outline("<p><strong>Classes.</strong></p><ul><li>Some long line that ends a sentence.</li></ul>").sections.length === 0, "a bold sentence ending in a full stop is not a heading");
+
+// cleaning post HTML
+ok(safeHtml('<p><strong>Hi</strong> <em>there</em></p><ul><li>a</li></ul>') === '<p><strong>Hi</strong> <em>there</em></p><ul><li>a</li></ul>', "plain formatting is kept");
+ok(safeHtml('<p class="x" onclick="evil()" style="color:red">t</p>') === '<p>t</p>', "attributes are dropped");
+ok(safeHtml('a<script>alert(1)</script>b<style>p{}</style>c<iframe src="https://x"></iframe>d') === 'abcd', "scripts, styles and frames are removed with their contents", safeHtml('a<script>alert(1)</script>b<style>p{}</style>c<iframe src="https://x"></iframe>d'));
+ok(safeHtml('<img src=x onerror=alert(1)>x<svg onload=alert(1)><circle/></svg>y') === 'xy', "pictures and svg are removed");
+ok(safeHtml('<a href="https://www.wowhead.com/item=1" onclick="x()">w</a>') === '<a href="https://www.wowhead.com/item=1" target="_blank" rel="noopener noreferrer">w</a>', "an https link keeps its address and opens safely");
+ok(safeHtml('<a href="javascript:alert(1)">j</a><a href="http://x.example">h</a><a href=\'https://a"b\'>q</a>') === '<a>j</a><a>h</a><a>q</a>', "other kinds of link are made plain", safeHtml('<a href="javascript:alert(1)">j</a><a href="http://x.example">h</a><a href=\'https://a"b\'>q</a>'));
+ok(!/<(?!\/?(p|b|strong|a)\b)/.test(safeHtml('1 < 2 <p>x</p> <3 <div>d</div>')) && safeHtml('1 < 2').includes("&lt;"), "a stray < is escaped");
+ok(safeHtml(null) === "", "nothing in, nothing out");
+
+// before the full text is loaded: the excerpt gives the day
+const early = entryOf({ id: 7, topic_title: "WoW: Forever Hotfixes - November 25, 2026", topic_id: 1, topic_slug: "h", post_number: 9, created_at: "2026-11-21T00:18:00.000Z", username: "K", excerpt: "November 20, 2026 \nClasses \n\nDruid\n\nA thing\n" });
+ok(early.date === "2026-11-20T12:00:00+00:00" && early.title === "Hotfix, November 20, 2026" && /posted at 00:18 UTC\.$/.test(early.summary), "the excerpt's date line gives the day before the full text loads", early.title + " | " + early.summary);
 
 // one entry
 const posts = postsOf(sample), byId = id => posts.find(p => p.id === id);
