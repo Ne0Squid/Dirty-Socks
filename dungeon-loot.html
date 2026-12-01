@@ -127,6 +127,9 @@ details.dmap>summary:focus-visible{outline:2px solid var(--accent);outline-offse
 .mapimg{display:block;width:100%;height:auto;aspect-ratio:869/579}
 .mapwrap{position:relative}
 .pin{position:absolute;width:4.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid transparent;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .12s,box-shadow .12s}
+.pin.pp{width:5%;background:#12151a;border-color:#d4af5f;box-shadow:0 1px 5px rgba(0,0,0,.65)}
+.pin.pp img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pinn{position:absolute;right:-5px;bottom:-5px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:var(--accent);color:#14110a;font:700 10px/15px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1.5px #12151a;pointer-events:none}
 .pin.hot,.pin:focus-visible{border-color:#fff;box-shadow:0 0 0 2px var(--accent),0 0 14px 4px rgba(255,214,102,.7);outline:none}
 .pintip{position:absolute;z-index:3;max-width:min(260px,80%);background:rgba(10,12,16,.96);color:#f4ead2;border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:600 12px/1.3 Inter,system-ui,sans-serif;line-height:1.3;pointer-events:none;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .pintip[hidden]{display:none}
@@ -186,7 +189,7 @@ const SKULL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pa
 const thumb=id=>`https://wow.zamimg.com/modelviewer/classicplus/webthumbs/npc/${id&255}/${id}.webp`;
 const badge=t=>t==="Boss"?"":`<span class="badge${t==="Final boss"?" fin":""}">${esc(t.replace(/^Boss \((.*)\)$/,"$1"))}</span>`;
 let mapOpen=innerWidth>640;const floorSel={};
-const pinsHtml=m=>(m.pins||[]).map(p=>{const bs=[].concat(p.boss).map(n=>cur.bosses.find(x=>x.name===n)).filter(Boolean);if(!bs.length)return"";const nm=p.label||bs.map(b=>b.name).join(" / ");return`<button type="button" class="pin" data-n="${bs.map(b=>b.n).join(",")}" data-name="${esc(nm)}" style="left:${p.x}%;top:${p.y}%" aria-label="Show loot for ${esc(nm)}"></button>`}).join("");
+const pinsHtml=m=>(m.pins||[]).map(p=>{const bs=[].concat(p.boss).map(n=>cur.bosses.find(x=>x.name===n)).filter(Boolean);if(!bs.length)return"";const nm=p.label||bs.map(b=>b.name).join(" / ");const por=bs[0].portrait;return`<button type="button" class="pin${por?" pp":""}" data-n="${bs.map(b=>b.n).join(",")}" data-name="${esc(nm)}" style="left:${p.x}%;top:${p.y}%" aria-label="Show loot for ${esc(nm)}">${por?`<img src="images/boss-portraits/${esc(por)}.webp" alt="" width="64" height="64" decoding="async" draggable="false">`:""}${bs.length>1?`<span class="pinn">${bs.length}</span>`:""}</button>`}).join("");
 const mapAlt=(f,n)=>`Map of ${cur.name}${n>1?`, ${f.label.toLowerCase()}`:""}`;
 function mapHtml(){
   const ms=cur.maps;if(!ms||!ms.length)return"";
