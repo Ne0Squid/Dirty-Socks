@@ -339,28 +339,80 @@ async function blueGet(url, ttl) {
   if (!up.ok) return { fail: json({ error: `Blizzard's forum answered HTTP ${up.status}.`, status: up.status }, 502, blueHdr(60)) };
   try { return { data: await up.json() }; } catch (e) { return { fail: json({ error: "Blizzard's forum didn't send JSON.", status: up.status }, 502, blueHdr(60)) }; }
 }
-async function blueList() {
-  const g = await blueGet(`${BLUE_URL}?category_id=${BLUE_CATEGORY}`, BLUE_TTL);
+async function blueList(before) {
+  const g = await blueGet(`${BLUE_URL}?category_id=${BLUE_CATEGORY}${before ? "&before=" + encodeURIComponent(before) : ""}`, BLUE_TTL);
   if (g.fail) return g;
   const d = g.data, list = Array.isArray(d) ? d : Array.isArray(d?.posts) ? d.posts : Array.isArray(d?.latest_posts) ? d.latest_posts : [];
   return { posts: list.filter((p) => p && Number(p.category_id) === BLUE_CATEGORY).slice(0, 100) };
 }
-async function publicBluePosts() {
-  const l = await blueList(); if (l.fail) return l.fail;
-  const posts = l.posts.map((p) => ({
-    id: p.id, username: clean(p.username, 40), created_at: p.created_at, post_number: p.post_number, topic_id: p.topic_id, topic_slug: clean(p.topic_slug, 120),
-    topic_title: clean(p.topic_title, 200), category_id: BLUE_CATEGORY, excerpt: String(p.excerpt ?? "").slice(0, 1500), cooked: String(p.cooked ?? "").slice(0, 60000),
-  }));
-  return json({ posts, fetched: new Date().toISOString() }, 200, blueHdr(300));
+
+// Everything pulled is kept in the worker's own storage, so the notes stay available when Blizzard's forum is down or a post is later removed:
+//   blue:<id>  one record per hotfix / patch-notes / known-issues post (who, when, topic, a short excerpt, and whether its full text is saved)
+//   body:<id>  that post's full text (re-fetched at most once an hour, in case Blizzard edits it)
+//   bluelast   when Blizzard's forum last answered
+const BLUE_NOTES = /hotfix|known issues|patch notes|release notes/i, BLUE_BODY_MS = 3600e3, BLUE_FILL = 8;
+const bluePick = (p) => ({
+  id: Number(p.id), username: clean(p.username, 40), created_at: p.created_at, post_number: p.post_number, topic_id: p.topic_id, topic_slug: clean(p.topic_slug, 120),
+  topic_title: clean(p.topic_title, 200), category_id: BLUE_CATEGORY, excerpt: String(p.excerpt ?? "").slice(0, 400),
+});
+const blueNotes = (p) => p && Number.isFinite(Number(p.id)) && BLUE_NOTES.test(String(p.topic_title || ""));
+
+async function blueSave(store, saved, posts) {
+  for (const p of posts) {
+    if (!blueNotes(p)) continue;
+    const m = bluePick(p), o = saved.get(m.id);
+    if (o && o.excerpt === m.excerpt && o.topic_title === m.topic_title) continue;
+    const rec = { ...m, body: !!(o && o.body) }; await store.put(`blue:${m.id}`, rec); saved.set(m.id, rec);
+  }
 }
-// One post's full text. Only posts that are in the category-352 list can be asked for, so the worker is not a way to read the rest of the forum.
-async function publicBluePost(idText) {
+// Saves the full text of the newest posts that don't have it yet, a few per visit, so the text is already kept before anyone opens a post.
+async function blueFill(store, saved) {
+  const todo = [...saved.values()].filter((m) => !m.body).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, BLUE_FILL);
+  for (const m of todo) {
+    const g = await blueGet(`${BLUE_POST}${m.id}.json`, 3600); if (g.fail) break;
+    await store.put(`body:${m.id}`, { cooked: String(g.data?.cooked ?? "").slice(0, 80000), updated_at: g.data?.updated_at || null, at: Date.now() });
+    const rec = { ...m, body: true }; await store.put(`blue:${m.id}`, rec); saved.set(m.id, rec);
+  }
+}
+const later = async (ctx, p) => { const q = p.catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(q); else await q; };   // after the answer is sent, when the runtime allows (tests wait for it)
+
+async function publicBluePosts(env, ctx) {
+  const store = db(env), saved = new Map((await store.list("blue:")).map((i) => [i.value.id, i.value]));
+  const l = await blueList();
+  let stale = false, fetched = await store.get("bluelast");
+  if (l.fail) stale = true;
+  else {
+    let posts = l.posts;
+    if (!saved.size) {   // first time: also reach back a few pages, so the archive starts with more than the newest 20
+      let oldest = posts.map((p) => p.created_at).filter(Boolean).sort()[0];
+      for (let i = 0; i < 3 && oldest; i++) { const more = await blueList(oldest); if (more.fail || !more.posts.length) break; posts = posts.concat(more.posts); oldest = more.posts.map((p) => p.created_at).filter(Boolean).sort()[0]; }
+    }
+    await blueSave(store, saved, posts);
+    fetched = new Date().toISOString(); await store.put("bluelast", fetched);
+    if ([...saved.values()].some((m) => !m.body)) await later(ctx, blueFill(store, saved));
+  }
+  if (!saved.size) return l.fail || json({ posts: [], fetched }, 200, blueHdr(60));
+  const posts = [...saved.values()].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 300).map(({ body, ...m }) => ({ ...m, cooked: "" }));
+  return json({ posts, fetched, stale }, 200, blueHdr(stale ? 60 : 300));
+}
+// One post's full text. Only posts in the saved list can be asked for, so the worker is not a way to read the rest of the forum.
+async function publicBluePost(env, idText) {
   const id = /^\d{1,12}$/.test(idText) ? Number(idText) : 0; if (!id) return json({ error: "not found" }, 404);
-  const l = await blueList(); if (l.fail) return l.fail;
-  if (!l.posts.some((p) => Number(p.id) === id)) return json({ error: "not found" }, 404);
-  const g = await blueGet(`${BLUE_POST}${id}.json`, 3600); if (g.fail) return g.fail;
-  const d = g.data || {};
-  return json({ id, cooked: String(d.cooked ?? "").slice(0, 80000), updated_at: d.updated_at || null, fetched: new Date().toISOString() }, 200, blueHdr(600));
+  const store = db(env);
+  let meta = await store.get(`blue:${id}`);
+  if (!meta) {   // not saved yet (the list was never opened): accept it only if Blizzard's list has it
+    const l = await blueList(); if (l.fail) return l.fail;
+    const p = l.posts.find((x) => Number(x.id) === id); if (!p || !blueNotes(p)) return json({ error: "not found" }, 404);
+    await blueSave(store, new Map(), [p]); meta = await store.get(`blue:${id}`);
+  }
+  const have = await store.get(`body:${id}`);
+  if (have && Date.now() - have.at < BLUE_BODY_MS) return json({ id, cooked: have.cooked, updated_at: have.updated_at, fetched: new Date(have.at).toISOString() }, 200, blueHdr(600));
+  const g = await blueGet(`${BLUE_POST}${id}.json`, 3600);
+  if (g.fail) return have ? json({ id, cooked: have.cooked, updated_at: have.updated_at, fetched: new Date(have.at).toISOString(), stale: true }, 200, blueHdr(60)) : g.fail;
+  const rec = { cooked: String(g.data?.cooked ?? "").slice(0, 80000), updated_at: g.data?.updated_at || null, at: Date.now() };
+  await store.put(`body:${id}`, rec);
+  if (!meta.body) await store.put(`blue:${id}`, { ...meta, body: true });
+  return json({ id, cooked: rec.cooked, updated_at: rec.updated_at, fetched: new Date(rec.at).toISOString() }, 200, blueHdr(600));
 }
 
 // ---- BiS checklist: the gear a player has ticked off on the Pre-Raid BiS page. Private: only the owner can read or change it. ----
@@ -586,8 +638,8 @@ export default {
       if (url.pathname === "/auth/login") res = await login(url, env);
       else if (url.pathname === "/auth/callback") res = await callback(url, env);
       else if (url.pathname === "/api/roster" && req.method === "GET") res = await publicRoster(env);
-      else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts();
-      else if (url.pathname.startsWith("/api/blue-post/") && req.method === "GET") res = await publicBluePost(url.pathname.slice("/api/blue-post/".length));
+      else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts(env, ctx);
+      else if (url.pathname.startsWith("/api/blue-post/") && req.method === "GET") res = await publicBluePost(env, url.pathname.slice("/api/blue-post/".length));
       else if (url.pathname === "/api/news" && req.method === "GET") res = await publicNews(env, url);
       else if (url.pathname.startsWith("/api/news/post/") && req.method === "GET") res = await publicPostBySlug(env, url.pathname.slice("/api/news/post/".length));
       else if (url.pathname.startsWith("/api/news/img/") && req.method === "GET") res = await newsImage(env, url.pathname.slice("/api/news/img/".length));

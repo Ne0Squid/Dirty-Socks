@@ -226,6 +226,7 @@ try{
   if(!feed.entries.length)throw new Error("no hotfix posts found");
   view.show(feed.entries,postsOf(j));
   $("credit").hidden=false;
+  if(j.stale)$("updated").textContent="Blizzard’s forum didn’t answer just now, so these are the notes saved on our site"+(j.fetched?" (last checked "+new Date(j.fetched).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+")":"")+".";
 }catch(e){await fallback()}
 </script>
 </body>

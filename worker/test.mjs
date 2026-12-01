@@ -585,36 +585,64 @@ console.log("BiS checklist (private ticks)");
 console.log("blizzard blue posts");
 {
   const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../data/blue-posts-sample.json", import.meta.url), "utf8")).posts;
-  const baseFetch = globalThis.fetch; let mode = "ok", asked = [];
+  const baseFetch = globalThis.fetch; let mode = "ok", asked = [], body = "<p>Full text</p>";
   globalThis.fetch = async (input, init = {}) => {
     const u = new URL(typeof input === "string" ? input : input.url ?? String(input));
     if (u.hostname !== "us.forums.blizzard.com") return baseFetch(input, init);
-    if (u.pathname.startsWith("/en/wow/posts/")) { asked.push({ url: String(u) }); return mode === "403" ? new Response("no", { status: 403 }) : new Response(JSON.stringify({ id: 90000011, cooked: "<p>Full text</p>", updated_at: "2026-11-30T23:00:00Z", username: "SampleBlue" }), { status: 200 }); }
     asked.push({ url: String(u), ua: init.headers && init.headers["User-Agent"] });
     if (mode === "down") throw new Error("network");
     if (mode === "403") return new Response("blocked", { status: 403 });
     if (mode === "html") return new Response("<html>nope</html>", { status: 200 });
-    return new Response(JSON.stringify({ posts: [...sample, { id: 1, category_id: 17, topic_title: "Other category", cooked: "x" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+    if (u.pathname.startsWith("/en/wow/posts/")) return new Response(JSON.stringify({ id: 1, cooked: body, updated_at: "2026-11-30T23:00:00Z", username: "SampleBlue" }), { status: 200 });
+    if (u.searchParams.get("before")) return new Response(JSON.stringify({ posts: [] }), { status: 200 });
+    return new Response(JSON.stringify({ posts: [...sample.map((p) => ({ ...p, name: "x", cooked: "ignored", excerpt: "Excerpt of " + p.id })), { id: 1, category_id: 17, topic_title: "Hotfixes in another category", cooked: "x" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
   };
-  const r = await fetchW(req("/api/blue-posts")), b = await r.json();
-  ok(r.status === 200 && r.headers.get("Access-Control-Allow-Origin") === SITE, "anyone can read it, from the site, without signing in");
-  ok(asked.length === 1 && asked[0].url.endsWith("/groups/blizzard-tracker/posts.json?category_id=352") && /DirtySocksGuildSite/.test(asked[0].ua), "asks Blizzard's tracker for category 352 and says who is asking", JSON.stringify(asked));
-  ok(b.posts.length === 6 && b.posts.every((p) => p.category_id === 352 && typeof p.cooked === "string"), "keeps only the WoW Forever Bug Report posts", b.posts.length);
-  ok(b.posts.every((p) => ["id", "username", "created_at", "post_number", "topic_id", "topic_slug", "topic_title", "category_id", "cooked", ].every((k) => k in p)) && !("name" in b.posts[0]), "passes on only the fields the site needs");
-  ok(/max-age=300/.test(r.headers.get("Cache-Control")), "browsers keep it for 5 minutes");
-  mode = "403"; const r403 = await fetchW(req("/api/blue-posts")), b403 = await r403.json();
-  ok(r403.status === 502 && b403.status === 403 && /403/.test(b403.error), "if Blizzard refuses, says so and which status it gave", JSON.stringify(b403));
-  mode = "down"; const rd = await fetchW(req("/api/blue-posts"));
-  ok(rd.status === 502 && /reach/.test((await rd.json()).error), "if Blizzard can't be reached, says so");
-  mode = "html"; ok((await fetchW(req("/api/blue-posts"))).status === 502, "if Blizzard sends something that isn't JSON, says so");
-  ok((await fetchW(req("/api/blue-posts", { method: "POST" }))).status === 401, "only reading is public");
+  const post = (path, e = env) => worker.fetch(req(path), e);
+
+  // nothing saved and Blizzard down: says so
+  const fresh = makeEnv({});
+  mode = "403"; const none = await post("/api/blue-posts", fresh), nj = await none.json();
+  ok(none.status === 502 && nj.status === 403 && /403/.test(nj.error), "with nothing saved yet and Blizzard refusing, says so and which status it gave", JSON.stringify(nj));
+  mode = "down"; ok((await post("/api/blue-posts", fresh)).status === 502, "...and the same when Blizzard can't be reached");
+  mode = "html"; ok((await post("/api/blue-posts", fresh)).status === 502, "...and when Blizzard sends something that isn't JSON");
+
+  // a good visit: the posts come back, and are saved
   mode = "ok"; asked = [];
-  const one = await fetchW(req("/api/blue-post/90000011")), oj = await one.json();
-  ok(one.status === 200 && oj.cooked === "<p>Full text</p>" && oj.id === 90000011 && !("username" in oj), "one post's full text can be read", JSON.stringify(oj));
-  ok(asked.some((a) => a.url.endsWith("/en/wow/posts/90000011.json")), "it is fetched from Blizzard's post address");
-  ok((await fetchW(req("/api/blue-post/12345"))).status === 404 && (await fetchW(req("/api/blue-post/90000016"))).status === 404 && (await fetchW(req("/api/blue-post/abc"))).status === 404 && (await fetchW(req("/api/blue-post/1/../2"))).status === 404, "posts outside the category list, and odd ids, are refused");
-  mode = "403"; const o403 = await fetchW(req("/api/blue-post/90000011"));
-  ok(o403.status === 502, "if Blizzard refuses the post, says so", o403.status);
+  const r = await post("/api/blue-posts", fresh), b = await r.json();
+  ok(r.status === 200 && r.headers.get("Access-Control-Allow-Origin") === SITE && b.stale === false, "anyone can read it from the site, without signing in");
+  ok(asked[0].url.endsWith("/groups/blizzard-tracker/posts.json?category_id=352") && /DirtySocksGuildSite/.test(asked[0].ua), "asks Blizzard's tracker for category 352 and says who is asking", JSON.stringify(asked[0]));
+  ok(b.posts.length === 3 && b.posts.every((p) => p.category_id === 352 && p.cooked === "" && /^Excerpt of/.test(p.excerpt) && !("name" in p) && !("body" in p)), "keeps only the hotfix / known-issues posts of the category (once each), with the fields the site needs", JSON.stringify(b.posts.map((p) => p.id)));
+  ok(b.posts[0].id === 90000012 && /max-age=300/.test(r.headers.get("Cache-Control")) && typeof b.fetched === "string", "newest first, and browsers keep it for 5 minutes");
+  ok(asked.filter((a) => /\/en\/wow\/posts\//.test(a.url)).length === 3, "the full text of those posts is saved straight away, ahead of anyone opening them", String(asked.length));
+
+  // Blizzard goes away: everything is still there
+  mode = "down"; asked = [];
+  const r2 = await post("/api/blue-posts", fresh), b2 = await r2.json();
+  ok(r2.status === 200 && b2.stale === true && b2.posts.length === 3 && b2.fetched === b.fetched, "when Blizzard can't be reached, the saved posts are served and marked stale, with the time of the last good pull", JSON.stringify({ s: r2.status, st: b2.stale, n: b2.posts && b2.posts.length }));
+  ok(/max-age=60/.test(r2.headers.get("Cache-Control")), "stale answers are only kept a minute, so recovery shows quickly");
+  const t403 = (mode = "403", await post("/api/blue-posts", fresh)); ok(t403.status === 200 && (await t403.json()).stale === true, "the same when Blizzard refuses");
+
+  // one post's full text
+  mode = "ok"; asked = [];
+  const one = await post("/api/blue-post/90000011", fresh), oj = await one.json();
+  ok(one.status === 200 && oj.cooked === "<p>Full text</p>" && oj.id === 90000011 && !("username" in oj) && asked.length === 0, "a post's full text comes from storage, with no new trip to Blizzard", JSON.stringify(oj) + asked.length);
+  mode = "down";
+  ok((await (await post("/api/blue-post/90000008", fresh)).json()).cooked === "<p>Full text</p>", "and is still there when Blizzard is down");
+  mode = "ok";
+  ok((await post("/api/blue-post/12345", fresh)).status === 404 && (await post("/api/blue-post/90000015", fresh)).status === 404 && (await post("/api/blue-post/abc", fresh)).status === 404 && (await post("/api/blue-post/1/../2", fresh)).status === 404, "posts that aren't saved notes, and odd ids, are refused");
+  ok((await worker.fetch(req("/api/blue-posts", { method: "POST" }), fresh)).status === 401, "only reading is public");
+
+  // a post that was never opened and never saved: asked for straight from Blizzard, kept for next time
+  const env2 = makeEnv({}); mode = "ok"; asked = [];
+  const first = await post("/api/blue-post/90000011", env2);
+  ok(first.status === 200 && (await first.json()).cooked === "<p>Full text</p>" && asked.length === 2, "a post nobody has saved yet is fetched once, after checking it is in Blizzard's list", String(asked.length));
+  // an edited post: text older than an hour is re-fetched, and the old text is the fallback
+  const env3 = makeEnv({}); await post("/api/blue-posts", env3); body = "<p>Edited</p>";
+  const realNow = Date.now; Date.now = () => realNow() + 2 * 3600e3;
+  ok((await (await post("/api/blue-post/90000011", env3)).json()).cooked === "<p>Edited</p>", "text older than an hour is fetched again, in case Blizzard edited the post");
+  mode = "down"; const kept = await (await post("/api/blue-post/90000012", env3)).json();
+  ok(kept.cooked === "<p>Full text</p>" && kept.stale === true, "if that re-fetch fails, the saved text is served and marked stale", JSON.stringify(kept));
+  Date.now = realNow;
   globalThis.fetch = baseFetch;
 }
 bz.restore();
