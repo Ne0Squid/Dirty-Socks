@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "notes": [
   "Which dungeons: every WoW Forever dungeon whose recommended range starts above level 50 (levels from zockify.com's Forever dungeon list).",
   "Left out: Alcaz Prison (48-53), Maraudon (46-55), Zul'Farrak (44-54), Uldaman (42-52) and Krol'dok Stronghold (40-55) start below 50.",
@@ -9,7 +9,8 @@
   "Shaper's Terrace: the site lists 'Vitrix' with the combined drops of Bolt, Cinder and Snowtalon. It is kept as listed.",
   "Drop chance is only filled in where the source showed one. Quest rewards are not included.",
   "Stratholme: the site lists both sides together; bosses are split into Live and Undead using the standard layout.",
-  "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet."
+  "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet.",
+  "Ribbly Screwspigot (Blackrock Depths): the loot site only lists him as a quest, so his drops (Plans: Dark Iron Plate, Wayfarer's Knapsack, Ribbly's Quiver) come from the in-game journal and the Warcraft wiki, with the 27% plan chance from MetaBot."
  ],
  "dungeons": [
   {
@@ -417,6 +418,11 @@
        "boss": "General Angerforge",
        "x": 36.48,
        "y": 82.04
+      },
+      {
+       "boss": "Ribbly Screwspigot",
+       "x": 49.48,
+       "y": 55.96
       }
      ]
     }
@@ -1075,6 +1081,33 @@
     },
     {
      "n": 20,
+     "name": "Ribbly Screwspigot",
+     "type": "Boss",
+     "npc": 9543,
+     "model": 8667,
+     "items": [
+      {
+       "item": "Plans: Dark Iron Plate",
+       "slot": "Recipe",
+       "kind": "Blacksmithing",
+       "chance": "27%"
+      },
+      {
+       "item": "Wayfarer's Knapsack",
+       "slot": "Bag",
+       "kind": "16 slot",
+       "chance": null
+      },
+      {
+       "item": "Ribbly's Quiver",
+       "slot": "Bag",
+       "kind": "Quiver",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 21,
      "name": "Plugger Spazzring",
      "type": "Boss",
      "npc": 9499,
@@ -1101,7 +1134,7 @@
      ]
     },
     {
-     "n": 21,
+     "n": 22,
      "name": "Ambassador Flamelash",
      "type": "Boss",
      "npc": 9156,
@@ -1140,7 +1173,7 @@
      ]
     },
     {
-     "n": 22,
+     "n": 23,
      "name": "Panzor the Invincible",
      "type": "Rare",
      "npc": 8923,
@@ -1173,7 +1206,7 @@
      ]
     },
     {
-     "n": 23,
+     "n": 24,
      "name": "Doom'rel",
      "type": "Boss (The Seven)",
      "npc": 9039,
@@ -1188,7 +1221,7 @@
      ]
     },
     {
-     "n": 24,
+     "n": 25,
      "name": "Anger'rel",
      "type": "Boss (The Seven)",
      "npc": 9035,
@@ -1203,7 +1236,7 @@
      ]
     },
     {
-     "n": 25,
+     "n": 26,
      "name": "Magmus",
      "type": "Boss",
      "npc": 9938,
@@ -1242,7 +1275,7 @@
      ]
     },
     {
-     "n": 26,
+     "n": 27,
      "name": "Princess Moira Bronzebeard",
      "type": "Boss",
      "npc": 8929,
@@ -1275,7 +1308,7 @@
      ]
     },
     {
-     "n": 27,
+     "n": 28,
      "name": "Emperor Dagran Thaurissan",
      "type": "Final boss",
      "npc": 9019,
