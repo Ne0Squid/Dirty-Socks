@@ -9,20 +9,19 @@
 //   node scripts/wowhead-bis.mjs apply patch.json   merge a refresh() patch into data/bis.json
 //   node scripts/wowhead-bis.mjs check              sanity-check data/bis.json
 
-// Wowhead guide path (after /forever/guide/classes/) for each spec on the page.
+// Each spec's Wowhead guide, as the path after /forever/guide/classes/ (Feral and Guardian Druid are the odd ones out).
 export const GUIDES = {
-  "resto-druid": "druid/restoration", "balance-druid": "druid/balance",
-  "prot-warrior": "warrior/protection", "fury-warrior": "warrior/fury", "arms-warrior": "warrior/arms",
-  "prot-paladin": "paladin/protection", "holy-paladin": "paladin/holy", "ret-paladin": "paladin/retribution",
-  "holy-priest": "priest/holy", "disc-priest": "priest/discipline", "shadow-priest": "priest/shadow",
-  "resto-shaman": "shaman/restoration", "enh-shaman": "shaman/enhancement", "ele-shaman": "shaman/elemental",
-  "fire-mage": "mage/fire", "arcane-mage": "mage/arcane", "frost-mage": "mage/frost",
-  "destro-warlock": "warlock/destruction", "affliction-warlock": "warlock/affliction", "demo-warlock": "warlock/demonology",
-  "mm-hunter": "hunter/marksmanship", "bm-hunter": "hunter/beast-mastery", "survival-hunter": "hunter/survival",
-  "combat-rogue": "rogue/combat", "assassination-rogue": "rogue/assassination", "subtlety-rogue": "rogue/subtlety",
+  "resto-druid": "druid/restoration/bis-gear", "balance-druid": "druid/balance/bis-gear",
+  "feral-cat-druid": "druid/feral/bis-gear-dps", "feral-tank-druid": "druid/feral/bis-gear-tank",
+  "prot-warrior": "warrior/protection/bis-gear", "fury-warrior": "warrior/fury/bis-gear", "arms-warrior": "warrior/arms/bis-gear",
+  "prot-paladin": "paladin/protection/bis-gear", "holy-paladin": "paladin/holy/bis-gear", "ret-paladin": "paladin/retribution/bis-gear",
+  "holy-priest": "priest/holy/bis-gear", "disc-priest": "priest/discipline/bis-gear", "shadow-priest": "priest/shadow/bis-gear",
+  "resto-shaman": "shaman/restoration/bis-gear", "enh-shaman": "shaman/enhancement/bis-gear", "ele-shaman": "shaman/elemental/bis-gear",
+  "fire-mage": "mage/fire/bis-gear", "arcane-mage": "mage/arcane/bis-gear", "frost-mage": "mage/frost/bis-gear",
+  "destro-warlock": "warlock/destruction/bis-gear", "affliction-warlock": "warlock/affliction/bis-gear", "demo-warlock": "warlock/demonology/bis-gear",
+  "mm-hunter": "hunter/marksmanship/bis-gear", "bm-hunter": "hunter/beast-mastery/bis-gear", "survival-hunter": "hunter/survival/bis-gear",
+  "combat-rogue": "rogue/combat/bis-gear", "assassination-rogue": "rogue/assassination/bis-gear", "subtlety-rogue": "rogue/subtlety/bis-gear",
 };
-// Wowhead's Feral and Guardian Druid "WoW: Forever" pages are currently the retail Midnight guides, so there is nothing usable to read.
-export const UNUSABLE = { "feral-cat-druid": "druid/feral", "feral-tank-druid": "druid/guardian" };
 
 // Which Wowhead section ("Head", "Rings", "1H Weapons"...) fills each slot on our page.
 const SECTIONS = {
@@ -183,8 +182,8 @@ export async function refresh(fetchText, current, opts = {}) {
   for (const old of current.specs) {
     if (opts.only && !opts.only.includes(old.id)) continue;
     const path = GUIDES[old.id];
-    if (!path) { res.skipped.push({ id: old.id, reason: UNUSABLE[old.id] ? "Wowhead's Forever page is a retail guide" : "no Wowhead guide mapped" }); continue; }
-    let html; try { html = await fetchText(`/forever/guide/classes/${path}/bis-gear`); } catch (e) { res.skipped.push({ id: old.id, reason: "download failed: " + e.message }); continue; }
+    if (!path) { res.skipped.push({ id: old.id, reason: "no Wowhead guide mapped" }); continue; }
+    let html; try { html = await fetchText(`/forever/guide/classes/${path}`); } catch (e) { res.skipped.push({ id: old.id, reason: "download failed: " + e.message }); continue; }
     const r = buildSpec(old, extractGuide(html));
     if (r.skip) res.skipped.push({ id: old.id, reason: r.skip });
     else if (r.changed) res.changed.push({ id: old.id, changes: r.changes, kept: r.kept, spec: r.spec });

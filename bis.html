@@ -164,7 +164,10 @@ const norm=n=>String(n).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," 
 // "A / B", "A (where it drops)", "A (Horde: B)": every item name a line could mean
 const itemNames=str=>{const out=[];String(str).split(" / ").forEach(p=>{const m=p.match(/^[^(]+/);if(m)out.push(m[0]);const h=p.match(/\(Horde: ([^)]+)\)/);if(h)out.push(h[1])});return out.map(norm).filter(Boolean)};
 const altName=a=>String(a).split(/ \/ | \(/)[0].trim();
-const kI=it=>"i:"+it.slot,kE=it=>"e:"+it.slot,kA=(it,a)=>"a:"+it.slot+":"+altName(a);
+// A tick belongs to the item itself, not just the slot, so when the list changes an item a tick for the old one no longer counts.
+const tk=n=>norm(n||"").slice(0,48);
+const kI=it=>"i:"+it.slot+":"+tk(it.item),kE=it=>"e:"+it.slot+":"+tk(it.enchant),kA=(it,a)=>"a:"+it.slot+":"+altName(a);
+const validKeys=s=>{const v=new Set();s.items.forEach(x=>{v.add(kI(x));if(x.enchant)v.add(kE(x));x.alts.forEach(a=>v.add(kA(x,a)))});return v};
 const worn=(s,str)=>{const m=ticks.eq[s.cls];if(!m)return "";for(const n of itemNames(str)){if(m.has(n))return m.get(n)}return ""};
 const haveOf=s=>new Set(ticks.state==="in"?ticks.specs[s.id]||[]:[]);
 function calc(s){
@@ -181,7 +184,7 @@ const eqTag=who=>who?`<span class="eq" title="Worn by ${esc(who)} right now (fro
 function progHtml(s){
   const c=calc(s),pc=n=>Math.round(100*n/Math.max(1,c.total));
   const st=(big,label,n,t)=>`<div class="pst"><b>${big}</b><span>${label}</span><div class="pbar"><i style="width:${Math.round(100*n/Math.max(1,t))}%"></i></div></div>`;
-  const cleared=(ticks.specs[s.id]||[]).length;
+  const ok=validKeys(s),cleared=(ticks.specs[s.id]||[]).filter(k=>ok.has(k)).length;
   return `<div class="pst-row">${st(`${c.it} / ${c.total}`,"BiS items",c.it,c.total)}${c.enT?st(`${c.en} / ${c.enT}`,"Enchants",c.en,c.enT):""}${st(`${c.cov} / ${c.total}`,"Slots covered (BiS or an alternative)",c.cov,c.total)}</div>
   <div class="pfoot"><p class="muted">Tick what you already have, bank and bags included. ${ticks.eq[s.cls]?`Gear your ${esc(s.cls)} is wearing is ticked for you.`:""} Your ticks are private and follow you to any device.</p>
   ${ticks.confirm?`<span class="askrow"><span>Clear your ${cleared} tick${cleared==1?"":"s"} on this list?</span><button type="button" class="ghostbtn" data-clear="yes">Yes, clear</button><button type="button" class="ghostbtn" data-clear="no">Keep them</button></span>`:cleared?`<button type="button" class="ghostbtn" data-clear="ask">Clear my ticks</button>`:""}</div>
@@ -250,7 +253,7 @@ function loadTicks(){
 addEventListener("ds-session-end",()=>{ticks.state="out";ticks.specs={};ticks.eq={};if(cur)draw(cur)});
 document.getElementById("view").addEventListener("change",e=>{
   const c=e.target.closest&&e.target.closest("input[data-k]");if(!c||ticks.state!=="in"||c.disabled||!cur)return;
-  const set=new Set(ticks.specs[cur.id]||[]);c.checked?set.add(c.dataset.k):set.delete(c.dataset.k);
+  const ok=validKeys(cur),set=new Set((ticks.specs[cur.id]||[]).filter(k=>ok.has(k)));c.checked?set.add(c.dataset.k):set.delete(c.dataset.k);   // ticks for items the list no longer has are dropped here
   ticks.specs[cur.id]=[...set];ticks.confirm=false;paint(cur);queueSave(cur.id);
 });
 document.getElementById("view").addEventListener("click",e=>{
