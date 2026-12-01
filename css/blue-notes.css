@@ -1,0 +1,36 @@
+/* Blizzard hotfix notes: class colours, the class filter and the full-text area. Used by patch-notes.html and patch-notes-blue-test.html. */
+:root{--c-death-knight:#a8142e;--c-druid:#b85600;--c-hunter:#5d8a24;--c-mage:#0a7fa3;--c-paladin:#c13d7c;--c-priest:#5c5c68;--c-rogue:#8f8500;--c-shaman:#0058b8;--c-warlock:#5253c9;--c-warrior:#8a6638}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-death-knight:#e0405a;--c-druid:#ff7c0a;--c-hunter:#aad372;--c-mage:#3fc7eb;--c-paladin:#f48cba;--c-priest:#f0f0f0;--c-rogue:#fff468;--c-shaman:#2f8cff;--c-warlock:#9a9bf5;--c-warrior:#c69b6d}}
+:root[data-theme="dark"]{--c-death-knight:#e0405a;--c-druid:#ff7c0a;--c-hunter:#aad372;--c-mage:#3fc7eb;--c-paladin:#f48cba;--c-priest:#f0f0f0;--c-rogue:#fff468;--c-shaman:#2f8cff;--c-warlock:#9a9bf5;--c-warrior:#c69b6d}
+.cls-death-knight{--cc:var(--c-death-knight)}.cls-druid{--cc:var(--c-druid)}.cls-hunter{--cc:var(--c-hunter)}.cls-mage{--cc:var(--c-mage)}.cls-paladin{--cc:var(--c-paladin)}
+.cls-priest{--cc:var(--c-priest)}.cls-rogue{--cc:var(--c-rogue)}.cls-shaman{--cc:var(--c-shaman)}.cls-warlock{--cc:var(--c-warlock)}.cls-warrior{--cc:var(--c-warrior)}
+
+.pn-full{margin-top:8px}
+.pn-full>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.pn-body{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.95rem}
+.pn-body p{margin:8px 0}
+.pn-body ul,.pn-body ol{margin:4px 0;padding-left:22px}
+.pn-body li{margin:2px 0}
+.pn-body>p:first-child{color:var(--muted)}
+.pn-body>p>strong{font-family:Cinzel,Georgia,serif;font-size:1.05rem;color:var(--accent)}
+.pn-body li.cls{list-style:none;margin:10px 0 6px -22px;padding:2px 0 2px 12px;border-left:3px solid var(--cc)}
+.pn-body li.cls>strong{color:var(--cc);font-family:Cinzel,Georgia,serif;font-size:1.05rem;letter-spacing:.02em}
+.pn-body li.cls>ul{margin-top:4px}
+.pn-body p.err,.pn-body .err{color:var(--accent);font-weight:600}
+
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.cchips:empty{display:none}
+.cchip{border:1px solid var(--cc);color:var(--cc);border-radius:20px;padding:0 10px;font-size:.78rem;font-weight:600;line-height:1.6;background:transparent;font-family:inherit}
+#clsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+#clsbar .lbl{color:var(--muted);font-size:.88rem;margin-right:2px}
+#clsbar button{cursor:pointer}
+#clsbar button[aria-pressed="true"]{background:var(--cc,var(--accent));color:#0b0d11;border-color:var(--cc,var(--accent))}
+#clsbar button.all{--cc:var(--muted)}
+#clsbar button.all[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* picking a class hides every other class's block inside the notes */
+#entries[data-filter] .pn-body li.cls:not(.sel){display:none}
+#entries[data-filter] .pn-body>p,#entries[data-filter] .pn-body>ul:not(:has(li.sel)){display:none}
+#entries[data-filter] .pn-body>p:first-child{display:block}
+.pn-by{color:var(--muted);font-size:.85rem}
+.pn-known-issues,.pn-notes{border-color:var(--blue);color:var(--blue)}

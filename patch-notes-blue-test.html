@@ -9,6 +9,7 @@
 <link rel="icon" href="images/favicon.png?v=2" type="image/png">
 <script src="js/faction.js"></script>
 <script src="js/auth-config.js"></script>
+<link rel="stylesheet" href="css/blue-notes.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -70,15 +71,6 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .chip{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:.82rem;color:var(--muted)}
 .chip b{color:var(--text)}
 .pn-hl{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:.92rem}
-.pn-known-issues,.pn-notes{border-color:var(--blue);color:var(--blue)}
-.pn-by{color:var(--muted);font-size:.85rem}
-.pn-full{margin-top:6px}
-.pn-full>summary{cursor:pointer;font-weight:600;color:var(--accent)}
-.pn-body{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.95rem}
-.pn-body p{margin:8px 0}
-.pn-body ul,.pn-body ol{margin:4px 0;padding-left:22px}
-.pn-body li{margin:2px 0}
-.pn-body .err,p.err{color:var(--accent);font-weight:600}
 details.skip{margin-top:18px}
 details.skip summary{cursor:pointer;font-weight:600}
 details.skip ul{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--muted)}
@@ -106,7 +98,9 @@ details.skip ul{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--m
     <p id="status" class="muted" role="status"></p>
     <div class="chips" id="chips" hidden></div>
   </div>
+  <div class="card" style="margin-top:14px"><div id="clsbar" style="margin:0" hidden></div></div>
   <div id="entries"></div>
+  <button class="btn" id="more" type="button" hidden>Show older entries</button>
   <details class="card skip" id="skipbox" hidden><summary id="skipsum"></summary><ul id="skiplist"></ul></details>
 </section>
 </main>
@@ -122,56 +116,26 @@ details.skip ul{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--m
 </footer>
 
 <script type="module">
-import { FEED_URL, FORUM, CATEGORY, buildFeed, pullLive, postsOf, entryOf, safeHtml } from "./scripts/blue-posts.mjs";
+import { FEED_URL, CATEGORY, buildFeed, pullLive, postsOf } from "./scripts/blue-posts.mjs";
+import { createView } from "./js/blue-notes.js";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDay=d=>new Date(d).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
 const fmtTime=d=>new Date(d).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
-const KINDS={hotfix:"Hotfix","known-issues":"Known issues",notes:"Patch notes",other:"Update"};
 const $=id=>document.getElementById(id);
-$("yr").textContent=new Date().getFullYear();
-$("catname").textContent=CATEGORY.name; $("catid").textContent=CATEGORY.id;
+const view=createView({list:$("entries"),filterBar:$("clsbar"),moreBtn:$("more"),api:window.DS_API||"",page:10,autoLoad:5});
 let sampleMode=false;
-
-function card(e){
-  const kind=KINDS[e.kind]?e.kind:"other",pid=String(e.id).replace(/^blue-/,"");
-  const link=String(e.link||"").startsWith(FORUM+"/")?e.link:FORUM+"/";
-  return `<article class="card"><div class="pn-top"><span class="pn-badge pn-${kind}">${KINDS[kind]}</span><span class="pn-by">${e.author?"posted by "+esc(e.author)+(e.posted?", "+esc(fmtTime(e.posted)):""):""}</span><span class="pn-date" id="d-${esc(pid)}">${e.date?fmtDay(e.date):""}</span></div><h3 class="pn-title" id="t-${esc(pid)}">${esc(e.title)}</h3><p class="pn-sum" id="s-${esc(pid)}">${esc(e.summary)}</p><details class="pn-full" data-pid="${esc(pid)}"><summary>Read the full notes</summary><div class="pn-body" id="b-${esc(pid)}"><p class="muted">Loading…</p></div></details><p style="margin:10px 0 0"><a href="${esc(link)}" target="_blank" rel="noopener">Open Blizzard&rsquo;s post on the forum &rarr;</a></p></article>`;
-}
-let POSTS=new Map();
-// The tracker list has no post text, so the full text of each post is fetched when it is needed (the guild's server passes it on).
-async function loadFull(pid){
-  const post=POSTS.get(Number(pid)); if(!post||post._done||post._busy)return;
-  const box=$("b-"+pid); post._busy=true;
-  try{
-    if(!post.cooked){
-      const r=await fetch((window.DS_API||"")+"/api/blue-post/"+encodeURIComponent(pid)),j=await r.json().catch(()=>({}));
-      if(!r.ok)throw new Error(j.error||("HTTP "+r.status));
-      post.cooked=String(j.cooked||"");
-    }
-    post._done=true;
-    const e=entryOf(post);
-    $("t-"+pid).textContent=e.title; if(e.date)$("d-"+pid).textContent=fmtDay(e.date); $("s-"+pid).textContent=e.summary;
-    box.innerHTML=safeHtml(post.cooked)||'<p class="muted">Blizzard’s post has no text.</p>';
-  }catch(err){box.innerHTML='<p class="err">Couldn’t load the full text: '+esc(err&&err.message||err)+'</p>'}
-  post._busy=false;
-}
 function show(json,from){
   const f=buildFeed(json);
-  POSTS=new Map(postsOf(json).map(p=>[Number(p.id),{...p}]));
-  $("entries").innerHTML=f.entries.length?f.entries.map(card).join(""):'<div class="card"><p style="margin:0">No hotfix, patch-notes or known-issues posts from this category were found in that data.</p></div>';
+  if(f.entries.length)view.show(f.entries,postsOf(json)); else {$("entries").innerHTML='<div class="card"><p style="margin:0">No hotfix, patch-notes or known-issues posts from this category were found in that data.</p></div>';$("clsbar").hidden=true}
   $("chips").hidden=false;
   $("chips").innerHTML=`<span class="chip">Source: <b>${esc(from)}</b></span><span class="chip">Posts read: <b>${f.total}</b></span><span class="chip">In the category: <b>${f.inCategory}</b></span><span class="chip">Kept as patch notes: <b>${f.entries.length}</b></span>`;
   $("skipbox").hidden=!f.skipped.length;
   $("skipsum").textContent=`Skipped: ${f.skipped.length} post${f.skipped.length===1?"":"s"}`;
   $("skiplist").innerHTML=f.skipped.map(s=>`<li>${esc(s.title)} <span class="pn-by">(${esc(s.reason)})</span></li>`).join("");
-  const ds=document.querySelectorAll("#entries details.pn-full");
-  ds.forEach((d,i)=>{ if(i<5)loadFull(d.dataset.pid); });   // the newest five load straight away (their dates and summaries come from the full text); the rest when opened
-  if(ds[0])ds[0].open=true;
   setStatus(sampleMode?"Showing made-up sample data, not real Blizzard posts.":`Done: ${f.entries.length} patch-note entr${f.entries.length===1?"y":"ies"} from ${f.total} posts.`,false);
 }
 function setStatus(t,err){const s=$("status");s.textContent=t;s.className=err?"err":"muted"}
 
-$("entries").addEventListener("toggle",ev=>{if(ev.target.open&&ev.target.dataset&&ev.target.dataset.pid)loadFull(ev.target.dataset.pid)},true);
 $("sample").addEventListener("click",async()=>{
   try{sampleMode=true;setStatus("Loading…");const j=await fetch("data/blue-posts-sample.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(new Error("HTTP "+r.status)));show(j,"made-up sample")}
   catch(e){setStatus("Couldn’t load the sample: "+e.message,true)}

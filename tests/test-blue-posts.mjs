@@ -1,6 +1,6 @@
 // node tests/test-blue-posts.mjs
 import fs from "node:fs";
-import { safeHtml, postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, pullLive, CATEGORY } from "../scripts/blue-posts.mjs";
+import { markClasses, classSlug, safeHtml, postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, pullLive, CATEGORY } from "../scripts/blue-posts.mjs";
 
 let pass = 0, fail = 0;
 const ok = (c, m, extra) => { if (c) pass++; else { fail++; console.log("FAIL:", m, extra === undefined ? "" : "-> " + extra); } };
@@ -40,9 +40,17 @@ ok(safeHtml(null) === "", "nothing in, nothing out");
 const early = entryOf({ id: 7, topic_title: "WoW: Forever Hotfixes - November 25, 2026", topic_id: 1, topic_slug: "h", post_number: 9, created_at: "2026-11-21T00:18:00.000Z", username: "K", excerpt: "November 20, 2026 \nClasses \n\nDruid\n\nA thing\n" });
 ok(early.date === "2026-11-20T12:00:00+00:00" && early.title === "Hotfix, November 20, 2026" && /posted at 00:18 UTC\.$/.test(early.summary), "the excerpt's date line gives the day before the full text loads", early.title + " | " + early.summary);
 
+// class colouring
+ok(markClasses('<ul><li><strong>Druid</strong><ul><li>x</li></ul></li><li><strong>Death Knight</strong>y</li><li><strong>Balance</strong>z</li></ul>') === '<ul><li class="cls cls-druid"><strong>Druid</strong><ul><li>x</li></ul></li><li class="cls cls-death-knight"><strong>Death Knight</strong>y</li><li><strong>Balance</strong>z</li></ul>', "class blocks are marked, spec names and others are not");
+ok(classSlug("Death Knight") === "death-knight", "class slug");
+const oc = outline(html + '<p><strong>Dungeons</strong></p><ul><li><strong>Druid</strong><ul><li>again</li></ul></li><li><strong>Mage</strong><ul><li>m</li></ul></li></ul>');
+ok(oc.classes.join() === "Druid,Mage", "the classes with changes are listed once each", oc.classes.join());
+
 // one entry
 const posts = postsOf(sample), byId = id => posts.find(p => p.id === id);
 const e = entryOf(byId(90000011));
+ok(entryOf(byId(90000011)).classes.join() === "Druid,Warrior", "an entry knows its classes", entryOf(byId(90000011)).classes.join());
+
 ok(e.id === "blue-90000011" && e.kind === "hotfix" && e.title === "Hotfix, November 30, 2026", "a hotfix entry is titled from the date line in the post, not from the (renamed) topic title", e.title);
 ok(e.date === "2026-11-30T12:00:00+00:00" && e.posted === "2026-11-30T22:04:51.000Z", "date from the post, posted time kept", e.date);
 ok(/posted at 22:04 UTC: 6 changes in Classes \(3\), Dungeons \(2\), Items \(1\)\./.test(e.summary), "summary lists the sections with counts", e.summary);

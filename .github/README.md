@@ -7,8 +7,8 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 | Folder / file | What it is |
 |---|---|
 | `*.html` (root) | The pages. They stay in the root so the clean URLs work (`/roster`, `/bis`, ...). `404.html` doubles as the template for the built news pages. |
-| `css/` | Shared styles (`news.css`, `christmas.css`). Most page styles are inline in each page. |
-| `js/` | Shared scripts: `nav.js` (menu and login), `auth-config.js`, `tooltips.js`, `faction.js`, `raids.js` (the raid list and when raids open), the news scripts and `christmas.js`. |
+| `css/` | Shared styles (`news.css`, `christmas.css`, `blue-notes.css` for the class colours). Most page styles are inline in each page. |
+| `js/` | Shared scripts: `blue-notes.js` (the Blizzard patch-note cards, class colours and filter), `nav.js` (menu and login), `auth-config.js`, `tooltips.js`, `faction.js`, `raids.js` (the raid list and when raids open), the news scripts and `christmas.js`. |
 | `data/` | Hand-edited and bot-updated site data: `bis.json`, `dungeon-loot.json`, `item-ids.json`, `item-stats.json`, `patch-notes.json`, `raid-roster.json`, `accounts.json`. |
 | `guild-data.json`, `characters/` | Written hourly by the *Update guild data* workflow. The Worker reads `guild-data.json` from the site root, so these two stay in the root. |
 | `news/` | Static news pages, rebuilt nightly by `scripts/build-news.mjs` (don't edit by hand). |
@@ -28,6 +28,7 @@ node tests/test-news-format.mjs
 node tests/test-build-news.mjs
 node tests/test-character-data.mjs
 node tests/test-wowhead-bis.mjs
+node tests/test-blue-posts.mjs
 node scripts/wowhead-bis.mjs check     # is data/bis.json still well-formed?
 ```
 
@@ -50,3 +51,13 @@ Things to know:
 - An item that is already on the page keeps its existing "where" wording; only new items get a freshly written source. A source Wowhead leaves empty reads "Source not listed on Wowhead".
 - Ticks on the page are saved per login and keyed by slot plus item name, so when an item changes its tick quietly drops off instead of sitting on the wrong item.
 - `node scripts/wowhead-bis.mjs check` is the quick sanity check for the data file (it also catches stray brackets in item names, which would break the alternatives list).
+
+## Patch Notes (Blizzard's hotfix posts)
+
+`/patch-notes` shows Blizzard's own WoW: Forever hotfix notes, read from the forum's "blue tracker" (`us.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json`), category **WoW Forever Bug Report (352)**.
+
+- Browsers aren't allowed to read that forum's JSON directly (no CORS), so the Cloudflare Worker does it: `GET /api/blue-posts` (the category-352 posts, kept 15 minutes at Cloudflare) and `GET /api/blue-post/<id>` (one post's full text; only posts that are in that list can be asked for). The worker says who it is in its User-Agent and passes on Blizzard's HTTP status if it is refused.
+- The tracker list has no post text, so the page loads the newest five posts' text straight away and the rest when opened.
+- `scripts/blue-posts.mjs` turns posts into entries: keeps hotfix / patch-notes / known-issues topics, takes the day from the bold date line each post opens with (the topic is renamed daily, so its title is no guide), counts changes per section, and cleans the HTML (`safeHtml`: formatting tags only, no attributes, https links only). `markClasses` tags each class's block so `css/blue-notes.css` can colour it; the class buttons filter the notes.
+- If Blizzard's forum can't be reached, the page falls back to the older ForeverChanges summaries (`data/patch-notes.json`, still updated by the *Update patch notes* workflow).
+- `patch-notes-blue-test.html` is a hidden page for trying other sources (a saved posts.json, sample data).

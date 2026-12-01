@@ -11,6 +11,10 @@ export const FORUM = "https://us.forums.blizzard.com/en/wow";
 export const CATEGORY = { id: 352, name: "WoW Forever Bug Report", parent: 346 };
 export const KINDS = ["hotfix", "notes", "known-issues"];            // the post kinds that count as patch notes; everything else is skipped
 
+export const CLASSES = ["Death Knight", "Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"];
+export const classSlug = (n) => String(n).toLowerCase().replace(/\s+/g, "-");
+const CLASS_SET = new Set(CLASSES);
+
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
 const DATE_LINE = new RegExp(`^\\s*(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\s*$`, "i");
 const MONTH_NO = Object.fromEntries(MONTHS.split("|").map((m, i) => [m.toLowerCase(), i + 1]));
@@ -75,6 +79,12 @@ export function safeHtml(html) {
     .replace(/<(?!\/?[a-z])/gi, "&lt;");
 }
 
+// Marks each class's block in cleaned post HTML so the page can colour it: <li><strong>Druid</strong>... becomes <li class="cls cls-druid"><strong>Druid</strong>...
+// Run it on the output of safeHtml, never on raw post HTML.
+export function markClasses(safe) {
+  return String(safe || "").replace(/<li><strong>([A-Za-z ]+)<\/strong>/g, (m, n) => CLASS_SET.has(n) ? `<li class="cls cls-${classSlug(n)}"><strong>${n}</strong>` : m);
+}
+
 export function kindOf(title) {
   const t = String(title || "");
   if (/hotfix/i.test(t)) return "hotfix";
@@ -102,7 +112,7 @@ export function outline(html) {
     if (next && next[0].toLowerCase() === "</li>") events.push({ at: m.index, bullet: plain(rest.slice(0, next.index)), dev: /^\s*<(em|i)>/i.test(rest) });
   }
   events.sort((a, b) => a.at - b.at);
-  const out = { day: null, sections: [], changes: 0, bullets: [] };
+  const out = { day: null, sections: [], changes: 0, bullets: [], classes: [] };
   let cur = null;
   for (const e of events) {
     if (e.head !== undefined) {
@@ -115,6 +125,8 @@ export function outline(html) {
     }
   }
   out.sections = out.sections.filter(s => s.changes > 0);
+  out.classes = [];   // the classes that have changes in the post, as "Druid" etc. (a class is a bold name that opens a bullet)
+  for (const m of html.matchAll(/<li\b[^>]*>\s*<(?:strong|b)>([^<]+)<\/(?:strong|b)>/gi)) { const n = decode(m[1]).trim(); if (CLASS_SET.has(n) && !out.classes.includes(n)) out.classes.push(n); }
   return out;
 }
 
@@ -141,7 +153,7 @@ export function entryOf(post) {
     id: "blue-" + post.id,
     title: kind === "hotfix" && date ? `Hotfix, ${fmtDay(date)}` : topic,
     date, posted, kind, summary,
-    sections: o.sections, highlights: o.bullets,
+    sections: o.sections, highlights: o.bullets, classes: o.classes,
     author: post.username || null,
     link: `${FORUM}/t/${slug}/${post.topic_id}${post.post_number > 1 ? "/" + post.post_number : ""}`,
   };
