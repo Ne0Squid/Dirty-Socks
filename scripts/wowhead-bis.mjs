@@ -228,7 +228,8 @@ if (typeof process !== "undefined" && process.argv && /wowhead-bis\.mjs$/.test(p
     const patch = JSON.parse(readFileSync(file, "utf8")), specs = Array.isArray(patch) ? patch : patch.changed.map(c => c.spec);
     const out = applyPatch(bis, specs, new Date().toISOString().slice(0, 10));
     const bad = check(out); if (bad.length) { console.error("Not saved. Problems:\n" + bad.join("\n")); process.exit(1); }
-    writeFileSync(path, JSON.stringify(out, null, 2) + "\n"); console.log(`Updated ${specs.length} spec(s) in ${path}.`);
+    writeFileSync(path, JSON.stringify(out, null, 1));   // same layout as the file already has: one-space indent, no final newline
+     console.log(`Updated ${specs.length} spec(s) in ${path}.`);
   } else if (cmd === "check") {
     const bad = check(bis); console.log(bad.length ? bad.join("\n") : "data/bis.json looks fine."); process.exit(bad.length ? 1 : 0);
   } else console.log("Usage: node scripts/wowhead-bis.mjs apply <patch.json> | check");
