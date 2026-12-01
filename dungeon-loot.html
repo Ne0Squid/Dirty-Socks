@@ -105,8 +105,8 @@ details.dmap[open]>summary::before{transform:rotate(90deg)}
 details.dmap>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .floors{display:flex;gap:8px;flex-wrap:wrap;padding:2px 16px 12px}
 .mapwrap{display:flex;justify-content:center;padding:0 16px 16px}
-.maplink{display:block;width:100%;max-width:875px;line-height:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000}
-.mapimg{display:block;width:100%;height:auto;aspect-ratio:875/585}
+.maplink{display:block;width:100%;max-width:869px;line-height:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000}
+.mapimg{display:block;width:100%;height:auto;aspect-ratio:869/579}
 @media (max-width:640px){.loot th:nth-child(3),.loot td:nth-child(3){display:none}details.boss>summary{padding:12px}.loot td,.loot th{padding:8px 12px}.por{width:50px;height:50px}}
 </style>
 </head>
@@ -163,7 +163,7 @@ function mapHtml(){
   const ms=cur.maps;if(!ms||!ms.length)return"";
   const i=Math.min(floorSel[slug(cur.name)]||0,ms.length-1),m=ms[i];
   const btns=ms.length>1?`<div class="floors" role="group" aria-label="Floor">${ms.map((f,j)=>`<button type="button" class="chip" data-floor="${j}" aria-pressed="${j===i}">${esc(f.label)}</button>`).join("")}</div>`:"";
-  return `<details class="card dmap"${mapOpen?" open":""}><summary><span class="bt">Dungeon map</span><span class="muted">${ms.length>1?ms.length+" floors":""}</span></summary>${btns}<div class="mapwrap"><div class="maplink"><img class="mapimg" src="${esc(m.img)}" alt="${esc(mapAlt(m,ms.length))}" width="875" height="585" decoding="async" onerror="this.parentNode.outerHTML='<p class=&quot;empty&quot;>The map could not be loaded.</p>'"></div></div></details>`;
+  return `<details class="card dmap"${mapOpen?" open":""}><summary><span class="bt">Dungeon map</span><span class="muted">${ms.length>1?ms.length+" floors":""}</span></summary>${btns}<div class="mapwrap"><div class="maplink"><img class="mapimg" src="${esc(m.img)}" alt="${esc(mapAlt(m,ms.length))}" width="869" height="579" decoding="async" onerror="this.parentNode.outerHTML='<p class=&quot;empty&quot;>The map could not be loaded.</p>'"></div></div></details>`;
 }
 function pick(id,fromHash){
   cur=D.find(d=>slug(d.name)===id)||D[0];
