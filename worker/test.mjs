@@ -589,6 +589,7 @@ console.log("blizzard blue posts");
   globalThis.fetch = async (input, init = {}) => {
     const u = new URL(typeof input === "string" ? input : input.url ?? String(input));
     if (u.hostname !== "us.forums.blizzard.com") return baseFetch(input, init);
+    if (u.pathname.startsWith("/en/wow/posts/")) { asked.push({ url: String(u) }); return mode === "403" ? new Response("no", { status: 403 }) : new Response(JSON.stringify({ id: 90000011, cooked: "<p>Full text</p>", updated_at: "2026-11-30T23:00:00Z", username: "SampleBlue" }), { status: 200 }); }
     asked.push({ url: String(u), ua: init.headers && init.headers["User-Agent"] });
     if (mode === "down") throw new Error("network");
     if (mode === "403") return new Response("blocked", { status: 403 });
@@ -607,6 +608,13 @@ console.log("blizzard blue posts");
   ok(rd.status === 502 && /reach/.test((await rd.json()).error), "if Blizzard can't be reached, says so");
   mode = "html"; ok((await fetchW(req("/api/blue-posts"))).status === 502, "if Blizzard sends something that isn't JSON, says so");
   ok((await fetchW(req("/api/blue-posts", { method: "POST" }))).status === 401, "only reading is public");
+  mode = "ok"; asked = [];
+  const one = await fetchW(req("/api/blue-post/90000011")), oj = await one.json();
+  ok(one.status === 200 && oj.cooked === "<p>Full text</p>" && oj.id === 90000011 && !("username" in oj), "one post's full text can be read", JSON.stringify(oj));
+  ok(asked.some((a) => a.url.endsWith("/en/wow/posts/90000011.json")), "it is fetched from Blizzard's post address");
+  ok((await fetchW(req("/api/blue-post/12345"))).status === 404 && (await fetchW(req("/api/blue-post/90000016"))).status === 404 && (await fetchW(req("/api/blue-post/abc"))).status === 404 && (await fetchW(req("/api/blue-post/1/../2"))).status === 404, "posts outside the category list, and odd ids, are refused");
+  mode = "403"; const o403 = await fetchW(req("/api/blue-post/90000011"));
+  ok(o403.status === 502, "if Blizzard refuses the post, says so", o403.status);
   globalThis.fetch = baseFetch;
 }
 bz.restore();
