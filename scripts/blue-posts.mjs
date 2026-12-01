@@ -31,22 +31,6 @@ export function postsOf(json) {
   return [];
 }
 
-// Fetches up to `pages` pages of the tracker (each page is the 50 newest posts before the oldest one seen so far).
-// `get(url)` returns parsed JSON; in a browser that is fetch(url).then(r => r.json()).
-// The category is asked for in the URL (Discourse supports category_id on group posts) and checked again in buildFeed, so a server that ignores it is fine.
-export async function pullLive(get, { pages = 3, category = CATEGORY.id, url = FEED_URL } = {}) {
-  const all = new Map(); let before = null;
-  for (let p = 0; p < pages; p++) {
-    const q = new URLSearchParams(); if (category) q.set("category_id", category); if (before) q.set("before", before);
-    const page = postsOf(await get(url + (String(q) ? "?" + q : "")));
-    let fresh = 0; for (const x of page) if (x && x.id != null && !all.has(x.id)) { all.set(x.id, x); fresh++; }
-    if (!fresh) break;
-    before = page.map(x => x.created_at).filter(Boolean).sort()[0];
-    if (!before) break;
-  }
-  return [...all.values()];
-}
-
 // ---------- reading one post ----------
 
 export function decode(s) {

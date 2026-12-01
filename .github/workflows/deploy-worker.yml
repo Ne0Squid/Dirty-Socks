@@ -4,7 +4,7 @@ name: Deploy login worker
 # It does nothing until the Cloudflare secrets exist. Setup steps: worker/README.md
 on:
   push:
-    branches: [main, blizzard-login]
+    branches: [main]
     paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 

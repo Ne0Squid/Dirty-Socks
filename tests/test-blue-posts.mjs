@@ -1,11 +1,11 @@
 // node tests/test-blue-posts.mjs
 import fs from "node:fs";
-import { markClasses, classSlug, safeHtml, postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, pullLive, CATEGORY } from "../scripts/blue-posts.mjs";
+import { markClasses, classSlug, safeHtml, postsOf, plain, decode, kindOf, dayOf, outline, entryOf, buildFeed, CATEGORY } from "../scripts/blue-posts.mjs";
 
 let pass = 0, fail = 0;
 const ok = (c, m, extra) => { if (c) pass++; else { fail++; console.log("FAIL:", m, extra === undefined ? "" : "-> " + extra); } };
 
-const sample = JSON.parse(fs.readFileSync(new URL("../data/blue-posts-sample.json", import.meta.url), "utf8"));
+const sample = JSON.parse(fs.readFileSync(new URL("fixtures/blue-posts-sample.json", import.meta.url), "utf8"));
 
 // reading the JSON, whatever the wrapper
 ok(postsOf([{ id: 1 }]).length === 1 && postsOf({ posts: [{ id: 1 }, { id: 2 }] }).length === 2 && postsOf({ latest_posts: [{ id: 1 }] }).length === 1 && postsOf({ post_stream: { posts: [{ id: 1 }] } }).length === 1, "postsOf accepts an array, {posts}, {latest_posts} and a topic's post_stream");
@@ -70,15 +70,6 @@ ok(buildFeed(sample, { category: null }).entries.length === 4, "category: null k
 ok(buildFeed(sample, { kinds: ["hotfix"] }).entries.length === 2, "kinds can be narrowed to hotfixes");
 ok(buildFeed([{ id: 1, category_id: "352", topic_title: "Hotfixes", cooked: "" }]).entries.length === 1, "a category id sent as text still matches");
 ok(buildFeed("garbage").entries.length === 0, "garbage in, empty feed out");
-
-// pulling pages
-const urls = [], pageA = [{ id: 3, created_at: "2026-12-01T00:00:00Z" }, { id: 2, created_at: "2026-11-30T00:00:00Z" }], pageB = [{ id: 2, created_at: "2026-11-30T00:00:00Z" }, { id: 1, created_at: "2026-11-29T00:00:00Z" }];
-const got = await pullLive(async u => { urls.push(u); return urls.length === 1 ? { posts: pageA } : urls.length === 2 ? pageB : []; }, { pages: 5 });
-ok(got.map(x => x.id).sort().join() === "1,2,3", "pulls pages until one brings nothing new, without duplicates", got.map(x => x.id).join());
-ok(urls[0].endsWith("/posts.json?category_id=352") && urls[1].includes("category_id=352") && urls[1].includes("before=2026-11-30T00%3A00%3A00Z"), "asks for the category, then for posts before the oldest one seen", urls.join(" | "));
-ok(urls.length === 3, "stops when a page is empty", String(urls.length));
-let n = 0; await pullLive(async () => { n++; return [{ id: n, created_at: `2026-11-${10 + n}T00:00:00Z` }]; }, { pages: 2 });
-ok(n === 2, "never goes past the page limit", String(n));
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

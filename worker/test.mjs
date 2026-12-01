@@ -584,7 +584,7 @@ console.log("BiS checklist (private ticks)");
 }
 console.log("blizzard blue posts");
 {
-  const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../data/blue-posts-sample.json", import.meta.url), "utf8")).posts;
+  const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../tests/fixtures/blue-posts-sample.json", import.meta.url), "utf8")).posts;
   const baseFetch = globalThis.fetch; let mode = "ok", asked = [], body = "<p>Full text</p>";
   globalThis.fetch = async (input, init = {}) => {
     const u = new URL(typeof input === "string" ? input : input.url ?? String(input));

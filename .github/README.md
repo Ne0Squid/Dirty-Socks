@@ -61,4 +61,3 @@ Things to know:
 - The tracker list has no post text, so the page loads the newest five posts' text straight away and the rest when opened.
 - `scripts/blue-posts.mjs` turns posts into entries: keeps hotfix / patch-notes / known-issues topics, takes the day from the bold date line each post opens with (the topic is renamed daily, so its title is no guide), counts changes per section, and cleans the HTML (`safeHtml`: formatting tags only, no attributes, https links only). `markClasses` tags each class's block so `css/blue-notes.css` can colour it; the class buttons filter the notes.
 - Only if nothing has ever been saved and Blizzard's forum can't be reached does the page fall back to the older ForeverChanges summaries (`data/patch-notes.json`, still updated by the *Update patch notes* workflow).
-- `patch-notes-blue-test.html` is a hidden page for trying other sources (a saved posts.json, sample data).

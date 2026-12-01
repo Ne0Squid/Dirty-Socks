@@ -1,5 +1,5 @@
 // Shows Blizzard's WoW: Forever hotfix posts as patch-note cards: full text on demand, class colours and a class filter.
-// Used by patch-notes.html and patch-notes-blue-test.html. The posts come from the guild's server (worker/, /api/blue-posts and /api/blue-post/<id>).
+// Used by patch-notes.html. The posts come from the guild's server (worker/, /api/blue-posts and /api/blue-post/<id>).
 import { entryOf, safeHtml, markClasses, classSlug, FORUM } from "../scripts/blue-posts.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
