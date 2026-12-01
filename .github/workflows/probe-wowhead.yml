@@ -1,0 +1,29 @@
+name: Probe Wowhead (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Probe
+        run: |
+          cat > probe.mjs <<'EOF'
+          const UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9" };
+          const get = async u => { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); return { s: r.status, t: await r.text() }; } catch (e) { return { s: "ERR " + e.message, t: "" }; } };
+          const classes = ["druid","hunter","mage","paladin","priest","rogue","shaman","warlock","warrior"];
+          for (const c of classes) {
+            const r = await get(`https://www.wowhead.com/forever/guide/classes/${c}`);
+            const links = [...new Set([...r.t.matchAll(/href="(\/forever\/guide\/classes\/[a-z-]+\/[a-z-]+\/bis[^"]*)"/g)].map(m => m[1]))];
+            console.log(c, r.s, r.t.length, JSON.stringify(links));
+          }
+          const r = await get("https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear");
+          console.log("RESTO", r.s, r.t.length);
+          const i = r.t.indexOf("WH.markup.printHtml");
+          console.log("printHtml idx", i);
+          if (i >= 0) console.log(r.t.slice(i, i + 3500));
+          else { const j = r.t.indexOf("[table"); console.log("table idx", j, r.t.slice(Math.max(0, j - 200), j + 2500)); console.log("HEAD", r.t.slice(0, 600)); }
+          EOF
+          node probe.mjs
