@@ -325,6 +325,27 @@ async function publicRoster(env) {
   return json({ raids, layout: LAYOUT }, 200, { "Cache-Control": "public, max-age=15", Vary: "Origin" });
 }
 
+// ---- Blizzard blue posts: the WoW: Forever hotfix posts from Blizzard's forum tracker, passed on so the site can read them. ----
+// Browsers may not read Blizzard's forum JSON directly (it sends no CORS header), so the worker fetches it, keeps only the posts of the
+// "WoW Forever Bug Report" category (352), and serves them with CORS. Cloudflare keeps Blizzard's answer for 15 minutes, so the forum is asked at most a few times an hour.
+// The site turns the posts into patch-note entries (scripts/blue-posts.mjs). If Blizzard refuses, the answer says what status it gave.
+const BLUE_URL = "https://us.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json", BLUE_CATEGORY = 352, BLUE_TTL = 900;
+async function publicBluePosts() {
+  const hdr = (age) => ({ "Cache-Control": `public, max-age=${age}`, Vary: "Origin" });
+  let up;
+  try {
+    up = await fetch(`${BLUE_URL}?category_id=${BLUE_CATEGORY}`, { headers: { Accept: "application/json", "User-Agent": "DirtySocksGuildSite/1.0 (+https://www.dirtysocks.net)" }, cf: { cacheTtl: BLUE_TTL, cacheEverything: true } });
+  } catch (e) { return json({ error: "Couldn't reach Blizzard's forum." }, 502, hdr(60)); }
+  if (!up.ok) return json({ error: `Blizzard's forum answered HTTP ${up.status}.`, status: up.status }, 502, hdr(60));
+  let data; try { data = await up.json(); } catch (e) { return json({ error: "Blizzard's forum didn't send JSON.", status: up.status }, 502, hdr(60)); }
+  const list = Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : Array.isArray(data?.latest_posts) ? data.latest_posts : [];
+  const posts = list.filter((p) => p && Number(p.category_id) === BLUE_CATEGORY).slice(0, 100).map((p) => ({
+    id: p.id, username: clean(p.username, 40), created_at: p.created_at, post_number: p.post_number, topic_id: p.topic_id, topic_slug: clean(p.topic_slug, 120),
+    topic_title: clean(p.topic_title, 200), category_id: BLUE_CATEGORY, cooked: String(p.cooked ?? "").slice(0, 60000),
+  }));
+  return json({ posts, fetched: new Date().toISOString() }, 200, hdr(300));
+}
+
 // ---- BiS checklist: the gear a player has ticked off on the Pre-Raid BiS page. Private: only the owner can read or change it. ----
 // Stored per account as { specs: { "resto-druid": ["i:Head", "e:Head", "a:Head:Bad Hat", ...] } }. The worker does not need to know the lists (they live on the site),
 // it only keeps short, cleaned text keys and caps how many of them there can be.
@@ -548,6 +569,7 @@ export default {
       if (url.pathname === "/auth/login") res = await login(url, env);
       else if (url.pathname === "/auth/callback") res = await callback(url, env);
       else if (url.pathname === "/api/roster" && req.method === "GET") res = await publicRoster(env);
+      else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts();
       else if (url.pathname === "/api/news" && req.method === "GET") res = await publicNews(env, url);
       else if (url.pathname.startsWith("/api/news/post/") && req.method === "GET") res = await publicPostBySlug(env, url.pathname.slice("/api/news/post/".length));
       else if (url.pathname.startsWith("/api/news/img/") && req.method === "GET") res = await newsImage(env, url.pathname.slice("/api/news/img/".length));

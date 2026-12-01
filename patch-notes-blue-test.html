@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="images/favicon.png?v=2" type="image/png">
 <script src="js/faction.js"></script>
+<script src="js/auth-config.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
@@ -89,7 +90,8 @@ details.skip ul{margin:10px 0 0;padding-left:20px;font-size:.88rem;color:var(--m
   <div class="card">
     <p style="margin:0">Pick where the posts come from. Only posts in the <b id="catname">WoW Forever Bug Report</b> category (ID <b id="catid">352</b>) that are hotfix, patch-notes or known-issues topics are kept; everything else is listed under &ldquo;Skipped&rdquo; with the reason.</p>
     <div class="src">
-      <button class="btn" id="live" type="button">Try the live pull from this browser</button>
+      <button class="btn" id="viaworker" type="button">Pull via the guild&rsquo;s server</button>
+      <button class="btn alt" id="live" type="button">Try the direct pull from this browser</button>
       <label class="btn alt" for="file">Load a saved posts.json</label><input type="file" id="file" accept=".json,application/json" hidden>
       <button class="btn alt" id="sample" type="button">Load made-up sample data</button>
     </div>
@@ -143,6 +145,14 @@ function setStatus(t,err){const s=$("status");s.textContent=t;s.className=err?"e
 $("sample").addEventListener("click",async()=>{
   try{sampleMode=true;setStatus("Loading…");const j=await fetch("data/blue-posts-sample.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(new Error("HTTP "+r.status)));show(j,"made-up sample")}
   catch(e){setStatus("Couldn’t load the sample: "+e.message,true)}
+});
+$("viaworker").addEventListener("click",async()=>{
+  sampleMode=false;setStatus("Asking the guild’s server for Blizzard’s posts…");
+  try{
+    const r=await fetch((window.DS_API||"")+"/api/blue-posts"),j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||("HTTP "+r.status));
+    show(j,"guild server, fetched "+fmtTime(j.fetched));
+  }catch(e){setStatus("The guild’s server couldn’t get the posts: "+(e&&e.message||e),true)}
 });
 $("live").addEventListener("click",async()=>{
   sampleMode=false;setStatus("Asking Blizzard’s forum for the tracker feed…");

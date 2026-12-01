@@ -582,6 +582,33 @@ console.log("BiS checklist (private ticks)");
   let limited = 0; for (let i = 0; i < 300; i++) if ((await fm(req("/api/bis", { method: "PUT", token: tm, body: { spec: "s1", have: ["i:Head"] } }))).status === 429) limited++;
   ok(limited > 0, "saves are limited per hour per account");
 }
+console.log("blizzard blue posts");
+{
+  const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../data/blue-posts-sample.json", import.meta.url), "utf8")).posts;
+  const baseFetch = globalThis.fetch; let mode = "ok", asked = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const u = new URL(typeof input === "string" ? input : input.url ?? String(input));
+    if (u.hostname !== "us.forums.blizzard.com") return baseFetch(input, init);
+    asked.push({ url: String(u), ua: init.headers && init.headers["User-Agent"] });
+    if (mode === "down") throw new Error("network");
+    if (mode === "403") return new Response("blocked", { status: 403 });
+    if (mode === "html") return new Response("<html>nope</html>", { status: 200 });
+    return new Response(JSON.stringify({ posts: [...sample, { id: 1, category_id: 17, topic_title: "Other category", cooked: "x" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  const r = await fetchW(req("/api/blue-posts")), b = await r.json();
+  ok(r.status === 200 && r.headers.get("Access-Control-Allow-Origin") === SITE, "anyone can read it, from the site, without signing in");
+  ok(asked.length === 1 && asked[0].url.endsWith("/groups/blizzard-tracker/posts.json?category_id=352") && /DirtySocksGuildSite/.test(asked[0].ua), "asks Blizzard's tracker for category 352 and says who is asking", JSON.stringify(asked));
+  ok(b.posts.length === 6 && b.posts.every((p) => p.category_id === 352 && typeof p.cooked === "string"), "keeps only the WoW Forever Bug Report posts", b.posts.length);
+  ok(b.posts.every((p) => ["id", "username", "created_at", "post_number", "topic_id", "topic_slug", "topic_title", "category_id", "cooked", ].every((k) => k in p)) && !("name" in b.posts[0]), "passes on only the fields the site needs");
+  ok(/max-age=300/.test(r.headers.get("Cache-Control")), "browsers keep it for 5 minutes");
+  mode = "403"; const r403 = await fetchW(req("/api/blue-posts")), b403 = await r403.json();
+  ok(r403.status === 502 && b403.status === 403 && /403/.test(b403.error), "if Blizzard refuses, says so and which status it gave", JSON.stringify(b403));
+  mode = "down"; const rd = await fetchW(req("/api/blue-posts"));
+  ok(rd.status === 502 && /reach/.test((await rd.json()).error), "if Blizzard can't be reached, says so");
+  mode = "html"; ok((await fetchW(req("/api/blue-posts"))).status === 502, "if Blizzard sends something that isn't JSON, says so");
+  ok((await fetchW(req("/api/blue-posts", { method: "POST" }))).status === 401, "only reading is public");
+  globalThis.fetch = baseFetch;
+}
 bz.restore();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
