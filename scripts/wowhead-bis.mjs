@@ -1,0 +1,235 @@
+// Keeps data/bis.json in step with Wowhead's WoW: Forever "Best in Slot" guides.
+//
+// Wowhead blocks GitHub's servers, so this can't run as a normal scheduled GitHub Action. Instead the browser on an
+// officer's own computer fetches the guides (see .github/README.md, "BiS refresh"), runs this file's refresh() inside
+// the Wowhead tab, and hands the changed specs to `node scripts/wowhead-bis.mjs apply <patch.json>`.
+//
+// The page layout (which slots each spec shows) stays as it is in data/bis.json; Wowhead only fills in what goes in each slot.
+//
+//   node scripts/wowhead-bis.mjs apply patch.json   merge a refresh() patch into data/bis.json
+//   node scripts/wowhead-bis.mjs check              sanity-check data/bis.json
+
+// Wowhead guide path (after /forever/guide/classes/) for each spec on the page.
+export const GUIDES = {
+  "resto-druid": "druid/restoration", "balance-druid": "druid/balance",
+  "prot-warrior": "warrior/protection", "fury-warrior": "warrior/fury", "arms-warrior": "warrior/arms",
+  "prot-paladin": "paladin/protection", "holy-paladin": "paladin/holy", "ret-paladin": "paladin/retribution",
+  "holy-priest": "priest/holy", "disc-priest": "priest/discipline", "shadow-priest": "priest/shadow",
+  "resto-shaman": "shaman/restoration", "enh-shaman": "shaman/enhancement", "ele-shaman": "shaman/elemental",
+  "fire-mage": "mage/fire", "arcane-mage": "mage/arcane", "frost-mage": "mage/frost",
+  "destro-warlock": "warlock/destruction", "affliction-warlock": "warlock/affliction", "demo-warlock": "warlock/demonology",
+  "mm-hunter": "hunter/marksmanship", "bm-hunter": "hunter/beast-mastery", "survival-hunter": "hunter/survival",
+  "combat-rogue": "rogue/combat", "assassination-rogue": "rogue/assassination", "subtlety-rogue": "rogue/subtlety",
+};
+// Wowhead's Feral and Guardian Druid "WoW: Forever" pages are currently the retail Midnight guides, so there is nothing usable to read.
+export const UNUSABLE = { "feral-cat-druid": "druid/feral", "feral-tank-druid": "druid/guardian" };
+
+// Which Wowhead section ("Head", "Rings", "1H Weapons"...) fills each slot on our page.
+const SECTIONS = {
+  "Head": ["Head"], "Neck": ["Neck"], "Shoulders": ["Shoulders"], "Back": ["Back"], "Chest": ["Chest"], "Wrist": ["Wrists", "Wrist"],
+  "Hands": ["Hands"], "Waist": ["Waist"], "Legs": ["Legs"], "Feet": ["Feet"],
+  "Ring 1": ["Rings", "Ring"], "Ring 2": ["Rings", "Ring"], "Trinket 1": ["Trinkets", "Trinket"], "Trinket 2": ["Trinkets", "Trinket"],
+  "Main Hand": ["1H Weapons", "Weapons", "1H Slow Weapons", "1H Dagger Weapons"], "Off Hand": ["Offhands", "Shield"],
+  "Two-Hand": ["2H Weapons"], "Staff": ["2H Weapons"], "Shield": ["Shield"],
+  "Ranged": ["Ranged", "Ranged Weapon", "Idols"], "Wand": ["Wands", "Wand"], "Idol": ["Idols"], "Libram": ["Libram", "Librams"], "Totem": ["Relics", "Idols", "Totems"],
+};
+const PAIRED = new Set(["Ring 1", "Ring 2", "Trinket 1", "Trinket 2"]);
+const ENCHANT_SLOT = { "Wrists": "Wrist", "Gloves": "Hands", "Boots": "Feet", "Cloak": "Back", "Weapon": "Main Hand", "Ring": "Ring 1" };
+const TYPE = { npc: 1, object: 2, item: 3, quest: 5, spell: 6, zone: 7, faction: 8, skill: 15, currency: 17 };
+const TOKEN = "npc|item|quest|spell|zone|faction|skill|object|currency";
+const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']+/g, " ").trim();
+const squash = s => s.replace(/\s+/g, " ").replace(/\s+([,;.])/g, "$1").trim();
+
+// ---------- reading a Wowhead guide page ----------
+
+function endOfString(t, q) { for (let e = q + 1; e < t.length; e++) { if (t[e] === "\\") e++; else if (t[e] === '"') return e; } return -1; }
+
+// The page holds the guide as one big markup string, and the names of everything it mentions in WH.Gatherer.addData() blocks.
+export function extractGuide(html) {
+  const out = { md: null, names: {}, updated: null, title: null };
+  const k = html.indexOf("[h3 toc=");
+  if (k >= 0) {
+    let i = k; while (i > 0 && !(html[i] === '"' && html[i - 1] !== "\\")) i--;
+    const e = endOfString(html, i);
+    if (e > 0) { try { out.md = JSON.parse(html.slice(i, e + 1)).replace(/\r\n?/g, "\n"); } catch (_) {} }
+  }
+  const re = /WH\.Gatherer\.addData\(\s*(\d+)\s*,\s*\d+\s*,\s*/g; let m;
+  while ((m = re.exec(html))) {
+    const type = +m[1]; let j = re.lastIndex; if (html[j] !== "{") continue;
+    let depth = 0, inStr = false, e = j;
+    for (; e < html.length; e++) {
+      const c = html[e];
+      if (inStr) { if (c === "\\") e++; else if (c === '"') inStr = false; }
+      else if (c === '"') inStr = true; else if (c === "{") depth++; else if (c === "}" && !--depth) break;
+    }
+    try { const o = JSON.parse(html.slice(j, e + 1)), dst = out.names[type] || (out.names[type] = {}); for (const [id, v] of Object.entries(o)) if (v && v.name_enus) dst[id] = v.name_enus; } catch (_) {}
+  }
+  const u = html.match(/Updated:[\s\S]{0,400}?(\d{4})\/(\d{2})\/(\d{2})/); if (u) out.updated = `${u[1]}-${u[2]}-${u[3]}`;
+  const t = html.match(/<title>([^<]*)<\/title>/i); if (t) out.title = t[1].trim();
+  return out;
+}
+
+// ---------- turning Wowhead markup into plain text ----------
+
+const nameOf = (N, type, id) => (N[TYPE[type]] || {})[id];
+const gold = c => { c = +c; const g = Math.floor(c / 10000), s = Math.floor(c % 10000 / 100), x = c % 100; return [g && g + "g", s && s + "s", x && x + "c"].filter(Boolean).join(" ") || "free"; };
+
+function text(s, N) {
+  s = s.replace(/\r/g, "")
+    .replace(new RegExp(`(^|[^\\[\\w])(${TOKEN})=(\\d+)\\]`, "g"), "$1[$2=$3]")                 // a typo seen on Wowhead: "npc=9816]" with no opening bracket
+    .replace(/\[span[^\]]*\][\s\S]*?\[\/span\]/g, " ").replace(/\[icon[^\]]*\]\s*(\[\/icon\])?/g, " ").replace(/\[symbol=[^\]]*\]/g, " ")
+    .replace(/\s*\(\[zone=(\d+)\]\)/g, ", [zone=$1]").replace(/\s*\(\[zone=(\d+)\]([^)\]]*)\)/g, ", [zone=$1]$2")    // "Boss ([zone]) -> Boss, Zone"
+    .replace(/\[money currency=(\d+),(\d+)\]/g, (_, id, n) => `${n} ${nameOf(N, "currency", id) || "tokens"}`)
+    .replace(/\[money=(\d+)\]/g, (_, c) => gold(c))
+    .replace(new RegExp(`\\[(${TOKEN})=(\\d+)[^\\]]*\\]`, "g"), (_, t, id) => nameOf(N, t, id) || `${t} ${id}`)
+    .replace(/\[\/?[a-z0-9-]+[^\]]*\]/gi, "").replace(/\n+/g, "; ");
+  return squash(s.replace(/\(\s*;/g, "(").replace(/;\s*\)/g, ")")).replace(/^[;,\s]+|[;,\s]+$/g, "");
+}
+
+// Where an item comes from, in the short style the page uses ("Ramstein the Gorger, Stratholme"; "Leatherworking (crafted)").
+export function describeSource(cell, N) {
+  const skill = cell.match(/\[skill=(\d+)\]/), spell = /\[spell=\d+\]/.test(cell), other = /\[(npc|quest|item|faction|object)=/.test(cell);
+  if (!other && (skill || spell)) return skill ? `${nameOf(N, "skill", skill[1]) || "Profession"} (crafted)` : "Crafted";
+  return text(cell, N);
+}
+
+// ---------- reading the per-slot tables ----------
+
+const cells = row => [...row.matchAll(/\[td[^\]]*\]([\s\S]*?)\[\/td\]/g)].map(m => m[1].trim());
+export function parseSections(md) {
+  const out = [];
+  for (const part of md.split(/(?=\[h3[ \]])/)) {
+    const h = part.match(/^\[h3[^\]]*?toc="([^"]*)"/); if (!h) continue;
+    const rows = [];
+    for (const r of part.matchAll(/\[tr[^\]]*\]([\s\S]*?)\[\/tr\]/g)) {
+      const c = cells(r[1]); if (c.length < 3) continue;
+      const rank = c[0].replace(/\[\/?b\]/g, "").trim(); if (!rank || /^rank$/i.test(rank)) continue;
+      if (!/\[item=\d+\]/.test(c[1])) continue;
+      rows.push({ rank, item: c[1], source: c[2] });
+    }
+    out.push({ title: h[1], rows });
+  }
+  return out;
+}
+
+// "Slot | Enchant | Source" tables (the first one is the best-in-slot set).
+export function parseEnchants(md, N) {
+  const out = {};
+  const t = md.match(/\[tr[^\]]*\]\s*\[td[^\]]*\]\s*Slot\s*\[\/td\]\s*\[td[^\]]*\]\s*Enchant[^\[]*\[\/td\][\s\S]*?\[\/table\]/);
+  if (!t) return out;
+  for (const r of t[0].matchAll(/\[tr[^\]]*\]([\s\S]*?)\[\/tr\]/g)) {
+    const c = cells(r[1]); if (c.length < 2 || /^slot$/i.test(c[0])) continue;
+    const slot = ENCHANT_SLOT[c[0]] || c[0], name = text(c[1], N); if (name) out[slot] = name;
+  }
+  return out;
+}
+
+function pickItem(cell, N) {
+  const m = cell.match(/^\s*\[item=(\d+)\]\s*$/);
+  if (m) return { id: +m[1], name: nameOf(N, "item", m[1]) || null };
+  const first = cell.match(/\[item=(\d+)\]/);
+  return { id: null, name: text(cell, N) || null, firstId: first ? +first[1] : null };
+}
+
+// ---------- building one spec ----------
+
+// old: the spec as it is in data/bis.json today (it decides which slots appear). guide: extractGuide() output.
+export function buildSpec(old, guide) {
+  if (!guide.md) return { skip: "no guide text found on the page" };
+  const N = guide.names, secs = parseSections(guide.md), byTitle = new Map();
+  secs.forEach(s => { const k = norm(s.title); if (s.rows.length && !byTitle.has(k)) byTitle.set(k, s); });
+  if (!["head", "chest", "legs", "feet"].every(k => byTitle.has(k))) return { skip: "layout not recognised (no per-slot tables)" };
+  // Keep the page's own wording for an item that is already on it; only write a new "where" for new items.
+  const known = new Map();
+  for (const it of old.items) { known.set(norm(it.item), it.where); for (const a of it.alts) { const m = a.match(/^(.*?) \((.*)\)$/); if (m) known.set(norm(m[1]), m[2]); } }
+  const where = (name, cell) => known.has(norm(name)) ? known.get(norm(name)) : describeSource(cell, N);
+  const enchants = parseEnchants(guide.md, N);
+  const items = [], kept = [], changes = [];
+  const paired = {};   // "Rings" -> rows already handed out
+  for (const o of old.items) {
+    const sec = (SECTIONS[o.slot] || []).map(t => byTitle.get(norm(t))).find(Boolean);
+    if (!sec) { items.push(o); kept.push(o.slot); continue; }
+    const idx = PAIRED.has(o.slot) && /2$/.test(o.slot) ? 1 : 0, rows = sec.rows;
+    const top = rows[idx]; if (!top) { items.push(o); kept.push(o.slot); continue; }
+    const p = pickItem(top.item, N); if (!p.name) { items.push(o); kept.push(o.slot); continue; }
+    const used = PAIRED.has(o.slot) ? 2 : 1;
+    const alts = [], seen = new Set(rows.slice(0, used).map(r => norm(pickItem(r.item, N).name || "")));
+    for (const r of rows.slice(used)) {
+      const a = pickItem(r.item, N); if (!a.name || seen.has(norm(a.name))) continue;
+      seen.add(norm(a.name)); const w = where(a.name, r.source).replace(/[()]/g, "");
+      alts.push(w ? `${a.name} (${w})` : a.name); if (alts.length === 3) break;
+    }
+    const n = { slot: o.slot, item: p.name };
+    if (p.id) n.id = p.id;
+    n.where = where(p.name, top.source);
+    n.enchant = enchants[o.slot] !== undefined ? enchants[o.slot] : o.enchant;
+    n.alts = alts;
+    items.push(n);
+    if (norm(o.item) !== norm(p.name)) changes.push(`${o.slot}: ${o.item} -> ${p.name}`);
+  }
+  const done = old.items.length - kept.length;
+  if (done < Math.ceil(old.items.length * 0.8)) return { skip: `only ${done} of ${old.items.length} slots could be read (${kept.join(", ")} missing)` };
+  const spec = { ...old, items };
+  if (Object.keys(enchants).length >= 5) spec.enchants = true;
+  spec.source = `Wowhead WoW: Forever ${old.label} ${old.cls} BiS guide${guide.updated ? ` (updated ${guide.updated.replace(/-/g, "/")})` : ""}`;
+  const same = JSON.stringify({ ...spec, source: 0 }) === JSON.stringify({ ...old, source: 0 });
+  return { spec, changes, kept, changed: !same };
+}
+
+// Run inside a wowhead.com tab. fetchText(url) -> page HTML. current: the live data/bis.json. Returns only what changed.
+export async function refresh(fetchText, current, opts = {}) {
+  const res = { changed: [], unchanged: [], skipped: [] };
+  for (const old of current.specs) {
+    if (opts.only && !opts.only.includes(old.id)) continue;
+    const path = GUIDES[old.id];
+    if (!path) { res.skipped.push({ id: old.id, reason: UNUSABLE[old.id] ? "Wowhead's Forever page is a retail guide" : "no Wowhead guide mapped" }); continue; }
+    let html; try { html = await fetchText(`/forever/guide/classes/${path}/bis-gear`); } catch (e) { res.skipped.push({ id: old.id, reason: "download failed: " + e.message }); continue; }
+    const r = buildSpec(old, extractGuide(html));
+    if (r.skip) res.skipped.push({ id: old.id, reason: r.skip });
+    else if (r.changed) res.changed.push({ id: old.id, changes: r.changes, kept: r.kept, spec: r.spec });
+    else res.unchanged.push(old.id);
+    if (opts.pause) await new Promise(r => setTimeout(r, opts.pause));
+  }
+  return res;
+}
+
+// ---------- merging into data/bis.json, and checking it ----------
+
+export function applyPatch(bis, patch, today) {
+  const byId = new Map(patch.map(s => [s.id, s]));
+  bis.specs = bis.specs.map(s => byId.get(s.id) || s);
+  bis.updated = today;
+  return bis;
+}
+
+export function check(bis) {
+  const bad = [];
+  for (const s of bis.specs) {
+    const slots = new Set();
+    for (const it of s.items) {
+      if (slots.has(it.slot)) bad.push(`${s.id}: ${it.slot} appears twice`); slots.add(it.slot);
+      if (!it.item || /^(item|npc|quest|spell) \d+$/.test(it.item)) bad.push(`${s.id}/${it.slot}: unresolved item name "${it.item}"`);
+      if (/\[|\]/.test(JSON.stringify(it))) bad.push(`${s.id}/${it.slot}: leftover markup`);
+      if (!Array.isArray(it.alts)) bad.push(`${s.id}/${it.slot}: alts is not a list`);
+      for (const a of it.alts || []) if (/ \(.*\(/.test(a)) bad.push(`${s.id}/${it.slot}: nested brackets in "${a}"`);
+    }
+    if (s.items.length < 14) bad.push(`${s.id}: only ${s.items.length} slots`);
+  }
+  return bad;
+}
+
+// ---------- command line ----------
+
+if (typeof process !== "undefined" && process.argv && /wowhead-bis\.mjs$/.test(process.argv[1] || "")) {
+  const { readFileSync, writeFileSync } = await import("node:fs");
+  const [cmd, file] = process.argv.slice(2), path = "data/bis.json";
+  const bis = JSON.parse(readFileSync(path, "utf8"));
+  if (cmd === "apply") {
+    const patch = JSON.parse(readFileSync(file, "utf8")), specs = Array.isArray(patch) ? patch : patch.changed.map(c => c.spec);
+    const out = applyPatch(bis, specs, new Date().toISOString().slice(0, 10));
+    const bad = check(out); if (bad.length) { console.error("Not saved. Problems:\n" + bad.join("\n")); process.exit(1); }
+    writeFileSync(path, JSON.stringify(out, null, 2) + "\n"); console.log(`Updated ${specs.length} spec(s) in ${path}.`);
+  } else if (cmd === "check") {
+    const bad = check(bis); console.log(bad.length ? bad.join("\n") : "data/bis.json looks fine."); process.exit(bad.length ? 1 : 0);
+  } else console.log("Usage: node scripts/wowhead-bis.mjs apply <patch.json> | check");
+}
