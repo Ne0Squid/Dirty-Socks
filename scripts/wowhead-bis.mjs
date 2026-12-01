@@ -31,7 +31,7 @@ const SECTIONS = {
   "Ring 1": ["Rings", "Ring"], "Ring 2": ["Rings", "Ring"], "Trinket 1": ["Trinkets", "Trinket"], "Trinket 2": ["Trinkets", "Trinket"],
   "Main Hand": ["1H Weapons", "Weapons", "1H Slow Weapons", "1H Dagger Weapons"], "Off Hand": ["Offhands", "Shield"],
   "Two-Hand": ["2H Weapons"], "Staff": ["2H Weapons"], "Shield": ["Shield"],
-  "Ranged": ["Ranged", "Ranged Weapon", "Idols"], "Wand": ["Wands", "Wand"], "Idol": ["Idols"], "Libram": ["Libram", "Librams"], "Totem": ["Relics", "Idols", "Totems"],
+  "Ranged": ["Ranged", "Ranged Weapon", "Idols"], "Wand": ["Wands", "Wand", "Idols"], "Idol": ["Idols"], "Libram": ["Libram", "Librams", "Idols"], "Totem": ["Relics", "Idols", "Totems"],
 };
 const PAIRED = new Set(["Ring 1", "Ring 2", "Trinket 1", "Trinket 2"]);
 const ENCHANT_SLOT = { "Wrists": "Wrist", "Gloves": "Hands", "Boots": "Feet", "Cloak": "Back", "Weapon": "Main Hand", "Ring": "Ring 1" };
@@ -83,13 +83,14 @@ function text(s, N) {
     .replace(/\[money=(\d+)\]/g, (_, c) => gold(c))
     .replace(new RegExp(`\\[(${TOKEN})=(\\d+)[^\\]]*\\]`, "g"), (_, t, id) => nameOf(N, t, id) || `${t} ${id}`)
     .replace(/\[\/?[a-z0-9-]+[^\]]*\]/gi, "").replace(/\n+/g, "; ");
-  return squash(s.replace(/\(\s*;/g, "(").replace(/;\s*\)/g, ")")).replace(/^[;,\s]+|[;,\s]+$/g, "");
+  return squash(s.replace(/\(\s*;/g, "(").replace(/;\s*\)/g, ")").replace(/;\s*\(/g, " (")).replace(/^[;,\s]+|[;,\s]+$/g, "");
 }
 
 // Where an item comes from, in the short style the page uses ("Ramstein the Gorger, Stratholme"; "Leatherworking (crafted)").
 export function describeSource(cell, N) {
-  const skill = cell.match(/\[skill=(\d+)\]/), spell = /\[spell=\d+\]/.test(cell), other = /\[(npc|quest|item|faction|object)=/.test(cell);
-  if (!other && (skill || spell)) return skill ? `${nameOf(N, "skill", skill[1]) || "Profession"} (crafted)` : "Crafted";
+  const craft = cell.match(/\[spell=\d+\]\s*\(\[skill=(\d+)\]\)/) || cell.match(/^\s*\[skill=(\d+)\]\s*$/);   // "Recipe (Profession): reagents..."
+  if (craft) return `${nameOf(N, "skill", craft[1]) || "Profession"} (crafted)`;
+  if (/^\s*\[spell=\d+\]\s*$/.test(cell)) return "Crafted";
   return text(cell, N);
 }
 
@@ -128,7 +129,7 @@ function pickItem(cell, N) {
   const m = cell.match(/^\s*\[item=(\d+)\]\s*$/);
   if (m) return { id: +m[1], name: nameOf(N, "item", m[1]) || null };
   const first = cell.match(/\[item=(\d+)\]/);
-  return { id: null, name: text(cell, N) || null, firstId: first ? +first[1] : null };
+  return { id: null, name: text(cell.replace(/\s*\n+\s*/g, " / "), N) || null, firstId: first ? +first[1] : null };
 }
 
 // ---------- building one spec ----------
