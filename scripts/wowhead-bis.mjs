@@ -144,7 +144,7 @@ export function buildSpec(old, guide) {
   // Keep the page's own wording for an item that is already on it; only write a new "where" for new items.
   const known = new Map();
   for (const it of old.items) { known.set(norm(it.item), it.where); for (const a of it.alts) { const m = a.match(/^(.*?) \((.*)\)$/); if (m) known.set(norm(m[1]), m[2]); } }
-  const where = (name, cell) => known.has(norm(name)) ? known.get(norm(name)) : describeSource(cell, N);
+  const where = (name, cell) => { const w = known.has(norm(name)) ? known.get(norm(name)) : describeSource(cell, N); return !w || /^[-–—.]+$/.test(w) || norm(w) === norm(name) ? "" : w; };   // an empty source cell on Wowhead gives ""
   const enchants = parseEnchants(guide.md, N);
   const items = [], kept = [], changes = [];
   const paired = {};   // "Rings" -> rows already handed out
@@ -163,7 +163,7 @@ export function buildSpec(old, guide) {
     }
     const n = { slot: o.slot, item: p.name };
     if (p.id) n.id = p.id;
-    n.where = where(p.name, top.source);
+    n.where = where(p.name, top.source) || "Source not listed on Wowhead";
     n.enchant = enchants[o.slot] !== undefined ? enchants[o.slot] : o.enchant;
     n.alts = alts;
     items.push(n);

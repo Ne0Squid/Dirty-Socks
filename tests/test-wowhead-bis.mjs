@@ -15,10 +15,11 @@ const md = [
   sec("Legs", [row("BiS", "[item=14]", "[npc=12] ([zone=20])\nBlack Market"), row("BiS", "[item=15]", "[faction=40]: Requires Exalted, [money=526315]")]),
   sec("Feet", [row("BiS", "[item=16]", "[npc=10] ([zone=20]): [money currency=50,75]")]),
   sec("Rings", [row("BiS", "[item=21]", "[npc=10]"), row("BiS", "[item=22]", "[npc=11]"), row("Great", "[item=23]", "[quest=30]"), row("Good", "[item=21]", "[npc=10]")]),
+  sec("Waist", [row("BiS", "[item=41]", "-"), row("Great", "[item=42]", "[item=42]")]),
   sec("Wands", [row("BiS", "[item=31]\n[item=32]", "[npc=10]")]),
   "[h3 toc=\"Enchants\"]Enchants[/h3]\n[table class=grid]\n[tr=header background=c11][td]Slot[/td][td]Enchant[/td][td]Source[/td][/tr]\n[tr][td]Head[/td][td][item=60][/td][td][quest=30][/td][/tr]\n[tr][td]Wrists[/td][td][spell=61][/td][td][spell=61] ([skill=333])[/td][/tr]\n[/table]\n",
 ].join("\n");
-const names = { 1: { 10: "Ramstein the Gorger", 11: "Shade of Hakkar", 12: "Baron Rivendare" }, 3: { 1: "Living Crown", 2: "Hide of the Wild", 3: "Bad Hat", 4: "Old Hat", 5: "Fine Hat", 6: "Extra Hat", 11: "Necklace A", 12: "Chest A", 13: "Token of Chest", 14: "Skirt A", 15: "Skirt B", 16: "Boots A", 21: "Ring A", 22: "Ring B", 23: "Ring C", 31: "Wand A", 32: "Wand B", 60: "Lesser Arcanum", 7: "Mithril Bar", 8: "Thorium Bar" }, 5: { 30: "Deadliest Catch" }, 6: { 61: "Enchant Bracer - Spellpower", 900: "Pattern" }, 7: { 20: "Stratholme", 21: "Azshara" }, 8: { 40: "Stormpike Guard" }, 15: { 165: "Leatherworking", 333: "Enchanting" }, 17: { 50: "Tarnished Undermine Real" } };
+const names = { 1: { 10: "Ramstein the Gorger", 11: "Shade of Hakkar", 12: "Baron Rivendare" }, 3: { 41: "Belt A", 42: "Belt B", 1: "Living Crown", 2: "Hide of the Wild", 3: "Bad Hat", 4: "Old Hat", 5: "Fine Hat", 6: "Extra Hat", 11: "Necklace A", 12: "Chest A", 13: "Token of Chest", 14: "Skirt A", 15: "Skirt B", 16: "Boots A", 21: "Ring A", 22: "Ring B", 23: "Ring C", 31: "Wand A", 32: "Wand B", 60: "Lesser Arcanum", 7: "Mithril Bar", 8: "Thorium Bar" }, 5: { 30: "Deadliest Catch" }, 6: { 61: "Enchant Bracer - Spellpower", 900: "Pattern" }, 7: { 20: "Stratholme", 21: "Azshara" }, 8: { 40: "Stormpike Guard" }, 15: { 165: "Leatherworking", 333: "Enchanting" }, 17: { 50: "Tarnished Undermine Real" } };
 const gatherer = Object.entries(names).map(([t, o]) => `WH.Gatherer.addData(${t}, 16, ${JSON.stringify(Object.fromEntries(Object.entries(o).map(([id, n]) => [id, { name_enus: n, model: 5 }])))});`).join("\n");
 const html = `<html><head><title>Fake Guide - Wowhead</title></head><body><span class="guide-content-byline-changed">Updated: <span class="date-tip" title="1 hr ago">\n 2026/11/30 </span></span>\n<script>\n${gatherer}\nWH.markup.printHtml(${JSON.stringify(md.replace(/\n/g, "\r\n"))}, "guide-body", {});</script></body></html>`;
 
@@ -38,14 +39,14 @@ ok(describeSource("npc=10] ([zone=20])", N) === "Ramstein the Gorger, Stratholme
 ok(describeSource("[spell=900]", N) === "Crafted" && describeSource("Drop", N) === "Drop", "plain words and a lone recipe are handled");
 
 const secs = parseSections(g.md);
-ok(secs.map(s => s.title).join() === "Head,Neck,Chest,Legs,Feet,Rings,Wands,Enchants", "finds every per-slot section", secs.map(s => s.title).join());
+ok(secs.map(s => s.title).join() === "Head,Neck,Chest,Legs,Feet,Rings,Waist,Wands,Enchants", "finds every per-slot section", secs.map(s => s.title).join());
 ok(secs[0].rows.length === 6 && secs[0].rows[0].rank === "BiS", "reads each ranked row and skips the header row");
 ok(parseEnchants(g.md, N).Head === "Lesser Arcanum" && parseEnchants(g.md, N).Wrist === "Enchant Bracer - Spellpower", "reads the enchant table, calling 'Wrists' by our slot name", JSON.stringify(parseEnchants(g.md, N)));
 
 const slot = (s, item, extra = {}) => ({ slot: s, item, where: "old " + s, enchant: null, alts: [], ...extra });
 const old = {
   id: "t-spec", label: "Test", cls: "Mage", role: "DPS", specs: ["Test"], source: "ConquestCapped", enchants: false,
-  items: [slot("Head", "Old Hat", { where: "Old Hat's own wording" }), slot("Neck", "Necklace A"), slot("Chest", "Chest X"), slot("Legs", "Skirt A"), slot("Feet", "Boots A"), slot("Ring 1", "Ring A"), slot("Ring 2", "Ring B"), slot("Wand", "Wand Z"), slot("Shield", "Kept Shield")],
+  items: [slot("Head", "Old Hat", { where: "Old Hat's own wording" }), slot("Neck", "Necklace A"), slot("Chest", "Chest X"), slot("Waist", "Belt Z"), slot("Legs", "Skirt A"), slot("Feet", "Boots A"), slot("Ring 1", "Ring A"), slot("Ring 2", "Ring B"), slot("Wand", "Wand Z"), slot("Shield", "Kept Shield")],
 };
 const r = buildSpec(old, g);
 const by = s => r.spec.items.find(i => i.slot === s);
@@ -60,6 +61,7 @@ ok(by("Neck").where === "old Neck", "...and keeps its wording", by("Neck").where
 ok(by("Legs").item === "Skirt A" && by("Legs").alts[0].startsWith("Skirt B ("), "a second BiS row becomes the first alternative", JSON.stringify(by("Legs")));
 ok(by("Ring 1").item === "Ring A" && by("Ring 2").item === "Ring B" && by("Ring 1").alts[0].startsWith("Ring C") && by("Ring 1").alts.length === 1 && by("Ring 2").alts[0] === by("Ring 1").alts[0], "rings take the top two picks and share the rest, without repeating a pick", JSON.stringify([by("Ring 1"), by("Ring 2")]));
 ok(by("Wand").item === "Wand A / Wand B" && !by("Wand").id, "two items in one row read 'A / B'", by("Wand").item);
+ok(by("Waist").where === "Source not listed on Wowhead" && by("Waist").alts.join() === "Belt B", "an empty or pointless source cell says so instead of repeating '-' or the item's own name", JSON.stringify(by("Waist")));
 ok(by("Shield").item === "Kept Shield" && r.kept.join() === "Shield", "a slot the guide has no section for keeps its old row and is reported");
 ok(by("Head").enchant === "Lesser Arcanum" && by("Neck").enchant === null && r.spec.enchants === false, "enchants fill in where the guide has them (the list only shows the column once it has five)");
 ok(r.changes.includes("Head: Old Hat -> Living Crown") && r.changes.includes("Wand: Wand Z -> Wand A / Wand B") && !r.changes.some(c => c.startsWith("Neck")), "reports exactly what changed", r.changes.join(" ; "));
@@ -70,7 +72,7 @@ const again = buildSpec(r.spec, g);
 ok(again.changed === false && again.changes.length === 0, "reading the same guide twice changes nothing");
 ok(buildSpec(old, extractGuide("<html></html>")).skip && buildSpec(old, extractGuide(html.replace(/\[h3 toc=\\"Legs\\"\]/, '[h3 toc=\\"Other\\"]'))).skip, "a guide with a different layout is skipped, not guessed at");
 const few = { ...old, items: [...old.items, ...["A", "B", "C", "D", "E", "F", "G"].map(x => slot("Extra" + x, "x"))] };
-ok(/only \d+ of 16 slots/.test(buildSpec(few, g).skip || ""), "a guide that covers too few of the page's slots is skipped", buildSpec(few, g).skip);
+ok(/only \d+ of 17 slots/.test(buildSpec(few, g).skip || ""), "a guide that covers too few of the page's slots is skipped", buildSpec(few, g).skip);
 
 const res = await refresh(async u => { if (u.includes("bad")) throw new Error("boom"); return html; }, { specs: [{ ...old, id: "resto-druid" }, { ...old, id: "fury-warrior" }, { ...old, id: "nope" }] }, { only: ["resto-druid", "fury-warrior", "nope"] });
 ok(res.changed.length === 2 && res.skipped.length === 1 && res.skipped[0].id === "nope", "refresh sorts specs into changed / skipped", JSON.stringify(res.skipped));
