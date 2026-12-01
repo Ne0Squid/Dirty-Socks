@@ -61,6 +61,11 @@ ok(by("Neck").where === "old Neck", "...and keeps its wording", by("Neck").where
 ok(by("Legs").item === "Skirt A" && by("Legs").alts[0].startsWith("Skirt B ("), "a second BiS row becomes the first alternative", JSON.stringify(by("Legs")));
 ok(by("Ring 1").item === "Ring A" && by("Ring 2").item === "Ring B" && by("Ring 1").alts[0].startsWith("Ring C") && by("Ring 1").alts.length === 1 && by("Ring 2").alts[0] === by("Ring 1").alts[0], "rings take the top two picks and share the rest, without repeating a pick", JSON.stringify([by("Ring 1"), by("Ring 2")]));
 ok(by("Wand").item === "Wand A / Wand B" && !by("Wand").id, "two items in one row read 'A / B'", by("Wand").item);
+for (const cell of ["[item=31][item=32]", "[item=31]or[item=32]", "[item=31] or [item=32]", "[item=31]/[item=32]"]) {
+  const x = buildSpec(old, { ...g, md: g.md.replace("[item=31]\n[item=32]", cell) });
+  const w = x.spec && x.spec.items.find(i => i.slot === "Wand");
+  ok(w && w.item === "Wand A / Wand B", `a cell written ${cell} reads 'Wand A / Wand B'`, w && w.item);
+}
 ok(by("Waist").where === "Source not listed on Wowhead" && by("Waist").alts.join() === "Belt B", "an empty or pointless source cell says so instead of repeating '-' or the item's own name", JSON.stringify(by("Waist")));
 ok(by("Shield").item === "Kept Shield" && r.kept.join() === "Shield", "a slot the guide has no section for keeps its old row and is reported");
 ok(by("Head").enchant === "Lesser Arcanum" && by("Neck").enchant === null && r.spec.enchants === false, "enchants fill in where the guide has them (the list only shows the column once it has five)");
