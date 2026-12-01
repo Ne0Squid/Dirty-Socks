@@ -129,7 +129,7 @@ function pickItem(cell, N) {
   if (m) return { id: +m[1], name: nameOf(N, "item", m[1]) || null };
   const first = cell.match(/\[item=(\d+)\]/);
   // Several items in one cell ("A / B", "A (with B)"): the page wants plain "A / B" or "A + B", with no brackets inside a name.
-  const sep = cell.replace(/\]\s*(?:or|\/)?\s*\[item=/gi, "] / [item=");   // "[item][item]", "[item]or[item]" and "[item]/[item]" all become "A / B"
+  const sep = cell.replace(/(\[item=\d+\])\s*(?:or|\/)?\s*(?=(?:\[img[^\]]*\]\s*)*\[item=)/gi, "$1 / ");   // "[item][item]", "[item]or[item]" and "[item]/[item]" all become "A / B"
   const name = text(sep.replace(/\s*\n+\s*/g, " / "), N).replace(/\s*\(with ([^)]*)\)/gi, " + $1").replace(/[()]/g, "").replace(/\s+/g, " ").trim();
   return { id: null, name: name || null, firstId: first ? +first[1] : null };
 }

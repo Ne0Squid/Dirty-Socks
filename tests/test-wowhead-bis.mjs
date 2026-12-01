@@ -61,7 +61,7 @@ ok(by("Neck").where === "old Neck", "...and keeps its wording", by("Neck").where
 ok(by("Legs").item === "Skirt A" && by("Legs").alts[0].startsWith("Skirt B ("), "a second BiS row becomes the first alternative", JSON.stringify(by("Legs")));
 ok(by("Ring 1").item === "Ring A" && by("Ring 2").item === "Ring B" && by("Ring 1").alts[0].startsWith("Ring C") && by("Ring 1").alts.length === 1 && by("Ring 2").alts[0] === by("Ring 1").alts[0], "rings take the top two picks and share the rest, without repeating a pick", JSON.stringify([by("Ring 1"), by("Ring 2")]));
 ok(by("Wand").item === "Wand A / Wand B" && !by("Wand").id, "two items in one row read 'A / B'", by("Wand").item);
-for (const cell of ["[item=31][item=32]", "[item=31]or[item=32]", "[item=31] or [item=32]", "[item=31]/[item=32]"]) {
+for (const cell of ["[item=31][item=32]", "[item=31]or[item=32]", "[item=31] or [item=32]", "[item=31]/[item=32]", "[img src=a.png border=0] [item=31]\n[img src=b.png border=0] [item=32]", "[img src=a.png] [item=31] / [img src=b.png] [item=32]", "[img src=a.png] [item=31] or [img src=b.png] [item=32]"]) {
   const x = buildSpec(old, { ...g, md: g.md.replace("[item=31]\n[item=32]", cell) });
   const w = x.spec && x.spec.items.find(i => i.slot === "Wand");
   ok(w && w.item === "Wand A / Wand B", `a cell written ${cell} reads 'Wand A / Wand B'`, w && w.item);
