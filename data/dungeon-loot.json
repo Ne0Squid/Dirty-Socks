@@ -10,7 +10,10 @@
   "Drop chance is only filled in where the source showed one. Quest rewards are not included.",
   "Stratholme: the site lists both sides together; bosses are split into Live and Undead using the standard layout.",
   "Boss portraits are Wowhead's 3D model thumbnails. The Blackmaw Hold and Shaper's Terrace bosses are not in the old game data, so most of them have no portrait yet.",
-  "Ribbly Screwspigot (Blackrock Depths): the loot site only lists him as a quest, so his drops (Plans: Dark Iron Plate, Wayfarer's Knapsack, Ribbly's Quiver) come from the in-game journal and the Warcraft wiki, with the 27% plan chance from MetaBot."
+  "Ribbly Screwspigot (Blackrock Depths): the loot site only lists him as a quest, so his drops (Plans: Dark Iron Plate, Wayfarer's Knapsack, Ribbly's Quiver) come from the in-game journal and the Warcraft wiki, with the 27% plan chance from MetaBot.",
+  "Scholomance mini-bosses (Instructor Malicia, Doctor Theolen Krastinov, Lorekeeper Polkelt, The Ravenian, Lord Alexei Barov): the loot site doesn't list them, so their drops come from the Classic Era tables (Wowpedia). The shared set pieces they also drop (Bloodmail, Deathbone, Necropile, Cadaverous and a few others) are in the Scholomance trash list.",
+  "Dire Maul North guards: Guard Fengus, Guard Mol'dar and Guard Slip'kik share one drop pool of 13 items (from the in-game journal via Guild Order).",
+  "Sunken Temple: the four drakes (Morphaz & Hazzas, Dreamscythe & Weaver) share one pool of 8 drops; the loot site had those 8 items under trash, so they were moved here. Exact drop rates are not known."
  ],
  "dungeons": [
   {
@@ -2867,6 +2870,16 @@
        "boss": "King Gordok",
        "x": 32.11,
        "y": 22.63
+      },
+      {
+       "boss": "Guard Mol'dar",
+       "x": 69.74,
+       "y": 75.65
+      },
+      {
+       "boss": "Guard Slip'kik",
+       "x": 26.81,
+       "y": 56.82
       }
      ]
     }
@@ -2874,6 +2887,93 @@
    "bosses": [
     {
      "n": 1,
+     "name": "Guard Mol'dar",
+     "type": "Boss",
+     "npc": 14326,
+     "model": 11561,
+     "items": [
+      {
+       "item": "Robe of Combustion",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Hyena Hide Belt",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Modest Armguards",
+       "slot": "Wrist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Gallant's Wristguards",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Unsophisticated Hand Cannon",
+       "slot": "Ranged",
+       "kind": "Gun",
+       "chance": null
+      },
+      {
+       "item": "Jagged Bone Fist",
+       "slot": "One-hand",
+       "kind": "Fist weapon",
+       "chance": null
+      },
+      {
+       "item": "Ogre Pocket Knife",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Gordok Nose Ring",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Heliotrope Cloak",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sublime Wristguards",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Hedgecutter",
+       "slot": "One-hand",
+       "kind": "Axe",
+       "chance": null
+      },
+      {
+       "item": "Bulky Iron Spaulders",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Denwatcher's Shoulders",
+       "slot": "Shoulder",
+       "kind": "Mail",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 2,
      "name": "Stomper Kreeg",
      "type": "Boss",
      "npc": 14322,
@@ -2888,7 +2988,7 @@
      ]
     },
     {
-     "n": 2,
+     "n": 3,
      "name": "Guard Fengus",
      "type": "Boss",
      "npc": 14321,
@@ -2941,11 +3041,128 @@
        "slot": "Finger",
        "kind": null,
        "chance": null
+      },
+      {
+       "item": "Heliotrope Cloak",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sublime Wristguards",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Hedgecutter",
+       "slot": "One-hand",
+       "kind": "Axe",
+       "chance": null
+      },
+      {
+       "item": "Bulky Iron Spaulders",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Denwatcher's Shoulders",
+       "slot": "Shoulder",
+       "kind": "Mail",
+       "chance": null
       }
      ]
     },
     {
-     "n": 3,
+     "n": 4,
+     "name": "Guard Slip'kik",
+     "type": "Boss",
+     "npc": 14323,
+     "model": 11561,
+     "items": [
+      {
+       "item": "Robe of Combustion",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Hyena Hide Belt",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Modest Armguards",
+       "slot": "Wrist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Gallant's Wristguards",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Unsophisticated Hand Cannon",
+       "slot": "Ranged",
+       "kind": "Gun",
+       "chance": null
+      },
+      {
+       "item": "Jagged Bone Fist",
+       "slot": "One-hand",
+       "kind": "Fist weapon",
+       "chance": null
+      },
+      {
+       "item": "Ogre Pocket Knife",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Gordok Nose Ring",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Heliotrope Cloak",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sublime Wristguards",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Hedgecutter",
+       "slot": "One-hand",
+       "kind": "Axe",
+       "chance": null
+      },
+      {
+       "item": "Bulky Iron Spaulders",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Denwatcher's Shoulders",
+       "slot": "Shoulder",
+       "kind": "Mail",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 5,
      "name": "Captain Kromcrush",
      "type": "Boss",
      "npc": 14325,
@@ -2978,7 +3195,7 @@
      ]
     },
     {
-     "n": 4,
+     "n": 6,
      "name": "Cho'Rush the Observer",
      "type": "Boss",
      "npc": 14324,
@@ -3011,7 +3228,7 @@
      ]
     },
     {
-     "n": 5,
+     "n": 7,
      "name": "King Gordok",
      "type": "Final boss",
      "npc": 11501,
@@ -3068,7 +3285,7 @@
      ]
     },
     {
-     "n": 6,
+     "n": 8,
      "name": "Mizzle the Crafty",
      "type": "Tribute chest",
      "npc": 14353,
@@ -3581,6 +3798,21 @@
        "boss": "Rattlegore",
        "x": 31.53,
        "y": 64.25
+      },
+      {
+       "boss": "Instructor Malicia",
+       "x": 72.27,
+       "y": 70.29
+      },
+      {
+       "boss": "Doctor Theolen Krastinov",
+       "x": 89.18,
+       "y": 45.94
+      },
+      {
+       "boss": "Lorekeeper Polkelt",
+       "x": 72.15,
+       "y": 22.28
       }
      ]
     },
@@ -3602,6 +3834,16 @@
        "boss": "Ras Frostwhisper",
        "x": 40.85,
        "y": 88.08
+      },
+      {
+       "boss": "Lord Alexei Barov",
+       "x": 84.7,
+       "y": 30.57
+      },
+      {
+       "boss": "The Ravenian",
+       "x": 67.66,
+       "y": 51.81
       }
      ]
     }
@@ -3846,6 +4088,87 @@
     },
     {
      "n": 6,
+     "name": "Instructor Malicia",
+     "type": "Boss",
+     "npc": 10505,
+     "model": 11069,
+     "items": [
+      {
+       "item": "Shadowcraft Bracers",
+       "slot": "Wrist",
+       "kind": "Leather",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "name": "Doctor Theolen Krastinov",
+     "type": "Boss",
+     "npc": 11261,
+     "model": 10901,
+     "items": [
+      {
+       "item": "Magister's Gloves",
+       "slot": "Hands",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sawbones Shirt",
+       "slot": "Shirt",
+       "kind": null,
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "name": "Lorekeeper Polkelt",
+     "type": "Boss",
+     "npc": 10901,
+     "model": 11492,
+     "items": [
+      {
+       "item": "Dreadmist Wraps",
+       "slot": "Hands",
+       "kind": "Cloth",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "name": "The Ravenian",
+     "type": "Boss",
+     "npc": 10507,
+     "model": 10433,
+     "items": [
+      {
+       "item": "Wildheart Belt",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "name": "Lord Alexei Barov",
+     "type": "Boss",
+     "npc": 10504,
+     "model": 11072,
+     "items": [
+      {
+       "item": "Lightforge Bracers",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 11,
      "name": "Ras Frostwhisper",
      "type": "Boss",
      "npc": 10508,
@@ -3932,7 +4255,7 @@
      ]
     },
     {
-     "n": 7,
+     "n": 12,
      "name": "Kormok",
      "type": "Summoned",
      "npc": 16118,
@@ -3971,7 +4294,7 @@
      ]
     },
     {
-     "n": 8,
+     "n": 13,
      "name": "Death Knight Darkreaver",
      "type": "Summoned",
      "npc": 14516,
@@ -4004,7 +4327,7 @@
      ]
     },
     {
-     "n": 9,
+     "n": 14,
      "name": "Lord Blackwood",
      "type": "Event",
      "npc": 14695,
@@ -4031,7 +4354,7 @@
      ]
     },
     {
-     "n": 10,
+     "n": 15,
      "name": "Darkmaster Gandling",
      "type": "Final boss",
      "npc": 1853,
@@ -5475,6 +5798,16 @@
        "boss": "Shade of Hakkar",
        "x": 24.28,
        "y": 44.91
+      },
+      {
+       "boss": "Morphaz & Hazzas",
+       "x": 50.06,
+       "y": 86.18
+      },
+      {
+       "boss": "Dreamscythe & Weaver",
+       "x": 50.29,
+       "y": 38.0
       }
      ]
     }
@@ -5530,6 +5863,63 @@
     },
     {
      "n": 3,
+     "name": "Morphaz & Hazzas",
+     "type": "Boss",
+     "npc": 5719,
+     "model": 7975,
+     "items": [
+      {
+       "item": "Drakeclaw Band",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Drakestone",
+       "slot": "Held in off-hand",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Smoldering Claw",
+       "slot": "Two-hand",
+       "kind": "Polearm",
+       "chance": null
+      },
+      {
+       "item": "Firebreather",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Drakefang Butcher",
+       "slot": "Two-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Bloodfire Talons",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Nightfall Drape",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Dawnspire Cord",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 4,
      "name": "Jammal'an the Prophet",
      "type": "Boss",
      "npc": 5710,
@@ -5562,7 +5952,7 @@
      ]
     },
     {
-     "n": 4,
+     "n": 5,
      "name": "Ogom the Wretched",
      "type": "Boss",
      "npc": 5711,
@@ -5589,7 +5979,64 @@
      ]
     },
     {
-     "n": 5,
+     "n": 6,
+     "name": "Dreamscythe & Weaver",
+     "type": "Boss",
+     "npc": 5721,
+     "model": 7553,
+     "items": [
+      {
+       "item": "Drakeclaw Band",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Drakestone",
+       "slot": "Held in off-hand",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Smoldering Claw",
+       "slot": "Two-hand",
+       "kind": "Polearm",
+       "chance": null
+      },
+      {
+       "item": "Firebreather",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Drakefang Butcher",
+       "slot": "Two-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Bloodfire Talons",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Nightfall Drape",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Dawnspire Cord",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      }
+     ]
+    },
+    {
+     "n": 7,
      "name": "Shade of Hakkar",
      "type": "Boss",
      "npc": 8440,
@@ -5604,7 +6051,7 @@
      ]
     },
     {
-     "n": 6,
+     "n": 8,
      "name": "Shade of Eranikus",
      "type": "Final boss",
      "npc": 5709,
@@ -6201,18 +6648,6 @@
     "chance": null
    },
    {
-    "item": "Magister's Gloves",
-    "slot": "Hands",
-    "kind": "Cloth",
-    "chance": null
-   },
-   {
-    "item": "Dreadmist Wraps",
-    "slot": "Hands",
-    "kind": "Cloth",
-    "chance": null
-   },
-   {
     "item": "Innervating Band",
     "slot": "Finger",
     "kind": null,
@@ -6222,12 +6657,6 @@
     "item": "Malefic Bracers",
     "slot": "Wrist",
     "kind": "Leather",
-    "chance": null
-   },
-   {
-    "item": "Lightforge Bracers",
-    "slot": "Wrist",
-    "kind": "Plate",
     "chance": null
    },
    {
@@ -6415,18 +6844,6 @@
   ],
   "The Temple of Atal'Hakkar": [
    {
-    "item": "Drakeclaw Band",
-    "slot": "Finger",
-    "kind": null,
-    "chance": null
-   },
-   {
-    "item": "Drakestone",
-    "slot": "Held in off-hand",
-    "kind": null,
-    "chance": null
-   },
-   {
     "item": "Might of Hakkar",
     "slot": "Main hand",
     "kind": "Mace",
@@ -6460,42 +6877,6 @@
     "item": "Bloodshot Greaves",
     "slot": "Feet",
     "kind": "Mail",
-    "chance": null
-   },
-   {
-    "item": "Smoldering Claw",
-    "slot": "Two-hand",
-    "kind": "Polearm",
-    "chance": null
-   },
-   {
-    "item": "Firebreather",
-    "slot": "One-hand",
-    "kind": "Sword",
-    "chance": null
-   },
-   {
-    "item": "Drakefang Butcher",
-    "slot": "Two-hand",
-    "kind": "Sword",
-    "chance": null
-   },
-   {
-    "item": "Bloodfire Talons",
-    "slot": "Hands",
-    "kind": "Leather",
-    "chance": null
-   },
-   {
-    "item": "Nightfall Drape",
-    "slot": "Back",
-    "kind": "Cloth",
-    "chance": null
-   },
-   {
-    "item": "Dawnspire Cord",
-    "slot": "Waist",
-    "kind": "Cloth",
     "chance": null
    },
    {
