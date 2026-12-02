@@ -93,20 +93,18 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
 .fbase .tm{text-align:right}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
-.vframe{position:relative;width:100%;max-width:1040px;margin:0 auto;aspect-ratio:1290/768;background:#0b0d11;border-radius:14px;overflow:hidden}
+.vframe{position:relative;width:100%;max-width:1180px;margin:0 auto;aspect-ratio:1376/768;background:#0b0d11;border-radius:14px;overflow:hidden}
 .vframe .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 html:root:not([data-faction="alliance"]) .vframe .fr-a,html:root[data-faction="alliance"] .vframe .fr-h{display:none}
-.vid{position:absolute;left:18.29%;top:19.99%;width:63.57%;aspect-ratio:16/9;z-index:1;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;color:#fff;font-family:inherit}
-html:root[data-faction="alliance"] .vframe{max-width:1040px;aspect-ratio:1036/730}
-html:root[data-faction="alliance"] .vid{left:18.05%;top:25.27%;width:63.71%}
+.vid{position:absolute;left:13.81%;top:14.19%;width:72.38%;aspect-ratio:16/9;z-index:1;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;color:#fff;font-family:inherit}
 .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .vid .play{position:absolute;left:50%;top:50%;width:clamp(44px,8vw,76px);aspect-ratio:76/54;transform:translate(-50%,-50%);border-radius:14px;background:rgba(0,0,0,.72);display:grid;place-items:center;transition:background .15s}
 .vid .play:after{content:"";border-style:solid;border-width:.7em 0 .7em 1.2em;border-color:transparent transparent transparent #fff;margin-left:.25em;font-size:clamp(.6rem,1.2vw,1rem)}
 .vid:hover .play,.vid:focus-visible .play{background:var(--accent)}
 .vid:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-@media (max-width:640px){.vframe,html:root[data-faction="alliance"] .vframe{aspect-ratio:auto;background:none;border-radius:0;overflow:visible}
+@media (max-width:640px){.vframe{aspect-ratio:auto;background:none;border-radius:0;overflow:visible}
 .vframe .fr{display:none!important}
-.vid,html:root[data-faction="alliance"] .vid{position:relative;left:auto;top:auto;width:100%;border:1px solid var(--line);border-radius:10px}}
+.vid{position:relative;left:auto;top:auto;width:100%;border:1px solid var(--line);border-radius:10px}}
 #raidvideo .muted{text-align:center;margin-top:10px}
 </style>
 <link rel="stylesheet" href="css/news.css">
@@ -150,8 +148,8 @@ html:root[data-faction="alliance"] .vid{left:18.05%;top:25.27%;width:63.71%}
 <section id="raidvideo" aria-label="Raid preview video">
   <h2>Raid Preview</h2>
   <div class="vframe">
-    <img class="fr fr-h" src="images/video-frame-horde.webp" alt="" width="1290" height="768">
-    <img class="fr fr-a" src="images/video-frame-alliance.webp" alt="" width="1036" height="730">
+    <img class="fr fr-h" src="images/video-frame-horde.webp" alt="" width="1376" height="768">
+    <img class="fr fr-a" src="images/video-frame-alliance.webp" alt="" width="1376" height="768">
     <button type="button" class="vid" id="vidbtn" aria-label="Play the raid preview video"><img src="https://i.ytimg.com/vi/SiSLScfbQmQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>
   </div>
   <p class="muted">The raids unlock on December 9. <a href="https://www.youtube.com/watch?v=SiSLScfbQmQ" target="_blank" rel="noopener">Watch it on YouTube</a></p>
