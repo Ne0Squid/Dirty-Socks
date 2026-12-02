@@ -144,7 +144,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 <script src="js/tooltips.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
-fetch("data/bis-changes.json").then(r=>r.ok?r.json():null).then(j=>{const w=j&&j.weeks&&j.weeks[0];if(!w)return;const t=new Date(w.date+"T12:00:00");if(!isNaN(t))document.getElementById("updd").textContent="Latest: "+t.toLocaleDateString(undefined,{month:"long",day:"numeric"})}).catch(()=>{});
+fetch("data/bis-changes.json").then(r=>r.ok?r.json():null).then(j=>{const w=j&&j.weeks&&j.weeks[0];if(!w)return;const t=new Date(w.date+"T12:00:00");if(!isNaN(t))document.getElementById("updd").textContent="Latest: "+t.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})}).catch(()=>{});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
