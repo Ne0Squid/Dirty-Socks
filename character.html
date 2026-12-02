@@ -96,7 +96,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .gweap{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
 @media (max-width:520px){.gear{grid-template-columns:minmax(0,1fr)}}
 .slot{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-width:0;font:inherit;color:inherit;text-align:left;width:100%;cursor:default}
-.slot[data-i]{cursor:help}.slot[data-i]:hover,.slot[data-i]:focus-visible{border-color:var(--qc,var(--accent));outline:0}
+a.slot{text-decoration:none}.slot[data-i]{cursor:help}.slot[data-i]:hover,.slot[data-i]:focus-visible{border-color:var(--qc,var(--accent));outline:0}
 .slot .ic{width:40px;height:40px;border-radius:6px;border:2px solid var(--qc,var(--line));background:#0004 center/cover no-repeat;flex:none;display:grid;place-items:center;font-size:.62rem;color:var(--muted);text-align:center;line-height:1.05;overflow:hidden}
 .slot .tx{min-width:0}.slot b{display:block;font-size:.86rem;font-weight:600;color:var(--qc,var(--text));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot small{display:block;color:var(--muted);font-size:.74rem}
@@ -204,7 +204,10 @@ function slotTile(def,item,idx){
   const [type,label,optional]=def;
   if(!item){return optional?"":`<div class="slot empty"><span class="ic">${esc(abbr(label))}</span><span class="tx"><b style="color:var(--muted)">${esc(label)}</b><small>Empty</small></span></div>`}
   const icon=item.icon?`<img src="${esc(item.icon)}" alt="" width="40" height="40" loading="lazy" data-ab="${esc(abbr(label))}">`:esc(abbr(label));
-  return`<button type="button" class="slot q-${esc(item.q||"COMMON")}" data-i="${idx}"><span class="ic">${icon}</span><span class="tx"><b>${esc(item.name)}</b><small>${esc(item.sub||item.inv||label)}</small></span></button>`;
+  const inner=`<span class="ic">${icon}</span><span class="tx"><b>${esc(item.name)}</b><small>${esc(item.sub||item.inv||label)}</small></span>`,qc=`slot q-${esc(item.q||"COMMON")}`;
+  // Same hover tooltips as the BiS and dungeon loot pages: Wowhead's own, from the item id.
+  return item.id?`<a class="${qc}" data-i="${idx}" href="https://www.wowhead.com/forever/item=${+item.id}" target="_blank" rel="noopener" data-wowhead="item=${+item.id}&domain=forever">${inner}</a>`
+    :`<button type="button" class="${qc}" data-i="${idx}">${inner}</button>`;
 }
 function gearHtml(){
   const eq=C&&C.equipment;
@@ -392,6 +395,7 @@ function paint(){
     +`<section class="card"><h3 class="t">Reputation</h3>${repHtml()}</section></div>`
     +`<div class="stack"><section class="card"><h3 class="t">Stats</h3>${statsHtml()}</section>`
     +`<section class="card"><h3 class="t">Dungeon &amp; raid kills</h3>${killsHtml(slug)}</section></div></div>`;
+  if(C&&C.equipment&&C.equipment.length)setTimeout(wowhead,0);
 }
 function pickView(){
   document.title="Characters – Dirty Socks";
@@ -401,7 +405,18 @@ function pickView(){
 }
 
 // ---- tooltips and image fallbacks ---------------------------------------------------------------
-const slotEl=e=>e.target.closest&&e.target.closest(".slot[data-i]");
+// Wowhead's tooltips (loaded once, and refreshed after every redraw). If Wowhead can't be reached (blocked, offline), the older built-in tooltip takes over.
+let WH=null;                                  // null = still loading, true = Wowhead is working, false = use the built-in tooltip
+function wowhead(){
+  if(WH===true){try{window.$WowheadPower&&window.$WowheadPower.refreshLinks()}catch(e){}return}
+  if(WH!==null||document.getElementById("whjs"))return;
+  window.whTooltips={colorLinks:false,iconizeLinks:false,renameLinks:false};
+  const sc=document.createElement("script");sc.id="whjs";sc.async=true;sc.src="https://wow.zamimg.com/js/tooltips.js";
+  sc.onload=()=>{WH=true;wowhead()};sc.onerror=()=>{WH=false};
+  document.head.appendChild(sc);
+  setTimeout(()=>{if(WH===null&&!window.$WowheadPower)WH=false},8000);
+}
+const slotEl=e=>WH===false&&e.target.closest&&e.target.closest(".slot[data-i]");
 function showTip(el,x,y){
   const it=C&&C.equipment&&C.equipment[+el.dataset.i];if(!it)return;
   tipEl.className="tip2 q-"+(it.q||"COMMON");tipEl.innerHTML=tipHtml(it);tipEl.hidden=false;
@@ -418,7 +433,7 @@ if(!matchMedia("(hover:none)").matches){
   view.addEventListener("focusin",e=>{const t=slotEl(e);if(t){const r=t.getBoundingClientRect();showTip(t,r.left+40,r.bottom-12)}});
   view.addEventListener("focusout",()=>{tipEl.hidden=true});
 }
-view.addEventListener("click",e=>{const t=slotEl(e);if(t&&matchMedia("(hover:none)").matches){const r=t.getBoundingClientRect();showTip(t,r.left+20,r.bottom-20);clearTimeout(window._tt);window._tt=setTimeout(()=>{tipEl.hidden=true},4000)}else if(!t)tipEl.hidden=true});
+view.addEventListener("click",e=>{const t=slotEl(e);if(t&&matchMedia("(hover:none)").matches){e.preventDefault();const r=t.getBoundingClientRect();showTip(t,r.left+20,r.bottom-20);clearTimeout(window._tt);window._tt=setTimeout(()=>{tipEl.hidden=true},4000)}else if(!t)tipEl.hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")tipEl.hidden=true});
 addEventListener("scroll",()=>{tipEl.hidden=true},{passive:true});
 view.addEventListener("error",e=>{
