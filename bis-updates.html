@@ -71,6 +71,13 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .lg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lg b{font-weight:600;color:var(--muted);font-size:.78rem}
 .week{margin-top:26px}
+.cpills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.cp{display:inline-flex;align-items:center;gap:7px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.cp i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.cp:hover{border-color:var(--c)}
+.cp[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#0b0807}
+.cp[aria-pressed="true"] i{background:#0b0807}
+.cp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .week>h3{font-size:1.25rem;margin-bottom:4px}
 .spec{margin-top:14px}
 .spec h4{margin:0 0 8px;font-family:Cinzel,Georgia,serif;font-size:1.05rem}
@@ -99,7 +106,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <section>
   <a class="back" href="/bis">&larr; Back to Pre-Raid BiS</a>
   <h2>BiS Updates</h2>
-  <p class="muted" style="margin:-6px 0 18px">What changed on the Pre-Raid Best in Slot lists each week, straight from Wowhead&rsquo;s WoW: Forever guides. Click a color to show or hide that kind of change.</p>
+  <p class="muted" style="margin:-6px 0 18px">What changed on the Pre-Raid Best in Slot lists each week, straight from Wowhead&rsquo;s WoW: Forever guides. Click a color to show or hide that kind of change, or a class to see just that class.</p>
   <div class="legend" id="legend" role="group" aria-label="Kinds of change"></div>
   <div id="weeks" aria-live="polite"><p class="muted">Loading&hellip;</p></div>
   <p class="muted note" style="margin-top:22px">Lists are re-checked once a week. Changes that are only reworded (no item, enchant or alternative changed) are not listed.</p>
@@ -123,7 +130,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
 const KINDS=[["bis","k-bis","New BiS item","--k-bis"],["alt-add","k-add","Alternative added","--k-add"],["alt-remove","k-rem","Alternative removed","--k-rem"],["enchant","k-ench","Enchant","--k-ench"],["where","k-where","New source","--k-where"]];
 const KC=Object.fromEntries(KINDS.map(k=>[k[0],k]));
-const off=new Set();let LOG=[];
+const off=new Set(),pickC={};let LOG=[];   // pickC: week date -> classes picked in that week (none picked = every class)
 const dateText=d=>{const t=new Date(d+"T12:00:00");return isNaN(t)?d:t.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})};
 function row(c){
   const k=KC[c.kind]||KC.where,tag=`<span class="tag">${k[2]}</span>`;let tx="";
@@ -141,12 +148,15 @@ function draw(){
   const el=document.getElementById("weeks");
   if(!LOG.length){el.innerHTML=`<div class="card empty muted">No changes recorded yet. They will show up here after the next weekly check.</div>`;return}
   el.innerHTML=LOG.map(w=>{
-    const specs=w.specs.map(s=>({s,ch:s.changes.filter(c=>!off.has(c.kind))})).filter(x=>x.ch.length);
-    return `<div class="week card"><h3>${esc(dateText(w.date))}</h3><span class="muted">${w.specs.length} spec${w.specs.length==1?"":"s"} changed</span>`+
+    const sel=pickC[w.date]||new Set(),classes=[...new Set(w.specs.map(s=>s.cls))].sort();
+    const specs=w.specs.filter(s=>!sel.size||sel.has(s.cls)).map(s=>({s,ch:s.changes.filter(c=>!off.has(c.kind))})).filter(x=>x.ch.length);
+    const pills=classes.length>1?`<div class="cpills" role="group" aria-label="Filter by class">${classes.map(c=>`<button type="button" class="cp" style="--c:${COLORS[c]||"#888"}" aria-pressed="${sel.has(c)}" data-d="${esc(w.date)}" data-c="${esc(c)}"><i></i>${esc(c)}</button>`).join("")}</div>`:"";
+    return `<div class="week card"><h3>${esc(dateText(w.date))}</h3><span class="muted">${w.specs.length} spec${w.specs.length==1?"":"s"} changed</span>${pills}`+
       (specs.length?specs.map(({s,ch})=>`<div class="spec"><h4 style="color:${COLORS[s.cls]||"inherit"}"><a href="/bis#${esc(s.id)}">${esc(s.label)} ${esc(s.cls)}</a><small>${ch.length} change${ch.length==1?"":"s"}</small></h4>${ch.map(row).join("")}</div>`).join(""):`<p class="muted" style="margin:12px 0 0">Nothing to show with those colors turned off.</p>`)+`</div>`;
   }).join("");
 }
 document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;off.has(b.dataset.k)?off.delete(b.dataset.k):off.add(b.dataset.k);draw()});
+document.getElementById("weeks").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const set=pickC[b.dataset.d]||(pickC[b.dataset.d]=new Set());set.has(b.dataset.c)?set.delete(b.dataset.c):set.add(b.dataset.c);draw()});
 fetch("data/bis-changes.json?"+Date.now()).then(r=>r.ok?r.json():{weeks:[]}).catch(()=>({weeks:[]})).then(j=>{LOG=(j.weeks||[]).filter(w=>w&&w.specs);draw()});
 </script>
 </body>
