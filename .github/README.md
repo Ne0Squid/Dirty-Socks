@@ -42,7 +42,7 @@ How a refresh works:
 
 1. In a browser tab on wowhead.com, load `https://www.dirtysocks.net/scripts/wowhead-bis.mjs` (it is a plain ES module that works in a browser as well as in Node) and the live `data/bis.json`.
 2. `startRefresh(bis)` fetches each guide and compares it with the page. `summarize()` lists what changed; `download()` saves them as `dirty-socks-bis-patch-<date>-<time>.json` in Downloads (use real Chrome; the in-app browser drops downloads).
-3. If nothing changed, stop. Otherwise, in a checkout of this repo: `node scripts/wowhead-bis.mjs apply <patch.json>`. It validates the result (`check`), writes `data/bis.json` and stamps today's date. Run the tests, then commit and push.
+3. If nothing changed, stop. Otherwise, in a checkout of this repo: `node scripts/wowhead-bis.mjs apply <patch.json>`. It validates the result (`check`), writes `data/bis.json`, stamps today's date, and adds the week's real changes (new BiS items, enchants, alternatives added or removed, new sources; reworded-only specs are skipped) to `data/bis-changes.json`, which `/bis-updates` shows color coded. Run the tests, then commit and push.
 
 Things to know:
 

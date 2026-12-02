@@ -82,6 +82,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 .bis .item{font-weight:600}
 .bis .alt{color:var(--muted)}.bis .alt div+div{margin-top:4px}
 .note{margin-top:14px}
+.upd{margin:-6px 0 18px;font-weight:600}.upd a{text-decoration:none}.upd a:hover{text-decoration:underline}.upd .muted{font-weight:400;margin-left:6px}
 /* ticking off gear (logged-in players) */
 :root{--ok:#2f9d5c}
 .ar{display:flex;gap:9px;align-items:flex-start}.ar+.ar{margin-top:5px}.ar>div{min-width:0}
@@ -122,6 +123,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 <section>
   <h2>Pre-Raid Best in Slot</h2>
   <p class="muted" style="margin:-6px 0 18px">The best gear to chase before the raids open, for every class and spec. Pick your class and spec to see the list.</p>
+  <p class="upd"><a href="/bis-updates">See this week&rsquo;s BiS changes &rarr;</a> <span class="muted" id="updd"></span></p>
   <div class="pick"><div class="cls" id="classes" role="group" aria-label="Class"></div><div class="cls spec" id="specs" role="group" aria-label="Spec"></div></div>
   <div id="view" aria-live="polite"></div>
   <p class="muted note">TUR = Tarnished Undermine Real, a currency earned from bosses in the level 55+ dungeons and spent with Pix Xizzix in Booty Bay.</p>
@@ -132,7 +134,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
   <div class="fgrid">
     <div class="fcol fbrand"><div class="fbrandlink"><img class="fl-horde" src="images/logo-horde-sm.png" alt="" width="52" height="54"><img class="fl-alliance" src="images/logo-alliance-sm.png" alt="" width="52" height="54"><span>Dirty Socks</span></div><p class="ftag">Socks ain’t clean</p></div>
     <div class="fcol"><h3>Navigation</h3><ul><li><a href="/">Home</a></li><li><a href="/news">News</a></li><li><a href="/roster">Roster</a></li><li><a href="/hall-of-fame">Hall of Fame</a></li><li><a href="/recruitment">Recruitment</a></li></ul></div>
-    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Pre-Raid BiS</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
+    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Pre-Raid BiS</a></li><li><a href="/bis-updates">BiS Updates</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
     <div class="fcol"><h3>Links</h3><ul><li><a href="https://discord.gg/M8pxZVJV4t" target="_blank" rel="noopener">Discord</a></li></ul></div>
   </div>
   <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
@@ -142,6 +144,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 <script src="js/tooltips.js"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
+fetch("data/bis-changes.json").then(r=>r.ok?r.json():null).then(j=>{const w=j&&j.weeks&&j.weeks[0];if(!w)return;const t=new Date(w.date+"T12:00:00");if(!isNaN(t))document.getElementById("updd").textContent="Latest: "+t.toLocaleDateString(undefined,{month:"long",day:"numeric"})}).catch(()=>{});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};

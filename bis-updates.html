@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiS Updates – Dirty Socks</title>
+<meta name="description" content="Weekly changes to the Pre-Raid Best in Slot lists for WoW Forever: new BiS items, enchants and alternatives, color coded.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="images/favicon.png?v=2" type="image/png">
+<link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dirty Socks">
+<meta property="og:title" content="BiS Updates – Dirty Socks">
+<meta property="og:description" content="Weekly changes to the Pre-Raid Best in Slot lists for WoW Forever: new BiS items, enchants and alternatives, color coded.">
+<meta property="og:url" content="https://www.dirtysocks.net/bis-updates">
+<link rel="canonical" href="https://www.dirtysocks.net/bis-updates">
+<meta property="og:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BiS Updates – Dirty Socks">
+<meta name="twitter:description" content="Weekly changes to the Pre-Raid Best in Slot lists for WoW Forever: new BiS items, enchants and alternatives, color coded.">
+<meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
+<script src="js/faction.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+main.wrap{padding-top:34px}
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{padding:44px 0}
+h2{font-size:1.6rem;color:var(--accent);margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:9px 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:.9rem;border:0;cursor:pointer;font-family:inherit}
+#entries{display:grid;gap:14px;margin-top:18px}
+#more{margin:16px auto 0;display:block}
+footer{padding:0 max(20px,calc((100% - 1200px)/2));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 40px;padding:36px 0 30px}
+.fcol h3{font-family:Cinzel,Georgia,serif;font-size:.95rem;letter-spacing:.06em;color:var(--text);margin:0 0 12px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcol li a{color:var(--muted);font-weight:400;font-size:.92rem}.fcol li a:hover{color:var(--accent);text-decoration:none}
+.fbrandlink{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.25rem;letter-spacing:.03em}.fbrandlink:hover{text-decoration:none}
+.fbrandlink img{height:54px;width:auto;display:block}
+.ftag{margin:10px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data-faction="alliance"] .fbrandlink .fl-horde{display:none}
+.fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
+.fbase .tm{text-align:right}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
+</style>
+<style>
+:root{--k-bis:#d9a441;--k-add:#2f9d5c;--k-rem:#d0453d;--k-ench:#2f6fa8;--k-where:#8a6bc4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-bis:#e9b955;--k-add:#4cc07f;--k-rem:#ee6b62;--k-ench:#6aa9e0;--k-where:#b79af0}}
+:root[data-theme="dark"]{--k-bis:#e9b955;--k-add:#4cc07f;--k-rem:#ee6b62;--k-ench:#6aa9e0;--k-where:#b79af0}
+.back{display:inline-block;margin:0 0 6px;font-size:.9rem;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.lg{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.lg i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.lg[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.lg[aria-pressed="false"]{opacity:.55}
+.lg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lg b{font-weight:600;color:var(--muted);font-size:.78rem}
+.week{margin-top:26px}
+.week>h3{font-size:1.25rem;margin-bottom:4px}
+.spec{margin-top:14px}
+.spec h4{margin:0 0 8px;font-family:Cinzel,Georgia,serif;font-size:1.05rem}
+.spec h4 a{color:inherit;text-decoration:none}.spec h4 a:hover{text-decoration:underline}
+.spec h4 small{font-family:Inter,system-ui,sans-serif;font-weight:400;color:var(--muted);font-size:.8rem;margin-left:8px}
+.ch{display:grid;grid-template-columns:96px max-content 1fr;gap:6px 12px;align-items:baseline;padding:7px 10px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 7%,transparent);border-radius:0 6px 6px 0;margin-top:5px;font-size:.92rem}
+.ch .sl{color:var(--muted);white-space:nowrap}
+.ch .tag{font-size:.64rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ch .tag{justify-self:start}
+.ch .tx{min-width:0;overflow-wrap:anywhere}
+.ch .old{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--k-rem) 70%,transparent)}
+.ch .arr{color:var(--muted);margin:0 6px}
+.ch.k-bis{--c:var(--k-bis)}.ch.k-add{--c:var(--k-add)}.ch.k-rem{--c:var(--k-rem)}.ch.k-ench{--c:var(--k-ench)}.ch.k-where{--c:var(--k-where)}
+.ch.k-bis .tx{font-weight:600}
+.empty{padding:26px;text-align:center}
+@media (max-width:640px){.ch{grid-template-columns:1fr;gap:3px}}
+</style>
+</head>
+<body>
+<nav></nav>
+<script src="js/nav.js"></script>
+
+<h1 class="sr">Dirty Socks</h1>
+
+<main class="wrap">
+<section>
+  <a class="back" href="/bis">&larr; Back to Pre-Raid BiS</a>
+  <h2>BiS Updates</h2>
+  <p class="muted" style="margin:-6px 0 18px">What changed on the Pre-Raid Best in Slot lists each week, straight from Wowhead&rsquo;s WoW: Forever guides. Click a color to show or hide that kind of change.</p>
+  <div class="legend" id="legend" role="group" aria-label="Kinds of change"></div>
+  <div id="weeks" aria-live="polite"><p class="muted">Loading&hellip;</p></div>
+  <p class="muted note" style="margin-top:22px">Lists are re-checked once a week. Changes that are only reworded (no item, enchant or alternative changed) are not listed.</p>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand"><div class="fbrandlink"><img class="fl-horde" src="images/logo-horde-sm.png" alt="" width="52" height="54"><img class="fl-alliance" src="images/logo-alliance-sm.png" alt="" width="52" height="54"><span>Dirty Socks</span></div><p class="ftag">Socks ain’t clean</p></div>
+    <div class="fcol"><h3>Navigation</h3><ul><li><a href="/">Home</a></li><li><a href="/news">News</a></li><li><a href="/roster">Roster</a></li><li><a href="/hall-of-fame">Hall of Fame</a></li><li><a href="/recruitment">Recruitment</a></li></ul></div>
+    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Pre-Raid BiS</a></li><li><a href="/bis-updates">BiS Updates</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
+    <div class="fcol"><h3>Links</h3><ul><li><a href="https://discord.gg/M8pxZVJV4t" target="_blank" rel="noopener">Discord</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
+</footer>
+<script src="js/auth-config.js"></script>
+<script src="js/tooltips.js"></script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
+const KINDS=[["bis","k-bis","New BiS item","--k-bis"],["alt-add","k-add","Alternative added","--k-add"],["alt-remove","k-rem","Alternative removed","--k-rem"],["enchant","k-ench","Enchant","--k-ench"],["where","k-where","New source","--k-where"]];
+const KC=Object.fromEntries(KINDS.map(k=>[k[0],k]));
+const off=new Set();let LOG=[];
+const dateText=d=>{const t=new Date(d+"T12:00:00");return isNaN(t)?d:t.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})};
+function row(c){
+  const k=KC[c.kind]||KC.where,tag=`<span class="tag">${k[2]}</span>`;let tx="";
+  if(c.kind==="bis")tx=`<span class="old">${esc(c.from)}</span><span class="arr">&rarr;</span>${DSTips.line(c.to,c.toId)}`;
+  else if(c.kind==="alt-add")tx=DSTips.line(c.to);
+  else if(c.kind==="alt-remove")tx=`<span class="old">${esc(c.from)}</span>`;
+  else if(c.kind==="enchant")tx=(c.from?`<span class="old">${esc(c.from)}</span><span class="arr">&rarr;</span>`:"")+esc(c.to||"No enchant");
+  else tx=`${DSTips.line(c.item,c.id)}<span class="muted"> &mdash; now from: ${esc(c.to||"?")}</span>`;
+  return `<div class="ch ${k[1]}" data-kind="${esc(c.kind)}"><span class="sl">${esc(c.slot)}</span>${tag}<span class="tx">${tx}</span></div>`;
+}
+function draw(){
+  const lg=document.getElementById("legend"),counts={};
+  LOG.forEach(w=>w.specs.forEach(s=>s.changes.forEach(c=>counts[c.kind]=(counts[c.kind]||0)+1)));
+  lg.innerHTML=KINDS.map(k=>`<button type="button" class="lg" style="--c:var(${k[3]})" aria-pressed="${!off.has(k[0])}" data-k="${k[0]}"><i></i>${k[2]} <b>${counts[k[0]]||0}</b></button>`).join("");
+  const el=document.getElementById("weeks");
+  if(!LOG.length){el.innerHTML=`<div class="card empty muted">No changes recorded yet. They will show up here after the next weekly check.</div>`;return}
+  el.innerHTML=LOG.map(w=>{
+    const specs=w.specs.map(s=>({s,ch:s.changes.filter(c=>!off.has(c.kind))})).filter(x=>x.ch.length);
+    return `<div class="week card"><h3>${esc(dateText(w.date))}</h3><span class="muted">${w.specs.length} spec${w.specs.length==1?"":"s"} changed</span>`+
+      (specs.length?specs.map(({s,ch})=>`<div class="spec"><h4 style="color:${COLORS[s.cls]||"inherit"}"><a href="/bis#${esc(s.id)}">${esc(s.label)} ${esc(s.cls)}</a><small>${ch.length} change${ch.length==1?"":"s"}</small></h4>${ch.map(row).join("")}</div>`).join(""):`<p class="muted" style="margin:12px 0 0">Nothing to show with those colors turned off.</p>`)+`</div>`;
+  }).join("");
+}
+document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;off.has(b.dataset.k)?off.delete(b.dataset.k):off.add(b.dataset.k);draw()});
+fetch("data/bis-changes.json?"+Date.now()).then(r=>r.ok?r.json():{weeks:[]}).catch(()=>({weeks:[]})).then(j=>{LOG=(j.weeks||[]).filter(w=>w&&w.specs);draw()});
+</script>
+</body>
+</html>

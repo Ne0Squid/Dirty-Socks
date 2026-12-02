@@ -6,7 +6,7 @@
 //
 // The page layout (which slots each spec shows) stays as it is in data/bis.json; Wowhead only fills in what goes in each slot.
 //
-//   node scripts/wowhead-bis.mjs apply patch.json   merge a refresh() patch into data/bis.json
+//   node scripts/wowhead-bis.mjs apply patch.json   merge a refresh() patch into data/bis.json and log what changed in data/bis-changes.json
 //   node scripts/wowhead-bis.mjs check              sanity-check data/bis.json
 
 // Each spec's Wowhead guide, as the path after /forever/guide/classes/ (Feral and Guardian Druid are the odd ones out).
@@ -242,6 +242,38 @@ export function applyPatch(bis, patch, today) {
   return bis;
 }
 
+// What changed in one spec, slot by slot, for the /bis-updates page. kinds: "bis" (a different BiS item), "alt-add", "alt-remove",
+// "enchant" and "where" (same BiS item, new place to get it). Only the item name counts for alternatives, not the wording of where it drops.
+const altKey = a => norm(String(a).split(/ \/ | \(/)[0]);
+export function diffSpec(old, next) {
+  const out = [], was = new Map(old.items.map(i => [i.slot, i]));
+  for (const n of next.items) {
+    const o = was.get(n.slot); if (!o) continue;
+    if (norm(o.item) !== norm(n.item)) out.push({ slot: n.slot, kind: "bis", from: o.item, fromId: o.id, to: n.item, toId: n.id });
+    else if ((o.where || "") !== (n.where || "")) out.push({ slot: n.slot, kind: "where", item: n.item, id: n.id, from: o.where || "", to: n.where || "" });
+    if ((o.enchant || null) !== (n.enchant || null)) out.push({ slot: n.slot, kind: "enchant", from: o.enchant || null, to: n.enchant || null });
+    const before = new Set(o.alts.map(altKey)), after = new Set(n.alts.map(altKey));
+    for (const a of n.alts) if (!before.has(altKey(a))) out.push({ slot: n.slot, kind: "alt-add", to: a });
+    for (const a of o.alts) if (!after.has(altKey(a))) out.push({ slot: n.slot, kind: "alt-remove", from: a });
+  }
+  return out;
+}
+
+// Adds this week's real changes to the log behind /bis-updates (data/bis-changes.json: newest first, one entry per date; running it
+// again on the same date replaces that day's entry). Specs whose only change is wording are left out.
+export function logChanges(oldBis, newSpecs, log, today) {
+  const specs = [];
+  for (const n of newSpecs) {
+    const o = oldBis.specs.find(s => s.id === n.id); if (!o) continue;
+    const changes = diffSpec(o, n);
+    if (changes.length) specs.push({ id: n.id, label: n.label, cls: n.cls, changes });
+  }
+  const weeks = (log && log.weeks || []).filter(w => w.date !== today);
+  if (specs.length) weeks.unshift({ date: today, specs });
+  weeks.sort((a, b) => b.date.localeCompare(a.date));
+  return { weeks };
+}
+
 export function check(bis) {
   const bad = [];
   for (const s of bis.specs) {
@@ -262,14 +294,17 @@ export function check(bis) {
 
 const isCli = typeof process !== "undefined" && process.argv && process.argv[1] && import.meta.url === (await import("node:url")).pathToFileURL(process.argv[1]).href;
 if (isCli) {
-  const { readFileSync, writeFileSync } = await import("node:fs");
+  const { readFileSync, writeFileSync, existsSync } = await import("node:fs");
   const [cmd, file] = process.argv.slice(2), path = "data/bis.json";
   const bis = JSON.parse(readFileSync(path, "utf8"));
   if (cmd === "apply") {
     const patch = JSON.parse(readFileSync(file, "utf8")), specs = Array.isArray(patch) ? patch : patch.changed.map(c => c.spec);
-    const out = applyPatch(bis, specs, new Date().toISOString().slice(0, 10));
+    const today = new Date().toISOString().slice(0, 10), before = structuredClone(bis);
+    const out = applyPatch(bis, specs, today);
     const bad = check(out); if (bad.length) { console.error("Not saved. Problems:\n" + bad.join("\n")); process.exit(1); }
     writeFileSync(path, JSON.stringify(out, null, 1));   // same layout as the file already has: one-space indent, no final newline
+    const logPath = "data/bis-changes.json", log = existsSync(logPath) ? JSON.parse(readFileSync(logPath, "utf8")) : { weeks: [] };
+    writeFileSync(logPath, JSON.stringify(logChanges(before, specs, log, today), null, 1));   // the list behind /bis-updates
      console.log(`Updated ${specs.length} spec(s) in ${path}.`);
   } else if (cmd === "check") {
     const bad = check(bis); console.log(bad.length ? bad.join("\n") : "data/bis.json looks fine."); process.exit(bad.length ? 1 : 0);

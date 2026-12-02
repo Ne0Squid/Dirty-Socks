@@ -1,5 +1,5 @@
 // Run: node tests/test-wowhead-bis.mjs   (checks scripts/wowhead-bis.mjs reads Wowhead BiS guides and builds the lists correctly)
-import { summarize, extractGuide, describeSource, parseSections, parseEnchants, buildSpec, refresh, applyPatch, check, GUIDES } from "../scripts/wowhead-bis.mjs";
+import { summarize, extractGuide, describeSource, parseSections, parseEnchants, buildSpec, refresh, applyPatch, check, diffSpec, logChanges, GUIDES } from "../scripts/wowhead-bis.mjs";
 let pass = 0, fail = 0;
 const ok = (c, name, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "  ok  " : " FAIL "} ${name}${c ? "" : "  " + extra}`); };
 
@@ -92,6 +92,16 @@ ok(patched.updated === "2026-12-02" && patched.specs[0].items[0].item === "Livin
 ok(check({ specs: [{ id: "x", items: [{ slot: "Head", item: "A [item=1]", where: "", enchant: null, alts: [] }] }] }).some(p => /leftover markup/.test(p)), "the check catches leftover Wowhead markup");
 ok(check({ specs: [{ id: "x", items: [{ slot: "Head", item: "item 123", where: "", enchant: null, alts: [] }] }] }).some(p => /unresolved/.test(p)), "the check catches a name that never resolved");
 ok(check({ specs: [{ id: "x", items: [{ slot: "Head", item: "A", where: "", enchant: null, alts: ["B (c (d))"] }] }] }).some(p => /nested/.test(p)), "the check catches brackets inside brackets");
+
+const A = { id: "x", label: "L", cls: "C", items: [{ slot: "Head", item: "Old Hat", id: 1, where: "Boss", enchant: "E1", alts: ["Cap (Boss A)", "Hood (Boss B)"] }, { slot: "Back", item: "Cloak", id: 2, where: "Boss", enchant: null, alts: [] }] };
+const B = { ...A, items: [{ slot: "Head", item: "New Hat", id: 3, where: "Boss", enchant: "E2", alts: ["Cap (Boss A, renamed source)", "Crown (Boss C)"] }, { slot: "Back", item: "Cloak", id: 2, where: "Vendor", enchant: null, alts: [] }] };
+const dk = diffSpec(A, B).map(c => c.slot + ":" + c.kind).sort().join(",");
+ok(dk === "Back:where,Head:alt-add,Head:alt-remove,Head:bis,Head:enchant", "diffSpec finds swapped items, enchants, added and removed alternatives, new sources (and ignores reworded alt sources)", dk);
+ok(diffSpec(A, A).length === 0 && diffSpec(A, { ...A, source: "new" }).length === 0, "diffSpec sees nothing in an unchanged spec");
+const L1 = logChanges({ specs: [A] }, [B], { weeks: [{ date: "2026-11-25", specs: [] }] }, "2026-12-02");
+const L2 = logChanges({ specs: [A] }, [B], L1, "2026-12-02");
+ok(L1.weeks.length === 2 && L1.weeks[0].date === "2026-12-02" && L2.weeks.length === 2, "logChanges puts the newest week first and replaces a repeat run on the same date");
+ok(logChanges({ specs: [A] }, [{ ...A, source: "x" }], { weeks: [] }, "2026-12-09").weeks.length === 0, "a wording-only refresh adds nothing to the log");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
