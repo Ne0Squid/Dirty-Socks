@@ -93,6 +93,13 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
 .fbase .tm{text-align:right}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
+.vid{position:relative;display:block;width:100%;max-width:880px;margin:0 auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;padding:0;cursor:pointer;color:#fff;font-family:inherit}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:rgba(0,0,0,.72);display:grid;place-items:center;transition:background .15s}
+.vid .play:after{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid:hover .play,.vid:focus-visible .play{background:var(--accent)}
+.vid:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#raidvideo .muted{text-align:center;margin-top:10px}
 </style>
 <link rel="stylesheet" href="css/news.css">
 </head>
@@ -130,6 +137,12 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 <section id="news" hidden aria-label="News">
   <div class="nhead"><h2>News</h2><a class="nall" href="/news">All news &rarr;</a></div>
   <div id="newslist"></div>
+</section>
+
+<section id="raidvideo" aria-label="Raid preview video">
+  <h2>Raid Preview</h2>
+  <button type="button" class="vid" id="vidbtn" aria-label="Play the raid preview video"><img src="https://i.ytimg.com/vi/SiSLScfbQmQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>
+  <p class="muted">The raids unlock on December 9. <a href="https://www.youtube.com/watch?v=SiSLScfbQmQ" target="_blank" rel="noopener">Watch it on YouTube</a></p>
 </section>
 
 <section id="raidprog">
@@ -198,6 +211,14 @@ fetch("guild-data.json",{cache:"no-cache"})
   .then(r=>r.ok?r.json():Promise.reject())
   .then(j=>drawRaids(j.bossKills))
   .catch(()=>{});
+// The player loads only when someone presses play, so the page stays fast and YouTube's cookies and scripts stay out until then.
+document.getElementById("vidbtn").addEventListener("click",function(){
+  const f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/SiSLScfbQmQ?autoplay=1&rel=0";
+  f.title="Raid preview video";f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;
+  this.replaceWith(Object.assign(document.createElement("div"),{className:"vid"}));
+  document.querySelector("#raidvideo .vid").append(f);
+});
 </script>
 </body>
 </html>
