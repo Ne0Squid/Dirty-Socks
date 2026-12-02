@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T07:03:54.691Z",
+  "generated": "2026-12-02T10:20:38.415Z",
   "guild": {
     "name": "Dirty Socks",
     "faction": "Horde"
@@ -209,6 +209,49 @@
       "ilvl": null
     },
     {
+      "name": "Pope",
+      "surname": "Feratu",
+      "level": 60,
+      "cls": "Rogue",
+      "color": "#fff569",
+      "rank": 1,
+      "hk": 0,
+      "spec": "Combat",
+      "professions": [
+        {
+          "name": "Leatherworking",
+          "skill": 225,
+          "max": 300,
+          "primary": true
+        },
+        {
+          "name": "Skinning",
+          "skill": 300,
+          "max": 300,
+          "primary": true
+        },
+        {
+          "name": "Cooking",
+          "skill": 245,
+          "max": 300,
+          "primary": false
+        },
+        {
+          "name": "Fishing",
+          "skill": 161,
+          "max": 225,
+          "primary": false
+        },
+        {
+          "name": "First Aid",
+          "skill": 300,
+          "max": 300,
+          "primary": false
+        }
+      ],
+      "ilvl": 46
+    },
+    {
       "name": "Plucky",
       "surname": "Recks",
       "level": 59,
@@ -252,52 +295,9 @@
       "ilvl": 41
     },
     {
-      "name": "Pope",
-      "surname": "Feratu",
-      "level": 59,
-      "cls": "Rogue",
-      "color": "#fff569",
-      "rank": 1,
-      "hk": 0,
-      "spec": "Combat",
-      "professions": [
-        {
-          "name": "Leatherworking",
-          "skill": 225,
-          "max": 300,
-          "primary": true
-        },
-        {
-          "name": "Skinning",
-          "skill": 300,
-          "max": 300,
-          "primary": true
-        },
-        {
-          "name": "Cooking",
-          "skill": 245,
-          "max": 300,
-          "primary": false
-        },
-        {
-          "name": "Fishing",
-          "skill": 161,
-          "max": 225,
-          "primary": false
-        },
-        {
-          "name": "First Aid",
-          "skill": 300,
-          "max": 300,
-          "primary": false
-        }
-      ],
-      "ilvl": 46
-    },
-    {
       "name": "Canigeta",
       "surname": "Summon",
-      "level": 54,
+      "level": 55,
       "cls": "Warlock",
       "color": "#8788ee",
       "rank": 1,
@@ -758,12 +758,24 @@
       "ilvl": 3
     },
     {
+      "name": "Lloyd",
+      "surname": "Carr",
+      "level": 8,
+      "cls": "Paladin",
+      "color": "#f58cba",
+      "rank": 4
+    },
+    {
       "name": "Toppsy",
       "surname": "Turvy",
       "level": 7,
       "cls": "Warlock",
       "color": "#8788ee",
-      "rank": 4
+      "rank": 4,
+      "spec": null,
+      "professions": [],
+      "ilvl": null,
+      "hk": null
     },
     {
       "name": "Parttimedad",
@@ -1121,9 +1133,9 @@
         "needmore-beers": 60,
         "orken-magorken": 60,
         "annie-turvy": 60,
+        "pope-feratu": 60,
         "plucky-recks": 59,
-        "pope-feratu": 59,
-        "canigeta-summon": 54,
+        "canigeta-summon": 55,
         "capo-shoots": 47,
         "cameron-croucher": 41,
         "hotdog-nomustard": 33,
@@ -1137,6 +1149,7 @@
         "zeik-soulfly": 20,
         "ember-highland": 13,
         "neo-squid": 11,
+        "lloyd-carr": 8,
         "toppsy-turvy": 7,
         "parttimedad-parttimedad": 5,
         "george-oleary": 4
@@ -1192,6 +1205,14 @@
         "cls": "Shaman",
         "color": "#0070de",
         "at": "2026-11-28T03:45:36.598Z"
+      },
+      {
+        "slug": "pope-feratu",
+        "name": "Pope",
+        "surname": "Feratu",
+        "cls": "Rogue",
+        "color": "#fff569",
+        "at": "2026-12-02T10:20:38.415Z"
       }
     ]
   },
@@ -1760,18 +1781,18 @@
       "Skinning": [
         "squid-zero",
         "orken-magorken",
-        "capo-shoots",
         "pope-feratu",
+        "capo-shoots",
         "emo-erling",
         "mrs-capo",
-        "the-parttimedad",
-        "ember-highland"
+        "ember-highland",
+        "the-parttimedad"
       ],
       "Camp Chair": [
         "squid-zero",
         "orken-magorken",
-        "capo-shoots",
         "pope-feratu",
+        "capo-shoots",
         "emo-erling",
         "mrs-capo",
         "the-parttimedad"
@@ -1787,20 +1808,20 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "emo-erling",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
+        "emo-erling",
         "mr-capo",
-        "the-parttimedad",
-        "neo-squid",
-        "zeik-soulfly",
+        "mrs-capo",
         "thick-hogs",
-        "ember-highland"
+        "ember-highland",
+        "zeik-soulfly",
+        "the-parttimedad",
+        "neo-squid"
       ],
       "Spiced Wolf Meat": [
         "squid-zero",
@@ -1818,20 +1839,20 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "emo-erling",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
+        "emo-erling",
         "mr-capo",
-        "the-parttimedad",
-        "neo-squid",
-        "zeik-soulfly",
+        "mrs-capo",
         "thick-hogs",
-        "ember-highland"
+        "ember-highland",
+        "zeik-soulfly",
+        "the-parttimedad",
+        "neo-squid"
       ],
       "Coyote Steak": [
         "squid-zero",
@@ -1880,20 +1901,20 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "emo-erling",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
+        "emo-erling",
         "mr-capo",
-        "the-parttimedad",
-        "neo-squid",
-        "zeik-soulfly",
+        "mrs-capo",
         "thick-hogs",
-        "ember-highland"
+        "ember-highland",
+        "zeik-soulfly",
+        "the-parttimedad",
+        "neo-squid"
       ],
       "Basic Campfire": [
         "squid-zero",
@@ -1901,20 +1922,20 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "emo-erling",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
+        "emo-erling",
         "mr-capo",
-        "the-parttimedad",
-        "neo-squid",
-        "zeik-soulfly",
+        "mrs-capo",
         "thick-hogs",
-        "ember-highland"
+        "ember-highland",
+        "zeik-soulfly",
+        "the-parttimedad",
+        "neo-squid"
       ],
       "Mithril Headed Trout": [
         "needmore-beers",
@@ -2081,17 +2102,17 @@
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
-        "pope-feratu"
+        "pope-feratu",
+        "capo-shoots"
       ],
       "Heavy Silk Bandage": [
         "squid-zero",
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
-        "pope-feratu"
+        "pope-feratu",
+        "capo-shoots"
       ],
       "Anti-Venom": [
         "squid-zero",
@@ -2104,45 +2125,45 @@
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "plucky-recks",
-        "emo-erling",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
+        "emo-erling",
         "mr-capo",
+        "mrs-capo",
         "hotdog-nomustard",
-        "the-parttimedad",
-        "neo-squid",
+        "ember-highland",
         "zeik-soulfly",
-        "ember-highland"
+        "the-parttimedad",
+        "neo-squid"
       ],
       "Heavy Linen Bandage": [
         "squid-zero",
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "plucky-recks",
+        "capo-shoots",
         "rowdy-highland",
-        "mrs-capo",
         "mr-capo",
+        "mrs-capo",
         "hotdog-nomustard",
-        "the-parttimedad",
-        "zeik-soulfly"
+        "zeik-soulfly",
+        "the-parttimedad"
       ],
       "Wool Bandage": [
         "squid-zero",
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "plucky-recks",
+        "capo-shoots",
         "hotdog-nomustard",
         "zeik-soulfly"
       ],
@@ -2151,10 +2172,10 @@
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "plucky-recks",
+        "capo-shoots",
         "hotdog-nomustard"
       ],
       "Runecloth Bandage": [
@@ -2186,12 +2207,12 @@
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "plucky-recks",
-        "mrs-capo",
+        "capo-shoots",
         "mr-capo",
+        "mrs-capo",
         "hotdog-nomustard",
         "zeik-soulfly"
       ],
@@ -2202,8 +2223,8 @@
         "scott-frost",
         "pope-feratu",
         "emo-erling",
-        "the-parttimedad",
-        "zeik-soulfly"
+        "zeik-soulfly",
+        "the-parttimedad"
       ],
       "Lesser Healing Potion": [
         "squid-zero",
@@ -2230,18 +2251,19 @@
         "pope-feratu"
       ],
       "Powerful Poultice": [
-        "squid-zero"
+        "squid-zero",
+        "pope-feratu"
       ],
       "Simple Poultice": [
         "squid-zero",
         "orken-magorken",
         "pope-feratu"
       ],
-      "Greater Healing Potion": [
-        "capo-shoots"
-      ],
       "Strong Anti-Venom": [
         "pope-feratu"
+      ],
+      "Greater Healing Potion": [
+        "capo-shoots"
       ]
     },
     "Mining": {
@@ -2937,6 +2959,10 @@
       "Boots of the Enchanter": [
         "canigeta-summon"
       ],
+      "Frostweave Gloves": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
       "Red Linen Bag": [
         "canigeta-summon"
       ],
@@ -2975,9 +3001,6 @@
         "plucky-recks"
       ],
       "Runecloth Cloak": [
-        "plucky-recks"
-      ],
-      "Frostweave Gloves": [
         "plucky-recks"
       ],
       "Brightcloth Gloves": [
@@ -3214,8 +3237,8 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Greater Magic Wand": [
         "annie-turvy",
@@ -3375,8 +3398,8 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Enchant Shield - Minor Stamina": [
         "annie-turvy",
@@ -3396,8 +3419,8 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Enchant Chest - Inferior Stamina": [
         "annie-turvy",
@@ -3408,8 +3431,8 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Enchant Chest - Minor Absorption": [
         "annie-turvy",
@@ -3420,8 +3443,8 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Enchant Chest - Minor Intellect": [
         "annie-turvy",
@@ -3447,15 +3470,15 @@
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Novice's Practice Wand": [
         "annie-turvy",
         "canigeta-summon",
         "plucky-recks",
-        "neo-squid",
-        "thick-hogs"
+        "thick-hogs",
+        "neo-squid"
       ],
       "Enchant Weapon - Insight": [
         "annie-turvy",
@@ -3524,6 +3547,7 @@
         "cameron-croucher",
         "hotdog-nomustard",
         "hotdog-nomustard",
+        "zeik-soulfly",
         "zeik-soulfly"
       ],
       "Incense Candle": [
@@ -3595,10 +3619,10 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "pope-feratu",
         "canigeta-summon",
-        "plucky-recks"
+        "plucky-recks",
+        "capo-shoots"
       ],
       "first": 1794550690000,
       "seen": null
@@ -3656,17 +3680,17 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "mrs-capo",
+        "capo-shoots",
         "mr-capo",
+        "mrs-capo",
         "hotdog-nomustard",
-        "the-parttimedad",
+        "thick-hogs",
         "zeik-soulfly",
-        "thick-hogs"
+        "the-parttimedad"
       ],
       "first": 1793898057000,
       "seen": null
@@ -3679,16 +3703,16 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
-        "mrs-capo",
+        "capo-shoots",
         "mr-capo",
+        "mrs-capo",
         "hotdog-nomustard",
-        "the-parttimedad",
-        "zeik-soulfly"
+        "zeik-soulfly",
+        "the-parttimedad"
       ],
       "first": 1794087023000,
       "seen": null
@@ -3701,11 +3725,11 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
+        "capo-shoots",
         "the-parttimedad"
       ],
       "first": 1793948659000,
@@ -3734,10 +3758,10 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "pope-feratu",
         "canigeta-summon",
-        "plucky-recks"
+        "plucky-recks",
+        "capo-shoots"
       ],
       "first": 1794550690000,
       "seen": null
@@ -3813,13 +3837,14 @@
       "seen": "2026-11-27T03:50:02.010Z"
     },
     "Overlord Wyrmthalak kills (Lower Blackrock Spire)": {
-      "total": 17,
+      "total": 18,
       "members": [
         "squid-zero",
         "needmore-beers",
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
+        "plucky-recks",
         "udderly-baked"
       ],
       "first": 1795579412000,
@@ -3856,11 +3881,11 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
+        "capo-shoots",
         "the-parttimedad"
       ],
       "first": 1794299959000,
@@ -3872,10 +3897,10 @@
         "needmore-beers",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
+        "capo-shoots",
         "hotdog-nomustard",
         "the-parttimedad"
       ],
@@ -3889,11 +3914,11 @@
         "orken-magorken",
         "scott-frost",
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
         "canigeta-summon",
         "plucky-recks",
+        "capo-shoots",
         "hotdog-nomustard",
         "udderly-baked"
       ],
@@ -3918,10 +3943,10 @@
       "total": 5,
       "members": [
         "annie-turvy",
-        "capo-shoots",
         "cameron-croucher",
         "pope-feratu",
-        "canigeta-summon"
+        "canigeta-summon",
+        "capo-shoots"
       ],
       "first": 1794298578000,
       "seen": "2026-11-19T04:52:37.945Z"
@@ -3936,9 +3961,10 @@
       "seen": "2026-11-26T04:56:09.247Z"
     },
     "Emperor Dagran Thaurissan kills (Blackrock Depths)": {
-      "total": 1,
+      "total": 2,
       "members": [
-        "annie-turvy"
+        "annie-turvy",
+        "canigeta-summon"
       ],
       "first": 1795484974000,
       "seen": "2026-11-25T18:39:55.037Z"
@@ -3967,7 +3993,7 @@
         "name": "Horde"
       },
       "achievement_points": 0,
-      "member_count": 24,
+      "member_count": 25,
       "crest": {
         "emblem": {
           "id": 46,
