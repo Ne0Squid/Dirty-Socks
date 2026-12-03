@@ -8,11 +8,16 @@
   var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Hall of Fame","/hall-of-fame"],["Recruitment","/recruitment"]];
   var here=function(h){return h===page||(h!=="/"&&page.indexOf(h+"/")===0)};   // News also lights up on each post's own page (/news/<title>)
   var a=function(l){return '<a href="'+l[1]+'"'+(here(l[1])?' class="here" aria-current="page"':'')+'>'+l[0]+'</a>'};
+  // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (sits between Roster and Hall of Fame).
+  var tools=[["Pre-Raid BiS","/bis"],["BiS Updates","/bis-updates"],["Dungeon Loot","/dungeon-loot"],["Patch Notes","/patch-notes"]];
+  var drop=function(){var on=tools.some(function(t){return here(t[1])});
+    return '<div class="navdrop"><button type="button" class="navdrop-btn'+(on?' here':'')+'" aria-haspopup="true" aria-expanded="false">Tools <i aria-hidden="true">▾</i></button>'
+      +'<div class="navdrop-menu">'+tools.map(a).join("")+'</div></div>'};
   nav.innerHTML='<a class="brand" href="/" aria-label="Dirty Socks – home">'
     +'<img class="logo logo-horde" src="images/logo-horde-sm.png" alt="" width="44" height="46">'
     +'<img class="logo logo-alliance" src="images/logo-alliance-sm.png" alt="" width="44" height="46">'
     +'</a>'
-    +'<div class="navlinks">'+links.map(a).join("")+'</div>';
+    +'<div class="navlinks">'+links.slice(0,3).map(a).join("")+drop()+links.slice(3).map(a).join("")+'</div>';
   var css=document.createElement("style");
   css.textContent='html{scroll-padding-top:72px;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none}'
   +'nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;padding:8px max(20px,env(safe-area-inset-left,0px)) 8px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}'
@@ -28,7 +33,22 @@
   +'@media (max-width:1100px){nav{flex-wrap:wrap;justify-content:space-between}nav .faction-toggle{position:static!important;transform:none!important;order:2;margin-left:auto}.menu-btn{order:3;margin-left:0!important}nav .brand{order:1}.navlinks{order:4}.menu-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-weight:600;font-size:.9rem;padding:7px 12px;cursor:pointer}'
   +'.navlinks{display:none;flex-basis:calc(100% + 40px);flex-direction:column;gap:0;margin:2px -20px -8px;border-top:1px solid var(--line)}nav.open .navlinks{display:flex}'
   +'.navlinks a{padding:12px 20px;border-bottom:1px solid var(--line);text-align:left;font-size:.98rem}.navlinks a.here{border-bottom-color:var(--line);background:rgba(127,127,127,.1)}}'
-  +'@media (max-width:420px){nav .logo{height:42px}}';
+  +'@media (max-width:420px){nav .logo{height:42px}}'
+  // Tools drop-down: opens on hover (mouse), on click or Enter (touch, keyboard), closes on Escape, a click elsewhere or tabbing away.
+  +'.navdrop{position:relative}'
+  +'.navdrop-btn{font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}'
+  +'.navdrop-btn i{font-style:normal;font-size:.7rem;transition:transform .15s}.navdrop.open .navdrop-btn i{transform:rotate(180deg)}'
+  +'.navdrop-btn:hover,.navdrop.open .navdrop-btn{color:var(--text)}.navdrop-btn.here{color:var(--accent);border-bottom-color:var(--accent)}'
+  +'.navdrop-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}'
+  +'.navdrop-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:180px;padding-top:8px;z-index:70}'
+  +'.navdrop-menu:before{content:"";position:absolute;inset:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:-1}'
+  +'.navdrop-menu{padding:12px 6px 6px}.navdrop-menu a{display:block;padding:8px 12px;border-bottom:0;border-radius:6px;white-space:nowrap}'
+  +'.navdrop-menu a:hover{background:rgba(127,127,127,.14)}.navdrop-menu a.here{background:rgba(127,127,127,.1);border-bottom:0}'
+  +'.navdrop.open .navdrop-menu{display:block}'
+  +'@media (hover:hover) and (min-width:1101px){.navdrop:hover .navdrop-menu{display:block}.navdrop:hover .navdrop-btn i{transform:rotate(180deg)}}'
+  +'@media (max-width:1100px){.navdrop-btn{display:flex;width:100%;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);font-size:.98rem}.navdrop-btn.here{background:rgba(127,127,127,.1);border-bottom-color:var(--line)}'
+  +'.navdrop-menu{position:static;transform:none;padding:0;background:rgba(127,127,127,.06)}.navdrop-menu:before{display:none}'
+  +'.navdrop-menu a{border-radius:0;padding:12px 20px 12px 36px;border-bottom:1px solid var(--line)}}';
   document.head.appendChild(css);
   // Small screens: the links collapse behind a Menu button.
   var btn=document.createElement("button");btn.type="button";btn.className="menu-btn";
@@ -37,6 +57,13 @@
   var set=function(o){nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",String(o));btn.textContent=o?"✕ Close":"☰ Menu"};
   btn.addEventListener("click",function(){set(!nav.classList.contains("open"))});
   nav.addEventListener("click",function(e){if(e.target.closest(".navlinks a"))set(false)});
+  // Tools drop-down behaviour
+  var dd=nav.querySelector(".navdrop"),ddb=dd.querySelector(".navdrop-btn");
+  var ddset=function(o){dd.classList.toggle("open",o);ddb.setAttribute("aria-expanded",String(o))};
+  ddb.addEventListener("click",function(){ddset(!dd.classList.contains("open"))});
+  document.addEventListener("click",function(e){if(!dd.contains(e.target))ddset(false)});
+  dd.addEventListener("focusout",function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))ddset(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dd.classList.contains("open")){ddset(false);ddb.focus()}});
 })();
 // Account: a Log in button at the left of the bar and, once signed in, your highest-level character with its level.
 (function(){
