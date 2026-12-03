@@ -8,7 +8,7 @@
   var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Hall of Fame","/hall-of-fame"],["Recruitment","/recruitment"]];
   var here=function(h){return h===page||(h!=="/"&&page.indexOf(h+"/")===0)};   // News also lights up on each post's own page (/news/<title>)
   var a=function(l){return '<a href="'+l[1]+'"'+(here(l[1])?' class="here" aria-current="page"':'')+'>'+l[0]+'</a>'};
-  // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (sits between Roster and Hall of Fame).
+  // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (last item in the bar, after Recruitment).
   var tools=[["Pre-Raid BiS","/bis"],["BiS Updates","/bis-updates"],["Dungeon Loot","/dungeon-loot"],["Patch Notes","/patch-notes"]];
   var drop=function(){var on=tools.some(function(t){return here(t[1])});
     return '<div class="navdrop"><button type="button" class="navdrop-btn'+(on?' here':'')+'" aria-haspopup="true" aria-expanded="false">Tools <i aria-hidden="true">▾</i></button>'
@@ -17,7 +17,7 @@
     +'<img class="logo logo-horde" src="images/logo-horde-sm.png" alt="" width="44" height="46">'
     +'<img class="logo logo-alliance" src="images/logo-alliance-sm.png" alt="" width="44" height="46">'
     +'</a>'
-    +'<div class="navlinks">'+links.slice(0,3).map(a).join("")+drop()+links.slice(3).map(a).join("")+'</div>';
+    +'<div class="navlinks">'+links.map(a).join("")+drop()+'</div>';
   var css=document.createElement("style");
   css.textContent='html{scroll-padding-top:72px;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none}'
   +'nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;padding:8px max(20px,env(safe-area-inset-left,0px)) 8px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}'
