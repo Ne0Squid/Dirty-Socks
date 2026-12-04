@@ -58,6 +58,7 @@
 .nslide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
 .nbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .nbg-none{background:linear-gradient(135deg,#2c1316 0%,#14090b 55%,#0b0d11 100%);display:flex;align-items:center;justify-content:flex-end;padding-right:7%}
+html[data-faction="alliance"] .nbg-none{background:linear-gradient(135deg,#142a52 0%,#0a1328 55%,#0b0d11 100%)}
 .nbg-none img{height:80%;width:auto;max-width:42%;object-fit:contain;opacity:.92}
 html:root:not([data-faction="alliance"]) .nbg-none .la,html:root[data-faction="alliance"] .nbg-none .lh{display:none}
 .nshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,6,18,.88) 0%,rgba(2,6,18,.58) 36%,rgba(2,6,18,.06) 74%),linear-gradient(90deg,rgba(2,6,18,.5),rgba(2,6,18,0) 62%)}
@@ -91,6 +92,7 @@ a.nsbtn:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0
 .ncard:hover,.ncard:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
 .ncard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ncimg{display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#2c1316,#0b0d11);overflow:hidden}
+html[data-faction="alliance"] .ncimg{background:linear-gradient(135deg,#142a52,#0b0d11)}
 .ncimg img{width:100%;height:100%;object-fit:cover;display:block}
 .ncnone{display:flex;height:100%;align-items:center;justify-content:center}.ncnone img{height:78%;width:auto}
 html:root:not([data-faction="alliance"]) .ncnone .la,html:root:not([data-faction="alliance"]) .nbg-none .la,html:root[data-faction="alliance"] .ncnone .lh,html:root[data-faction="alliance"] .nbg-none .lh{display:none}
