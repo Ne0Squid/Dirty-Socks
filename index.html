@@ -52,6 +52,13 @@ h2{font-size:1.6rem;color:var(--accent);margin-bottom:16px}
 .cd-u{display:flex;align-items:baseline;gap:2px}.cd-u b{font-family:Cinzel,Georgia,serif;font-size:clamp(.8rem,3vw,1.2rem);color:var(--accent);font-variant-numeric:tabular-nums}.cd-u span{font-size:clamp(.55rem,2vw,.72rem);color:#c9c4b6;text-transform:lowercase}
 .cdslot{margin-top:24px;display:flex;justify-content:center;max-width:100%}.cdslot #cdtitle{display:inline}
 #countdown[hidden],.cdslot:has(#countdown[hidden]){display:none}
+#countdown.live{border-color:var(--accent);animation:cdglow 2.6s ease-in-out infinite}
+#countdown.live #cdtitle{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.cd-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:cdpulse 1.8s ease-out infinite}
+@keyframes cdglow{0%,100%{box-shadow:0 2px 12px rgba(0,0,0,.45),0 0 8px color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 2px 12px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--accent) 75%,transparent)}}
+@keyframes cdpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media (prefers-reduced-motion:reduce){#countdown.live,.cd-dot{animation:none}}
+#raids{align-items:start}
 .splash{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,8vh,84px) 20px clamp(70px,12vh,120px)}
 .splash::before{content:"";position:absolute;inset:0 0 -40px 0;z-index:-1;background:radial-gradient(ellipse 46% 62% at 50% 46%,rgba(11,13,17,.78),rgba(11,13,17,.35) 60%,rgba(11,13,17,0) 80%),linear-gradient(rgba(11,13,17,.28),rgba(11,13,17,.28)),url(images/hero-bg.jpg?v=2) center top/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);pointer-events:none}
 html[data-faction="alliance"] .splash::before{background-image:radial-gradient(ellipse 46% 62% at 50% 46%,rgba(11,13,17,.78),rgba(11,13,17,.35) 60%,rgba(11,13,17,0) 80%),linear-gradient(rgba(11,13,17,.28),rgba(11,13,17,.28)),url(images/hero-bg-alliance.jpg?v=2)}
@@ -188,20 +195,34 @@ const raids=DS_RAIDS.raids; // the raid list lives in js/raids.js
 // To tick one by hand (if the statistics miss it), add its name here:
 const raidKilledByHand=[];
 const raidsOpen=DS_RAIDS.open;
+const raidsLiveUntil=new Date(raidsOpen.getTime()+14*864e5); // the "Raids are open!" badge stays up for two weeks, then goes away
+var raidBk=null; // latest boss kills, kept so the cards can be redrawn the moment the raids open
 // After the raids open, the note under the raid cards stops announcing the unlock date.
-if(new Date()>=raidsOpen)document.getElementById("raidnote").textContent="The raids are open. Bosses are checked off automatically from the guild’s kill statistics.";
+function raidsNowOpen(){document.getElementById("raidnote").textContent="The raids are open. Bosses are checked off automatically from the guild’s kill statistics."}
+if(new Date()>=raidsOpen)raidsNowOpen();
 // =====================================================================
 (function(){
   const units=document.getElementById("cdunits"),box=document.getElementById("countdown");
   function tick(){
     const ms=raidsOpen-new Date();
-    if(ms<=0){box.hidden=true;clearInterval(t);return}
+    if(ms<=0){
+      clearInterval(t);
+      if(new Date()>=raidsLiveUntil){box.hidden=true;return}
+      if(!box.classList.contains("live")){
+        const wasWaiting=!!units.children.length;
+        box.classList.add("live");
+        document.getElementById("cdtitle").textContent="The raids are open!";
+        units.innerHTML='<span class="cd-dot" aria-hidden="true"></span>';
+        if(wasWaiting){raidsNowOpen();drawRaids(raidBk)}
+      }
+      return}
     const s=Math.floor(ms/1000),v=[["d",Math.floor(s/86400)],["h",Math.floor(s%86400/3600)],["m",Math.floor(s%3600/60)],["s",s%60]];
     units.innerHTML=v.map(([l,n])=>`<div class="cd-u"><b>${String(n).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
   }
   const t=setInterval(tick,1000);tick();
 })();
 function drawRaids(bk){
+  raidBk=bk;
   const stats=Object.keys(bk||{}).map(dkey);
   const bossNames=b=>Array.isArray(b)?b:[b];
   const isKilled=b=>{const [n,...alias]=bossNames(b);return raidKilledByHand.includes(n)||[n,...alias].some(w=>stats.some(t=>t.includes(dkey(w))))};
