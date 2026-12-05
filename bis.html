@@ -165,7 +165,7 @@ const ticks={state:tok()&&API?"loading":"out",specs:{},eq:{},stat:"",bad:false,c
 const slugOf=m=>(m.name+"-"+(m.surname||"")).toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-");
 const norm=n=>String(n).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
 // "A / B", "A (where it drops)", "A (Horde: B)": every item name a line could mean
-const itemNames=str=>{const out=[];String(str).split(" / ").forEach(p=>{const m=p.match(/^[^(]+/);if(m)out.push(m[0]);const h=p.match(/\(Horde: ([^)]+)\)/);if(h)out.push(h[1])});return out.map(norm).filter(Boolean)};
+const itemNames=str=>{const out=[];String(str).split(" / ").forEach(p=>{p.replace(/\([^)]*\)/g,"|").split(/\||\s(?:and|or)\s/).forEach(x=>{if(x.trim())out.push(x)});const h=p.match(/\(Horde: ([^)]+)\)/);if(h)out.push(h[1])});return out.map(norm).filter(Boolean)};
 const altName=a=>String(a).split(/ \/ | \(/)[0].trim();
 // A tick belongs to the item itself, not just the slot, so when the list changes an item a tick for the old one no longer counts.
 const tk=n=>norm(n||"").slice(0,48);

@@ -56,6 +56,11 @@ a[data-wowhead]{color:#c9a8ff;text-decoration:underline dotted rgba(255,255,255,
         if (t === ")") { paren = false; horde = false; return esc(t); }
         if (t === " / ") return esc(t);
         const n = t.trim();
+        // "Weakness Analyzer and Eye of the Beast": two items in one line. Each part gets its own tooltip when we know it.
+        if (!(items[n] || wh(n) || (first && id)) && (!paren || horde) && /\s(?:and|or)\s/.test(t)) {
+          first = false;
+          return t.split(/(\s(?:and|or)\s)/).map((p, i) => { const q = p.trim(); return i % 2 === 0 && /^[A-Za-z]/.test(q) && (items[q] || wh(q)) ? esc(p.slice(0, p.indexOf(q))) + window.DSTips.span(q, 0) + esc(p.slice(p.indexOf(q) + q.length)) : esc(p); }).join("");
+        }
         return /^[A-Za-z]/.test(n) && (!paren || horde) && (items[n] || wh(n) || (first && id)) ? esc(t.slice(0, t.indexOf(n))) + window.DSTips.span(n, first ? id : 0, first = false) + esc(t.slice(t.indexOf(n) + n.length)) : esc(t);
       }).join("");
     },
