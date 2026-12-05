@@ -38,7 +38,7 @@ ok(safeHtml(null) === "", "nothing in, nothing out");
 
 // before the full text is loaded: the excerpt gives the day
 const early = entryOf({ id: 7, topic_title: "WoW: Forever Hotfixes - November 25, 2026", topic_id: 1, topic_slug: "h", post_number: 9, created_at: "2026-11-21T00:18:00.000Z", username: "K", excerpt: "November 20, 2026 \nClasses \n\nDruid\n\nA thing\n" });
-ok(early.date === "2026-11-20T12:00:00+00:00" && early.title === "Hotfix, November 20, 2026" && /posted at 00:18 UTC\.$/.test(early.summary), "the excerpt's date line gives the day before the full text loads", early.title + " | " + early.summary);
+ok(early.date === "2026-11-20T12:00:00+00:00" && early.title === "Hotfix, November 20, 2026" && /posted at 7:18 PM EST\.$/.test(early.summary), "the excerpt's date line gives the day before the full text loads", early.title + " | " + early.summary);
 
 // class colouring
 ok(markClasses('<ul><li><strong>Druid</strong><ul><li>x</li></ul></li><li><strong>Death Knight</strong>y</li><li><strong>Balance</strong>z</li></ul>') === '<ul><li class="cls cls-druid"><strong>Druid</strong><ul><li>x</li></ul></li><li class="cls cls-death-knight"><strong>Death Knight</strong>y</li><li><strong>Balance</strong>z</li></ul>', "class blocks are marked, spec names and others are not");
@@ -53,7 +53,7 @@ ok(entryOf(byId(90000011)).classes.join() === "Druid,Warrior", "an entry knows i
 
 ok(e.id === "blue-90000011" && e.kind === "hotfix" && e.title === "Hotfix, November 30, 2026", "a hotfix entry is titled from the date line in the post, not from the (renamed) topic title", e.title);
 ok(e.date === "2026-11-30T12:00:00+00:00" && e.posted === "2026-11-30T22:04:51.000Z", "date from the post, posted time kept", e.date);
-ok(/posted at 22:04 UTC: 6 changes in Classes \(3\), Dungeons \(2\), Items \(1\)\./.test(e.summary), "summary lists the sections with counts", e.summary);
+ok(/posted at 5:04 PM EST: 6 changes in Classes \(3\), Dungeons \(2\), Items \(1\)\./.test(e.summary), "summary lists the sections with counts", e.summary);
 ok(e.link === "https://us.forums.blizzard.com/en/wow/t/sample-wow-forever-hotfixes/9000001/5", "link goes to that post in the topic", e.link);
 ok(entryOf(byId(90000008)).link.endsWith("/sample-known-issues/9000002") && entryOf(byId(90000008)).title.startsWith("SAMPLE Known Issues"), "a first post links to the topic and keeps the topic title");
 const noDate = entryOf({ id: 5, topic_title: "Hotfixes", topic_id: 1, topic_slug: "h", post_number: 2, created_at: "2026-12-02T01:00:00.000Z", cooked: "<p>Just words, no bullets.</p>" });

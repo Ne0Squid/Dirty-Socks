@@ -115,7 +115,7 @@ export function outline(html) {
 }
 
 const fmtDay = iso => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const hhmm = iso => new Date(iso).toISOString().slice(11, 16) + " UTC";
+const hhmm = iso => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" });
 const LABEL = { hotfix: "hotfix", notes: "patch", "known-issues": "known-issues" };
 
 // One post -> one entry as the site shows them (id, title, date, link, summary, kind), plus a few extras (author, sections, classes).
