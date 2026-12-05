@@ -206,7 +206,7 @@ function draw(g){
   const chasers=roster.filter(m=>m.level<60&&!wonSlugs.has(slugOf(m))).sort((a,b)=>b.level-a.level);
   document.getElementById("podium").innerHTML=[0,1,2].map(i=>{
     const [medal,label,col]=MEDALS[i],w=won[i];
-    if(w){const m=bySlug[w.slug]||w;return `<div class="card pod p${i+1}" style="--m:${col}"><div class="medal">${medal}</div><div class="place">${label}</div>${ico(m)}<h3>${pname(m,w.slug)}</h3><div class="muted" style="color:${w.color}">${esc(w.cls)}</div><div class="muted when">Reached 60 on ${dfmt(w.at)}</div></div>`}
+    if(w){const m=bySlug[w.slug]||w;return `<div class="card pod p${i+1}" style="--m:${col}"><div class="medal">${medal}</div><div class="place">${label}</div>${ico(m)}<h3>${pname(m,w.slug)}</h3><div class="muted" style="color:${w.color}">${esc(w.cls)}</div><div class="muted when">${w.joined?"Joined the guild at 60 on":"Reached 60 on"} ${dfmt(w.at)}</div></div>`}
     const c=chasers[i-won.length];
     if(!c)return `<div class="card pod open p${i+1}" style="--m:${col}"><div class="medal">${medal}</div><div class="place">${label}</div><h3>Unclaimed</h3></div>`;
     return `<div class="card pod open p${i+1}" style="--m:${col}"><div class="medal">${medal}</div><div class="place">${label} · unclaimed</div>${ico(c)}<h3>${pname(c,slugOf(c))}</h3><div class="muted" style="color:${c.color}">${esc(c.cls)}</div><div class="bar"><span style="width:${c.level/60*100}%"></span></div><div class="muted">Level ${c.level}</div></div>`;
@@ -216,7 +216,7 @@ function draw(g){
   const who=(m,slug)=>`${ico(m)}<span>${bySlug[slug]?`<a href="/character?c=${encodeURIComponent(slug)}">${esc(both(m))}</a>`:esc(both(m))}</span>`;
   document.getElementById("racelist").innerHTML=ORD.map((o,k)=>{
     const pl=k+3,w=all[pl];
-    if(w){const m=bySlug[w.slug]||w;return `<div class="rrow claimed"><span class="rp">${o} Place</span><span class="rn">${who(m,w.slug)}</span><span class="rc" style="color:${w.color}">${esc(w.cls)}</span><span class="rw">Reached 60 on ${dfmt(w.at)}</span></div>`}
+    if(w){const m=bySlug[w.slug]||w;return `<div class="rrow claimed"><span class="rp">${o} Place</span><span class="rn">${who(m,w.slug)}</span><span class="rc" style="color:${w.color}">${esc(w.cls)}</span><span class="rw">${w.joined?"Joined the guild at 60 on":"Reached 60 on"} ${dfmt(w.at)}</span></div>`}
     const c=chasers[pl-all.length];
     if(!c)return `<div class="rrow open"><span class="rp">${o} Place</span><span class="rn muted">Unclaimed</span><span class="rc"></span><span class="rw"></span></div>`;
     return `<div class="rrow open"><span class="rp">${o} Place</span><span class="rn">${who(c,slugOf(c))}</span><span class="rc" style="color:${c.color}">${esc(c.cls)}</span><span class="rw">Level ${c.level} · unclaimed</span></div>`;

@@ -347,8 +347,12 @@ days = Object.fromEntries(Object.keys(days).sort().slice(-35).map((k) => [k, day
 let prevFame = {};
 if (existsSync(outPath)) { try { prevFame = JSON.parse(readFileSync(outPath, "utf8")).fame ?? {}; } catch { prevFame = {}; } }
 const reached60 = [...(prevFame.reached60 ?? [])];
+// A character the guild has never seen below level 60 (not in the last roster, not in any earlier daily snapshot) joined at 60, so it is
+// marked `joined: true` and the Hall of Fame says "Joined the guild at 60" instead of "Reached 60".
+const todayKey = new Date().toISOString().slice(0, 10);
+const seenBefore = (slug) => !!prevBy[slug] || Object.entries(days).some(([k, v]) => k !== todayKey && slug in v);
 for (const m of members.filter((x) => x.surname && x.level >= 60 && !reached60.some((r) => r.slug === slugOf(x)))) {
-  reached60.push({ slug: slugOf(m), name: m.name, surname: m.surname, cls: m.cls, color: m.color, at: new Date().toISOString() });
+  reached60.push({ slug: slugOf(m), name: m.name, surname: m.surname, cls: m.cls, color: m.color, at: new Date().toISOString(), ...(seenBefore(slugOf(m)) ? {} : { joined: true }) });
 }
 const fame = { reached60 };
 
