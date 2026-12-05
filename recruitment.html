@@ -71,6 +71,9 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 details.raid{margin-bottom:14px;padding:0;overflow:hidden}
 details.raid>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer;list-style:none;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.15rem}
 details.raid>summary::-webkit-details-marker{display:none}
+details.raid>summary.bn{min-height:112px;color:#fff;background:linear-gradient(90deg,rgba(8,10,14,.86) 0%,rgba(8,10,14,.45) 55%,rgba(8,10,14,.62) 100%),var(--bn) center 42%/cover no-repeat}
+details.raid>summary.bn .t{text-shadow:0 2px 12px rgba(0,0,0,.7)}details.raid>summary.bn .n{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+details.raid[open]>summary.bn{border-bottom:1px solid var(--line)}
 details.raid>summary::before{content:"";width:0;height:0;border-left:7px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:12px;display:inline-block;transition:transform .15s}
 details.raid[open]>summary::before{transform:rotate(90deg)}
 details.raid>summary .t{flex:1}
@@ -169,8 +172,8 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 //  - the sign-up service: officers place approved players in a slot (main / off / heal / dps / backup-by-role).
 // Everything else (class, spec) comes from the guild data. The last number in each slot row is its "cat" in the service (keep in step with LAYOUT in worker/src/index.js).
 const RAIDS=[
-  {id:"barrow",name:"The Barrow Deeps",size:10,slots:[["Main Tank","tank",1,"main"],["Off Tank","tank",1,"off"],["Healer","heal",2,"heal"],["DPS","dps",6,"dps"],["Backup","bak",2,"bak"]]},
-  {id:"hyjal",name:"Hyjal Summit",size:20,slots:[["Main Tank","tank",1,"main"],["Off Tank","tank",1,"off"],["Healer","heal",4,"heal"],["DPS","dps",14,"dps"],["Backup","bak",4,"bak"]]}
+  {id:"barrow",name:"The Barrow Deeps",img:"images/raid-barrow-deeps.webp",size:10,slots:[["Main Tank","tank",1,"main"],["Off Tank","tank",1,"off"],["Healer","heal",2,"heal"],["DPS","dps",6,"dps"],["Backup","bak",2,"bak"]]},
+  {id:"hyjal",name:"Hyjal Summit",img:"images/raid-hyjal-summit.webp",size:20,slots:[["Main Tank","tank",1,"main"],["Off Tank","tank",1,"off"],["Healer","heal",4,"heal"],["DPS","dps",14,"dps"],["Backup","bak",4,"bak"]]}
 ];
 const BAKROLE={"bak-tank":["Tank","tank"],"bak-heal":["Healer","heal"],"bak-dps":["DPS","dps"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -203,7 +206,7 @@ function draw(guild,assign,placed){
       return `<tr><td class="num">${n}</td><td>${tag}</td><td><strong>${charLink(m,m.name)}</strong></td><td><span class="cls">${ico}<span style="color:${m.color}">${esc(m.cls)}</span></span></td><td>${esc(m.spec||"–")}</td></tr>`;
     }).join("");
     const open=document.getElementById("raid"+ri)?document.getElementById("raid"+ri).open:false; // collapsed by default
-    return `<details class="card raid" id="raid${ri}"${open?" open":""}><summary><span class="t">${esc(r.name)}</span><span class="n">${filled} / ${r.size} filled</span></summary>
+    return `<details class="card raid" id="raid${ri}"${open?" open":""}><summary${r.img?` class="bn" style="--bn:url(${r.img})"`:""}><span class="t">${esc(r.name)}</span><span class="n">${filled} / ${r.size} filled</span></summary>
     <div class="rwrap"><table class="rtable"><thead><tr><th>#</th><th>Role</th><th>Player</th><th>Class</th><th>Spec</th></tr></thead><tbody>${rows}</tbody></table></div>${extra.length?`<p class="muted rnote">Confirmed, waiting for a free slot: ${extra.map(n=>{const m=find(n);return m?charLink(m,n):esc(n)}).join(", ")}</p>`:""}</details>`;
   }).join("");
 }
