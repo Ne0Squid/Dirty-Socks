@@ -18,6 +18,24 @@ if (!id || !secret) {
   process.exit(1);
 }
 
+// Blizzard's API now and then times out or answers 429/5xx for a moment (one scheduled run failed that way on 2026-12-05).
+// Every request in this script retries a couple of times before giving up, so a hiccup no longer costs a whole update.
+const plainFetch = globalThis.fetch;
+globalThis.fetch = async (...args) => {
+  const waits = [3000, 8000]; // two retries after the first try
+  for (let i = 0; ; i++) {
+    try {
+      const res = await plainFetch(...args);
+      if (!(res.status === 429 || res.status >= 500) || i >= waits.length) return res;
+      console.warn(`  HTTP ${res.status}, retrying in ${waits[i] / 1000}s`);
+    } catch (e) {
+      if (i >= waits.length) throw e;
+      console.warn(`  ${e.cause?.code ?? e.message}, retrying in ${waits[i] / 1000}s`);
+    }
+    await new Promise((r) => setTimeout(r, waits[i]));
+  }
+};
+
 // Fallback class names/colors in case the class index call is unavailable.
 const CLASSES = {
   1: ["Warrior", "#c79c6e"], 2: ["Paladin", "#f58cba"], 3: ["Hunter", "#abd473"],
