@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:39:27.051Z",
+  "generated": "2026-12-06T21:37:20.736Z",
   "guild": {
     "name": "Dirty Socks",
     "faction": "Horde"
@@ -439,7 +439,7 @@
     {
       "name": "Mr",
       "surname": "Capo",
-      "level": 24,
+      "level": 25,
       "cls": "Mage",
       "color": "#3fc7eb",
       "rank": 1,
@@ -464,7 +464,7 @@
     {
       "name": "Mrs",
       "surname": "Capo",
-      "level": 24,
+      "level": 25,
       "cls": "Hunter",
       "color": "#abd473",
       "rank": 1,
@@ -473,13 +473,13 @@
       "professions": [
         {
           "name": "Skinning",
-          "skill": 176,
+          "skill": 179,
           "max": 225,
           "primary": true
         },
         {
           "name": "Mining",
-          "skill": 84,
+          "skill": 87,
           "max": 150,
           "primary": true
         },
@@ -1360,8 +1360,8 @@
         "capo-shoots": 49,
         "cameron-croucher": 41,
         "hotdog-nomustard": 35,
-        "mr-capo": 24,
-        "mrs-capo": 24,
+        "mr-capo": 25,
+        "mrs-capo": 25,
         "emo-erling": 15,
         "rowdy-highland": 13,
         "capos-bank": 1,
@@ -1466,22 +1466,388 @@
   "recipes": {
     "Leatherworking": {
       "Quickdraw Quiver": [
-        "orken-magorken",
         "squid-zero",
+        "orken-magorken",
         "pope-feratu"
       ],
       "Thick Leather Ammo Pouch": [
-        "orken-magorken",
         "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Wicked Leather Gauntlets": [
+        "squid-zero",
+        "orken-magorken"
+      ],
+      "Handstitched Leather Boots": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Handstitched Leather Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Light Armor Kit": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Fine Leather Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Embossed Leather Vest": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Embossed Leather Boots": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Embossed Leather Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Medium Armor Kit": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Toughened Leather Armor": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Gray Leather Boots": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dark Leather Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Light Leather": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Handstitched Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Embossed Leather Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Embossed Leather Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Hillman's Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Fine Leather Tunic": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Turtle Scale Breastplate": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Nightscape Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Turtle Scale Helm": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Handstitched Leather Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Handstitched Leather Bracers": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Light Leather Quiver": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Small Leather Ammo Pouch": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Light Leather Bracers": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Light Leather Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Nimble Leather Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Fletcher's Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Heavy Quiver": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Heavy Leather Ammo Pouch": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Frost Leather Cloak": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dusky Bracers": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dusky Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Fine Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Hillman's Leather Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dark Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Hillman's Shoulders": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Toughened Leather Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Green Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Green Leather Bracers": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Cured Light Hide": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Cured Medium Hide": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Cured Heavy Hide": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Heavy Armor Kit": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Medium Leather": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Heavy Leather": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Thick Leather": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Barbaric Harness": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Cured Thick Hide": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Thick Armor Kit": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Nightscape Tunic": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Nightscape Headband": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Turtle Scale Bracers": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dusky Leather Armor": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Handstitched Leather Vest": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Dark Leather Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Guardian Pants": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Barbaric Shoulders": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Guardian Gloves": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Camp Tent": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu",
+        "neo-squid"
+      ],
+      "Forceful Rugged Armor Kit": [
+        "squid-zero"
+      ],
+      "Mender's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Skycaller's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Skirmisher's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Warden's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Stalker's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Skulker's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Prowler's Leather Belt": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Moonglow Boots": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Murloc Scale Shoes": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Dark Leather Boots": [
+        "squid-zero",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Black Whelp Slippers": [
+        "squid-zero",
+        "orken-magorken",
         "pope-feratu"
       ],
       "Cured Rugged Hide": [
         "orken-magorken",
         "pope-feratu"
-      ],
-      "Wicked Leather Gauntlets": [
-        "orken-magorken",
-        "squid-zero"
       ],
       "Runic Leather Headband": [
         "orken-magorken"
@@ -1490,72 +1856,8 @@
         "orken-magorken",
         "pope-feratu"
       ],
-      "Handstitched Leather Boots": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Handstitched Leather Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Light Armor Kit": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Fine Leather Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Embossed Leather Vest": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Embossed Leather Boots": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Embossed Leather Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Medium Armor Kit": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Toughened Leather Armor": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Gray Leather Boots": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Dark Leather Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
       "Tough Scorpid Helm": [
         "orken-magorken"
-      ],
-      "Light Leather": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
       ],
       "Rugged Armor Kit": [
         "orken-magorken",
@@ -1563,46 +1865,6 @@
       ],
       "Tough Scorpid Shoulders": [
         "orken-magorken",
-        "pope-feratu"
-      ],
-      "Handstitched Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Embossed Leather Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Embossed Leather Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Hillman's Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Fine Leather Tunic": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Turtle Scale Breastplate": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Nightscape Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Turtle Scale Helm": [
-        "orken-magorken",
-        "squid-zero",
         "pope-feratu"
       ],
       "Turtle Scale Leggings": [
@@ -1613,157 +1875,15 @@
         "orken-magorken",
         "pope-feratu"
       ],
-      "Handstitched Leather Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Handstitched Leather Bracers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Light Leather Quiver": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Small Leather Ammo Pouch": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Light Leather Bracers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Light Leather Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Nimble Leather Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Fletcher's Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
       "Earthen Leather Shoulders": [
         "orken-magorken",
-        "pope-feratu"
-      ],
-      "Heavy Quiver": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Heavy Leather Ammo Pouch": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Frost Leather Cloak": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Dusky Bracers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Dusky Belt": [
-        "orken-magorken",
-        "squid-zero",
         "pope-feratu"
       ],
       "Swift Boots": [
         "orken-magorken"
       ],
-      "Fine Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Hillman's Leather Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Dark Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Hillman's Shoulders": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Toughened Leather Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Green Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Green Leather Bracers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
       "Guardian Leather Bracers": [
         "orken-magorken"
-      ],
-      "Cured Light Hide": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Cured Medium Hide": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Cured Heavy Hide": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Heavy Armor Kit": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Medium Leather": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Heavy Leather": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Thick Leather": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Barbaric Harness": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
       ],
       "Murloc Scale Belt": [
         "orken-magorken",
@@ -1773,71 +1893,9 @@
         "orken-magorken",
         "pope-feratu"
       ],
-      "Cured Thick Hide": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Thick Armor Kit": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Nightscape Tunic": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Nightscape Headband": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Turtle Scale Bracers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
       "Tough Scorpid Leggings": [
         "orken-magorken",
         "pope-feratu"
-      ],
-      "Dusky Leather Armor": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Handstitched Leather Vest": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
-      ],
-      "Dark Leather Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Guardian Pants": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Barbaric Shoulders": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Guardian Gloves": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Camp Tent": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "neo-squid"
       ],
       "Black Dragonscale Helm": [
         "orken-magorken"
@@ -1861,67 +1919,9 @@
       "Warden's Leather Shoes": [
         "orken-magorken"
       ],
-      "Mender's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Skycaller's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Skirmisher's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Warden's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Stalker's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Skulker's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Prowler's Leather Belt": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Moonglow Boots": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Murloc Scale Shoes": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Dark Leather Boots": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Black Whelp Slippers": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
       "Light Leather Reagent Bag": [
         "orken-magorken",
         "pope-feratu"
-      ],
-      "Forceful Rugged Armor Kit": [
-        "squid-zero"
       ],
       "Deviate Scale Belt": [
         "pope-feratu"
@@ -2016,23 +2016,23 @@
     },
     "Skinning": {
       "Skinning": [
-        "orken-magorken",
         "squid-zero",
-        "capo-shoots",
+        "orken-magorken",
         "pope-feratu",
-        "emo-erling",
+        "capo-shoots",
         "mrs-capo",
+        "emo-erling",
         "the-parttimedad",
         "wind-tank",
         "ember-highland"
       ],
       "Camp Chair": [
-        "orken-magorken",
         "squid-zero",
-        "capo-shoots",
+        "orken-magorken",
         "pope-feratu",
-        "emo-erling",
+        "capo-shoots",
         "mrs-capo",
+        "emo-erling",
         "the-parttimedad",
         "wind-tank"
       ],
@@ -2041,6 +2041,159 @@
       ]
     },
     "Cooking": {
+      "Charred Wolf Meat": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
+        "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
+        "emo-erling",
+        "restoangel-inresponse",
+        "thick-hogs",
+        "the-parttimedad",
+        "wind-tank",
+        "neo-squid",
+        "zeik-soulfly",
+        "ember-highland",
+        "lloyd-carr"
+      ],
+      "Spiced Wolf Meat": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "plucky-recks",
+        "pope-feratu",
+        "cameron-croucher",
+        "rowdy-highland",
+        "restoangel-inresponse",
+        "wind-tank",
+        "zeik-soulfly"
+      ],
+      "Roasted Boar Meat": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
+        "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
+        "emo-erling",
+        "restoangel-inresponse",
+        "thick-hogs",
+        "the-parttimedad",
+        "wind-tank",
+        "neo-squid",
+        "zeik-soulfly",
+        "ember-highland",
+        "lloyd-carr"
+      ],
+      "Coyote Steak": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "plucky-recks",
+        "pope-feratu",
+        "zeik-soulfly"
+      ],
+      "Crab Cake": [
+        "squid-zero",
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Brilliant Smallfish": [
+        "squid-zero",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "canigeta-summon"
+      ],
+      "Longjaw Mud Snapper": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Bristle Whisker Catfish": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "pope-feratu"
+      ],
+      "Boiled Clams": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "plucky-recks",
+        "pope-feratu",
+        "zeik-soulfly"
+      ],
+      "Herb Baked Egg": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
+        "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
+        "emo-erling",
+        "restoangel-inresponse",
+        "thick-hogs",
+        "the-parttimedad",
+        "wind-tank",
+        "neo-squid",
+        "zeik-soulfly",
+        "ember-highland",
+        "lloyd-carr"
+      ],
+      "Basic Campfire": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
+        "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
+        "emo-erling",
+        "restoangel-inresponse",
+        "thick-hogs",
+        "the-parttimedad",
+        "wind-tank",
+        "neo-squid",
+        "zeik-soulfly",
+        "ember-highland",
+        "lloyd-carr"
+      ],
       "Barbecued Buzzard Wing": [
         "orken-magorken",
         "pope-feratu"
@@ -2060,80 +2213,6 @@
       "Soothing Turtle Bisque": [
         "orken-magorken",
         "scott-frost",
-        "plucky-recks",
-        "pope-feratu"
-      ],
-      "Charred Wolf Meat": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "emo-erling",
-        "mr-capo",
-        "rowdy-highland",
-        "mrs-capo",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "the-parttimedad",
-        "wind-tank",
-        "neo-squid",
-        "lloyd-carr",
-        "ember-highland",
-        "zeik-soulfly"
-      ],
-      "Spiced Wolf Meat": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "pope-feratu",
-        "cameron-croucher",
-        "rowdy-highland",
-        "restoangel-inresponse",
-        "wind-tank",
-        "zeik-soulfly"
-      ],
-      "Roasted Boar Meat": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "emo-erling",
-        "mr-capo",
-        "rowdy-highland",
-        "mrs-capo",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "the-parttimedad",
-        "wind-tank",
-        "neo-squid",
-        "lloyd-carr",
-        "ember-highland",
-        "zeik-soulfly"
-      ],
-      "Coyote Steak": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "pope-feratu",
-        "zeik-soulfly"
-      ],
-      "Crab Cake": [
-        "orken-magorken",
-        "squid-zero",
         "plucky-recks",
         "pope-feratu"
       ],
@@ -2161,21 +2240,6 @@
         "needmore-beers",
         "pope-feratu"
       ],
-      "Longjaw Mud Snapper": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "pope-feratu"
-      ],
-      "Bristle Whisker Catfish": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "needmore-beers",
-        "pope-feratu"
-      ],
       "Rainbow Fin Albacore": [
         "orken-magorken",
         "scott-frost",
@@ -2183,65 +2247,9 @@
       ],
       "Goblin Deviled Clams": [
         "orken-magorken",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu"
-      ],
-      "Boiled Clams": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "pope-feratu",
-        "zeik-soulfly"
-      ],
-      "Herb Baked Egg": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "emo-erling",
-        "mr-capo",
-        "rowdy-highland",
-        "mrs-capo",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "the-parttimedad",
-        "wind-tank",
-        "neo-squid",
-        "lloyd-carr",
-        "ember-highland",
-        "zeik-soulfly"
-      ],
-      "Basic Campfire": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "emo-erling",
-        "mr-capo",
-        "rowdy-highland",
-        "mrs-capo",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "the-parttimedad",
-        "wind-tank",
-        "neo-squid",
-        "lloyd-carr",
-        "ember-highland",
-        "zeik-soulfly"
       ],
       "Raging Raptor Ribs": [
         "orken-magorken",
@@ -2250,8 +2258,8 @@
       "Twice-Spiced Raptor Slice": [
         "orken-magorken",
         "scott-frost",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu"
       ],
       "Tasty Raptor Bites": [
@@ -2265,15 +2273,15 @@
       "Briny Seafood Stew": [
         "orken-magorken",
         "scott-frost",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu"
       ],
       "Plain Ol' Paletusk": [
         "orken-magorken",
         "scott-frost",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu"
       ],
       "Tender Wolf Steak": [
@@ -2292,18 +2300,10 @@
         "scott-frost",
         "pope-feratu"
       ],
-      "Brilliant Smallfish": [
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "pope-feratu",
-        "canigeta-summon"
-      ],
       "Slitherskin Mackerel": [
         "scott-frost",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu"
       ],
       "Smoked Bear Meat": [
@@ -2313,18 +2313,8 @@
       "Steaming Stag Steak": [
         "scott-frost"
       ],
-      "Scorpid Surprise": [
-        "plucky-recks",
-        "pope-feratu"
-      ],
       "Filet of Redgill": [
-        "plucky-recks",
-        "needmore-beers"
-      ],
-      "Rockscale Cod": [
-        "plucky-recks"
-      ],
-      "Bat Hachee": [
+        "needmore-beers",
         "plucky-recks"
       ],
       "Mightfish Steak": [
@@ -2332,6 +2322,16 @@
       ],
       "Baked Salmon": [
         "needmore-beers"
+      ],
+      "Scorpid Surprise": [
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Rockscale Cod": [
+        "plucky-recks"
+      ],
+      "Bat Hachee": [
+        "plucky-recks"
       ],
       "Crispy Bat Wing": [
         "pope-feratu",
@@ -2352,21 +2352,21 @@
     },
     "Fishing": {
       "Fishing": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
         "canigeta-summon",
+        "cameron-croucher",
         "wind-tank",
         "zeik-soulfly"
       ],
       "Fish Bowl": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "needmore-beers",
         "pope-feratu",
         "zeik-soulfly"
@@ -2374,136 +2374,140 @@
     },
     "First Aid": {
       "Silk Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
         "hotdog-nomustard"
       ],
       "Heavy Silk Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "needmore-beers",
-        "capo-shoots",
         "pope-feratu",
+        "capo-shoots",
         "hotdog-nomustard"
       ],
       "Anti-Venom": [
-        "orken-magorken",
         "squid-zero",
+        "orken-magorken",
         "plucky-recks",
         "pope-feratu",
         "zeik-soulfly"
       ],
       "Linen Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
-        "emo-erling",
-        "mr-capo",
-        "rowdy-highland",
         "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
+        "emo-erling",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "the-parttimedad",
         "wind-tank",
         "neo-squid",
-        "ember-highland",
-        "zeik-soulfly"
+        "zeik-soulfly",
+        "ember-highland"
       ],
       "Heavy Linen Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
-        "mr-capo",
-        "rowdy-highland",
         "mrs-capo",
+        "rowdy-highland",
+        "mr-capo",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "the-parttimedad",
         "zeik-soulfly"
       ],
       "Wool Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
         "hotdog-nomustard",
         "zeik-soulfly"
       ],
       "Heavy Wool Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
         "hotdog-nomustard"
       ],
       "Runecloth Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
+        "pope-feratu"
+      ],
+      "Heavy Runecloth Bandage": [
         "squid-zero",
         "pope-feratu"
       ],
       "Mageweave Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "needmore-beers",
         "pope-feratu",
         "hotdog-nomustard"
       ],
       "Heavy Mageweave Bandage": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "needmore-beers",
         "pope-feratu"
       ],
       "First Aid Kit": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
+        "plucky-recks",
         "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
-        "mr-capo",
         "mrs-capo",
+        "mr-capo",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "wind-tank",
         "zeik-soulfly"
       ],
       "Minor Healing Potion": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
+        "plucky-recks",
         "pope-feratu",
         "emo-erling",
         "hotdog-nomustard",
@@ -2513,45 +2517,44 @@
         "zeik-soulfly"
       ],
       "Lesser Healing Potion": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "plucky-recks",
         "pope-feratu",
         "restoangel-inresponse",
         "zeik-soulfly"
       ],
       "Healing Potion": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "pope-feratu"
-      ],
-      "Woolen Tourniquet": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "pope-feratu"
-      ],
-      "Simple Poultice": [
-        "orken-magorken",
-        "squid-zero",
         "plucky-recks",
         "pope-feratu"
       ],
       "Major Healing Potion": [
-        "scott-frost",
         "squid-zero",
+        "scott-frost",
         "pope-feratu"
       ],
-      "Heavy Runecloth Bandage": [
+      "Woolen Tourniquet": [
         "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "plucky-recks",
         "pope-feratu"
       ],
       "Powerful Poultice": [
         "squid-zero",
+        "pope-feratu"
+      ],
+      "Simple Poultice": [
+        "squid-zero",
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Strong Anti-Venom": [
         "pope-feratu"
       ],
       "Greater Healing Potion": [
@@ -2559,9 +2562,6 @@
       ],
       "Superior Healing Potion": [
         "capo-shoots"
-      ],
-      "Strong Anti-Venom": [
-        "pope-feratu"
       ]
     },
     "Mining": {
@@ -2590,8 +2590,8 @@
         "needmore-beers",
         "capo-shoots",
         "capo-shoots",
-        "rowdy-highland",
         "mrs-capo",
+        "rowdy-highland",
         "hotdog-nomustard",
         "hotdog-nomustard",
         "the-parttimedad",
@@ -2620,8 +2620,8 @@
         "scott-frost",
         "needmore-beers",
         "capo-shoots",
-        "rowdy-highland",
         "mrs-capo",
+        "rowdy-highland",
         "hotdog-nomustard",
         "the-parttimedad",
         "lloyd-carr"
@@ -4148,66 +4148,62 @@
     "Scarlet Commander Mograine kills (Scarlet Monastery)": {
       "total": 14,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
+        "annie-turvy",
         "canigeta-summon",
+        "capo-shoots",
         "wind-tank"
       ],
       "first": 1794550690000,
       "seen": null
     },
+    "Edwin VanCleef Kills (Deadmines)": {
+      "total": 8,
+      "members": [
+        "squid-zero",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "annie-turvy",
+        "canigeta-summon",
+        "hotdog-nomustard",
+        "restoangel-inresponse"
+      ],
+      "first": 1794073195000,
+      "seen": null
+    },
     "Rath'mael Kills (Ruins of Lordaeron)": {
       "total": 12,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
+        "cameron-croucher",
         "restoangel-inresponse",
         "the-parttimedad"
       ],
       "first": 1793920466000,
       "seen": null
     },
-    "Shade of the Archmage Kills (City of Dalaran)": {
-      "total": 16,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "restoangel-inresponse",
-        "the-parttimedad",
-        "wind-tank"
-      ],
-      "first": 1794299959000,
-      "seen": null
-    },
     "Blazeroar Kills (Alcaz Prison)": {
       "total": 11,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
         "needmore-beers",
-        "annie-turvy",
         "pope-feratu",
+        "annie-turvy",
         "canigeta-summon",
         "wind-tank"
       ],
@@ -4217,18 +4213,18 @@
     "Bazzalan kills (Ragefire Chasm)": {
       "total": 24,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
-        "mr-capo",
+        "capo-shoots",
+        "cameron-croucher",
         "mrs-capo",
+        "mr-capo",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "thick-hogs",
@@ -4242,18 +4238,18 @@
     "Mutanus the Devourer kills (Wailing Caverns)": {
       "total": 29,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
-        "mr-capo",
+        "capo-shoots",
+        "cameron-croucher",
         "mrs-capo",
+        "mr-capo",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "the-parttimedad",
@@ -4266,16 +4262,16 @@
     "Archmage Arugal kills (Shadowfang Keep)": {
       "total": 14,
       "members": [
+        "squid-zero",
         "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
         "restoangel-inresponse",
         "the-parttimedad",
         "wind-tank"
@@ -4283,18 +4279,209 @@
       "first": 1793948659000,
       "seen": null
     },
+    "Amnennar the Coldbringer kills (Razorfen Downs)": {
+      "total": 11,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "cameron-croucher",
+        "wind-tank"
+      ],
+      "first": 1794540894000,
+      "seen": null
+    },
+    "High Inquisitor Whitemane kills (Scarlet Monastery)": {
+      "total": 14,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "wind-tank"
+      ],
+      "first": 1794550690000,
+      "seen": null
+    },
+    "Archaedas kills (Uldaman)": {
+      "total": 22,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "wind-tank"
+      ],
+      "first": 1794883170000,
+      "seen": null
+    },
+    "Chief Ukorz Sandscalp kills (Zul'Farrak)": {
+      "total": 20,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "wind-tank"
+      ],
+      "first": 1795380089000,
+      "seen": "2026-11-19T05:51:33.057Z"
+    },
+    "Princess Theradras kills (Maraudon)": {
+      "total": 9,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "wind-tank"
+      ],
+      "first": 1795056789000,
+      "seen": "2026-11-19T19:53:55.057Z"
+    },
+    "Shade of Eranikus kills (Sunken Temple)": {
+      "total": 17,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "wind-tank",
+        "udderly-baked"
+      ],
+      "first": 1795492977000,
+      "seen": "2026-11-24T04:54:55.483Z"
+    },
+    "King Gordok kills (Dire Maul)": {
+      "total": 8,
+      "members": [
+        "squid-zero",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "first": 1795745382000,
+      "seen": "2026-11-27T03:50:02.010Z"
+    },
+    "Overlord Wyrmthalak kills (Lower Blackrock Spire)": {
+      "total": 35,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "wind-tank",
+        "udderly-baked"
+      ],
+      "first": 1795579412000,
+      "seen": "2026-11-25T18:39:55.037Z"
+    },
+    "General Drakkisath kills (Upper Blackrock Spire)": {
+      "total": 34,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "wind-tank",
+        "udderly-baked"
+      ],
+      "first": 1795845713000,
+      "seen": "2026-11-26T04:56:09.247Z"
+    },
+    "Darkmaster Gandling kills (Scholomance)": {
+      "total": 28,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "first": 1795650792000,
+      "seen": "2026-11-26T00:48:37.922Z"
+    },
+    "Baron Rivendare kills (Stratholme)": {
+      "total": 51,
+      "members": [
+        "squid-zero",
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "pope-feratu",
+        "annie-turvy",
+        "wind-tank",
+        "udderly-baked"
+      ],
+      "first": 1795641145000,
+      "seen": "2026-11-26T00:48:37.922Z"
+    },
+    "Shade of the Archmage Kills (City of Dalaran)": {
+      "total": 16,
+      "members": [
+        "orken-magorken",
+        "scott-frost",
+        "needmore-beers",
+        "plucky-recks",
+        "pope-feratu",
+        "annie-turvy",
+        "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
+        "restoangel-inresponse",
+        "the-parttimedad",
+        "wind-tank"
+      ],
+      "first": 1794299959000,
+      "seen": null
+    },
     "Charlga Razorflank kills (Razorfen Kraul)": {
       "total": 12,
       "members": [
         "orken-magorken",
         "scott-frost",
-        "plucky-recks",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
+        "plucky-recks",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "wind-tank",
@@ -4309,188 +4496,12 @@
         "orken-magorken",
         "scott-frost",
         "needmore-beers",
-        "annie-turvy",
         "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon"
+        "annie-turvy",
+        "canigeta-summon",
+        "cameron-croucher"
       ],
       "first": 1794421901000,
-      "seen": null
-    },
-    "Amnennar the Coldbringer kills (Razorfen Downs)": {
-      "total": 11,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "cameron-croucher",
-        "canigeta-summon",
-        "wind-tank"
-      ],
-      "first": 1794540894000,
-      "seen": null
-    },
-    "High Inquisitor Whitemane kills (Scarlet Monastery)": {
-      "total": 14,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank"
-      ],
-      "first": 1794550690000,
-      "seen": null
-    },
-    "Archaedas kills (Uldaman)": {
-      "total": 22,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank"
-      ],
-      "first": 1794883170000,
-      "seen": null
-    },
-    "Chief Ukorz Sandscalp kills (Zul'Farrak)": {
-      "total": 20,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank"
-      ],
-      "first": 1795380089000,
-      "seen": "2026-11-19T05:51:33.057Z"
-    },
-    "Princess Theradras kills (Maraudon)": {
-      "total": 9,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank"
-      ],
-      "first": 1795056789000,
-      "seen": "2026-11-19T19:53:55.057Z"
-    },
-    "Shade of Eranikus kills (Sunken Temple)": {
-      "total": 17,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank",
-        "udderly-baked"
-      ],
-      "first": 1795492977000,
-      "seen": "2026-11-24T04:54:55.483Z"
-    },
-    "Overlord Wyrmthalak kills (Lower Blackrock Spire)": {
-      "total": 35,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "canigeta-summon",
-        "wind-tank",
-        "udderly-baked"
-      ],
-      "first": 1795579412000,
-      "seen": "2026-11-25T18:39:55.037Z"
-    },
-    "General Drakkisath kills (Upper Blackrock Spire)": {
-      "total": 34,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "wind-tank",
-        "udderly-baked"
-      ],
-      "first": 1795845713000,
-      "seen": "2026-11-26T04:56:09.247Z"
-    },
-    "Darkmaster Gandling kills (Scholomance)": {
-      "total": 28,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "wind-tank"
-      ],
-      "first": 1795650792000,
-      "seen": "2026-11-26T00:48:37.922Z"
-    },
-    "Baron Rivendare kills (Stratholme)": {
-      "total": 51,
-      "members": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "needmore-beers",
-        "annie-turvy",
-        "pope-feratu",
-        "wind-tank",
-        "udderly-baked"
-      ],
-      "first": 1795641145000,
-      "seen": "2026-11-26T00:48:37.922Z"
-    },
-    "Edwin VanCleef Kills (Deadmines)": {
-      "total": 8,
-      "members": [
-        "scott-frost",
-        "squid-zero",
-        "plucky-recks",
-        "needmore-beers",
-        "annie-turvy",
-        "canigeta-summon",
-        "hotdog-nomustard",
-        "restoangel-inresponse"
-      ],
-      "first": 1794073195000,
       "seen": null
     },
     "Aku'mai kills (Blackfathom Deeps)": {
@@ -4498,11 +4509,11 @@
       "members": [
         "scott-frost",
         "needmore-beers",
-        "capo-shoots",
-        "annie-turvy",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
         "hotdog-nomustard",
         "restoangel-inresponse",
         "the-parttimedad",
@@ -4511,25 +4522,14 @@
       "first": 1794032583000,
       "seen": null
     },
-    "King Gordok kills (Dire Maul)": {
-      "total": 8,
-      "members": [
-        "squid-zero",
-        "plucky-recks",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "first": 1795745382000,
-      "seen": "2026-11-27T03:50:02.010Z"
-    },
     "Lyn the Ignored Kills (City of Dalaran)": {
       "total": 12,
       "members": [
-        "capo-shoots",
-        "annie-turvy",
         "pope-feratu",
-        "cameron-croucher",
+        "annie-turvy",
         "canigeta-summon",
+        "capo-shoots",
+        "cameron-croucher",
         "restoangel-inresponse",
         "wind-tank"
       ],
@@ -4539,8 +4539,8 @@
     "Nanaya Kills (Shaper's Terrace)": {
       "total": 5,
       "members": [
-        "annie-turvy",
         "pope-feratu",
+        "annie-turvy",
         "wind-tank",
         "udderly-baked"
       ],
