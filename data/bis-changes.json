@@ -1,6 +1,678 @@
 {
  "weeks": [
   {
+   "date": "2026-12-07",
+   "specs": [
+    {
+     "id": "feral-tank-druid",
+     "label": "Feral (Tank)",
+     "cls": "Druid",
+     "changes": [
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Vigilance Charm (Immol'thar)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Cleansed Vilebranch Medallion / Rune of the Guard Captain (Saving Sharpbeak Job Opening: Guard Captain of Revantusk Village)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Vigilance Charm (Immol'thar)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Cleansed Vilebranch Medallion / Rune of the Guard Captain (Saving Sharpbeak Job Opening: Guard Captain of Revantusk Village)"
+      },
+      {
+       "slot": "Two-Hand",
+       "kind": "alt-add",
+       "to": "Flame Wrath (Ambassador Flamelash)"
+      },
+      {
+       "slot": "Two-Hand",
+       "kind": "alt-remove",
+       "from": "The Unstoppable Force (Frostwolf Clan Stormpike Guard)"
+      }
+     ]
+    },
+    {
+     "id": "feral-cat-druid",
+     "label": "Feral (Cat)",
+     "cls": "Druid",
+     "changes": [
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Myrmidon's Signet (Random World Drop)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Band of the Cultist"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Myrmidon's Signet (Random World Drop)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Band of the Cultist"
+      }
+     ]
+    },
+    {
+     "id": "fury-warrior",
+     "label": "Fury",
+     "cls": "Warrior",
+     "changes": [
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Premier Knight-Captain's Plate Girdle (Rank 9 PvP)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-remove",
+       "from": "Marshal's Plate Girdle / General's Plate Girdle (Rank 9 PvP)"
+      }
+     ]
+    },
+    {
+     "id": "arms-warrior",
+     "label": "Arms",
+     "cls": "Warrior",
+     "changes": [
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Blackstone Ring (Princess Theradras)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Myrmidon's Signet (World Drop)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Blackstone Ring (Princess Theradras)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Myrmidon's Signet (World Drop)"
+      }
+     ]
+    },
+    {
+     "id": "holy-paladin",
+     "label": "Holy",
+     "cls": "Paladin",
+     "changes": [
+      {
+       "slot": "Head",
+       "kind": "bis",
+       "from": "Bad Hat",
+       "fromId": 260212,
+       "to": "Living Crown",
+       "toId": 252561
+      },
+      {
+       "slot": "Head",
+       "kind": "alt-add",
+       "to": "Soulforge Crown (Tier 0.5)"
+      },
+      {
+       "slot": "Head",
+       "kind": "alt-add",
+       "to": "Bad Hat (Deadliest Catch, Azshara)"
+      },
+      {
+       "slot": "Head",
+       "kind": "alt-remove",
+       "from": "Insightful Hood (Cho'Rush the Observer, Dire Maul)"
+      },
+      {
+       "slot": "Head",
+       "kind": "alt-remove",
+       "from": "Black Guard Skullcap (Black Guard Swordsmith, Stratholme)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Living Shoulders (Leatherworking crafted)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Soulforge Epaulets (Tier 0.5)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Mantle of the Scarlet Crusade (Cannon Master Willey, Stratholme)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Lightforge Spaulders (The Beast, Blackrock Spire)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-add",
+       "to": "Soulforge Embrace (Tier 0.5)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-remove",
+       "from": "Plate of the Scarlet Bastion (Malor the Zealous, Stratholme)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Soulforge Fists (Tier 0.5)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Heartflame Gauntlets (Cinder & Vitrix, The Shaper's Terrace)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "bis",
+       "from": "Whipvine Cord",
+       "fromId": 18327,
+       "to": "Sash of Mercy",
+       "toId": 14553
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Whipvine Cord (Alzzin the Wildshaper, Dire Maul)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-remove",
+       "from": "Lightforge Belt (Zone Drop, Stratholme)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "bis",
+       "from": "Padre's Trousers",
+       "fromId": 18386,
+       "to": "Martyr's Legplates",
+       "toId": 250600
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Padre's Trousers (Illyanna Ravenoak, Dire Maul)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Soulforge Leggings (Tier 0.5)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Tanglemoss Leggings (Tendris Warpwood, Dire Maul)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Maelstrom Leggings (Ras Frostwhisper, Scholomance)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "enchant",
+       "from": "Enchant Boots - Minor Speed",
+       "to": "Enchant Boots - Spirit"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Soulforge Treads (Tier 0.5)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Faith Healer's Boots (Warchief Rend Blackhand, Blackrock Spire)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Second Wind (Golem Lord Argelmach, Blackrock Depths)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Burst of Knowledge (Ambassador Flamelash, Blackrock Depths)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Briarwood Reed (Jed Runewatcher, Blackrock Spire)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "bis",
+       "from": "Second Wind",
+       "fromId": 11819,
+       "to": "Royal Seal of Eldre'Thalas",
+       "toId": 18472
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Second Wind (Golem Lord Argelmach, Blackrock Depths)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Burst of Knowledge (Ambassador Flamelash, Blackrock Depths)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Briarwood Reed (Jed Runewatcher, Blackrock Spire)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "bis",
+       "from": "Masterwork Crimson Hammer",
+       "fromId": 276404,
+       "to": "Hammer of the Grand Crusader",
+       "toId": 18717
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "enchant",
+       "from": "Enchant Weapon - Revelation",
+       "to": "Enchant 2H Weapon - Mighty Healing Power"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Masterwork Crimson Hammer (Crimson Hammersmith, Stratholme)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-remove",
+       "from": "Hammer of the Grand Crusader (Balnazzar, Stratholme; two-hand)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Backroom Bulwark (Phalanx, Blackrock Depths)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Sunderbark Vigil (The Dying Ancients, Mount Hyjal)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-remove",
+       "from": "Rattlecage Buckler (Rattlegore, Scholomance)"
+      }
+     ]
+    },
+    {
+     "id": "shadow-priest",
+     "label": "Shadow",
+     "cls": "Priest",
+     "changes": [
+      {
+       "slot": "Head",
+       "kind": "alt-add",
+       "to": "Virtuous Cowl (Tier 0.5 Quest)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "enchant",
+       "from": "Mystic Rugged Armor Kit",
+       "to": "Arcanum of Focus"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "bis",
+       "from": "Songstone of Ironforge / Eye of Orgrimmar",
+       "to": "Don Rodrigo's Band"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Rune Band of Wizardry (Lord Valthalak, UBRS)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Maiden's Circle (world drop)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "bis",
+       "from": "Rune Band of Wizardry",
+       "fromId": 22339,
+       "to": "Songstone of Ironforge / Eye of Orgrimmar"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Rune Band of Wizardry (Lord Valthalak, UBRS)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Maiden's Circle (world drop)"
+      }
+     ]
+    },
+    {
+     "id": "enh-shaman",
+     "label": "Enhancement",
+     "cls": "Shaman",
+     "changes": [
+      {
+       "slot": "Head",
+       "kind": "bis",
+       "from": "Coif of The Five Thunders",
+       "fromId": 227002,
+       "to": "Face of The Five Thunders",
+       "toId": 227021
+      },
+      {
+       "slot": "Neck",
+       "kind": "bis",
+       "from": "Mark of Fordring",
+       "fromId": 15411,
+       "to": "Nacreous Shell Necklace",
+       "toId": 22403
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Mark of Fordring (Quest In Dreams, W. Plaguelands)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Nacreous Shell Necklace (Cannon Master Willey)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "bis",
+       "from": "Fists of The Five Thunders",
+       "fromId": 227022,
+       "to": "Gauntlets of The Five Thunders",
+       "toId": 227006
+      },
+      {
+       "slot": "Totem",
+       "kind": "bis",
+       "from": "Totem of Rage",
+       "fromId": 22395,
+       "to": "Totem of the Maelstrom",
+       "toId": 272432
+      },
+      {
+       "slot": "Totem",
+       "kind": "alt-add",
+       "to": "Totem of Rage (Magmus, BRD)"
+      },
+      {
+       "slot": "Totem",
+       "kind": "alt-remove",
+       "from": "Totem of the Maelstrom (Sold by Pix Xizzix)"
+      }
+     ]
+    },
+    {
+     "id": "frost-mage",
+     "label": "Frost",
+     "cls": "Mage",
+     "changes": [
+      {
+       "slot": "Chest",
+       "kind": "enchant",
+       "from": "Enchant Chest - Superior Intellect",
+       "to": "Enchant Chest - Major Intellect"
+      },
+      {
+       "slot": "Hands",
+       "kind": "enchant",
+       "from": "Enchant Gloves - Arcane Power",
+       "to": "Enchant Gloves - Frost Power"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "enchant",
+       "from": "Enchant Weapon - Revelation",
+       "to": "Enchant 2H Weapon - Spellblasting"
+      }
+     ]
+    },
+    {
+     "id": "mm-hunter",
+     "label": "Marksmanship",
+     "cls": "Hunter",
+     "changes": [
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Star of Mystaria (Drop)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Amulet of the Darkmoon (1200 Tickets - Amulet of the Darkmoon; Gelvas Grimegate: 1200 tokens)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Dark Phantom Cape (Drop)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Shadow Prowler's Cloak (General Drakkisath, Blackrock Spire)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Infernal Trickster Leggings (Lord Vyletongue, Maraudon)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Legguards of the Chromatic Defier (Legplates of the Chromatic Defier, Western Plaguelands)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Counterattack Lodestone (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Flamebreak Talisman (Blackmaw Hold)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Counterattack Lodestone (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Flamebreak Talisman (Blackmaw Hold)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "bis",
+       "from": "Deep Jungle Rifle",
+       "fromId": 280020,
+       "to": "Bloodseeker",
+       "toId": 19107
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-add",
+       "to": "Deep Jungle Rifle (Thunderhoof, The Shaper's Terrace)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-add",
+       "to": "Hawkeye Bow of Agility (Drop)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-remove",
+       "from": "Bloodseeker (Quest, Alterac Valley)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-remove",
+       "from": "Dwarven Hand Cannon (Drop)"
+      }
+     ]
+    },
+    {
+     "id": "bm-hunter",
+     "label": "Beast Mastery",
+     "cls": "Hunter",
+     "changes": [
+      {
+       "slot": "Neck",
+       "kind": "bis",
+       "from": "Pendant of Celerity",
+       "fromId": 22340,
+       "to": "Mark of Fordring",
+       "toId": 15411
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Prismatic Pendant of Agility (Baron Rivendare, Stratholme)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Scout's Medallion (Kelm Hargunth, The Barrens, Warsong Outriders: Requires Honored, 7g 89s 47c)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Beads of Ogre Might (quest Falrin's Vendetta, Dire Maul)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Mark of Fordring (Quest In Dreams, W. Plaguelands)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Heliotrope Cloak (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Dark Phantom Cape (Drop)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-add",
+       "to": "Ogre Forged Hauberk (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-remove",
+       "from": "Atal'ai Breastplate of Agility (Zone Drop, The Temple of Atal'Hakkar)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Gordok's Gloves (Unfinished Gordok Business, Dire Maul; Unfinished Gordok Business, Dire Maul)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Voone's Vice Grips (Quest, Blackrock Spire)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Sash of the Grand Hunt (Emperor Dagran Thaurissan, Blackrock Depths)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-remove",
+       "from": "Highlander's Chain Girdle (Samuel Hawke, Arathi Highlands, The League of Arathor Honored: 8g 80s 66c)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Infernal Trickster Leggings (Lord Vyletongue, Maraudon)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Legguards of the Chromatic Defier (Legplates of the Chromatic Defier, Western Plaguelands)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Blademaster Leggings (The Beast, Blackrock Spire)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Defias Enforcer's Legguards (Blazeroar, Alcaz Prison)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Apprentice's Protective Treads (Gortek the Apprentice, Blackmaw Hold)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Timmy's Galoshes (Timmy the Cruel, Stratholme)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Mongoose Boots (Leatherworking crafted)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Windreaver Greaves (Kirtonos the Herald, Scholomance)"
+      },
+      {
+       "slot": "Two-Hand",
+       "kind": "alt-add",
+       "to": "Bear Poking Stick (Dala Fairmaw, Mount Hyjal, Barkskin Burrow: Requires Revered)"
+      },
+      {
+       "slot": "Two-Hand",
+       "kind": "alt-remove",
+       "from": "Barbarous Blade (King Gordok, DM North)"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-02",
    "specs": [
     {
