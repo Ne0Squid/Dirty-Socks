@@ -332,6 +332,24 @@ console.log("discord sign-up alerts");
   globalThis.fetch = baseFetch;
 }
 
+console.log("officer adds a player to the other raid");
+{
+  const add = (token, body) => fetchW(req("/api/signup/raid", { method: "POST", token, body }));
+  const slot = (token, body) => fetchW(req("/api/signup/slot", { method: "POST", token, body }));
+  const get = async (name) => (await (await fetchW(req("/api/signups", { token: O.token }))).json()).signups.find((s) => s.character === name);
+  await put(B.token, { ...good, character: "Scott Frost", raid: "hyjal", roles: ["DPS"] });
+  const X = { sub: "1002", character: "Scott Frost" };
+  ok((await add(A.token, { ...X, raid: "barrow" })).status === 403, "non-officer cannot add a raid to someone");
+  ok((await add(O.token, { ...X, raid: "both" })).status === 400, "only a real raid can be added");
+  ok((await add(O.token, { sub: "999", character: "Ghost", raid: "barrow" })).status === 404, "unknown sign-up -> 404");
+  const before = await get("Scott Frost");
+  ok((await add(O.token, { ...X, raid: "barrow" })).status === 200, "officer adds Scott Frost to Barrow");
+  const a = await get("Scott Frost");
+  ok(a.raid === "both" && a.statuses.barrow === "pending" && a.statuses.hyjal === before.statuses.hyjal, "now both raids; the new one waits, the old one keeps its answer", JSON.stringify(a));
+  ok((await add(O.token, { ...X, raid: "barrow" })).status === 200 && (await get("Scott Frost")).statuses.barrow === "pending", "adding twice changes nothing");
+  ok((await slot(O.token, { ...X, raid: "barrow", slot: "dps" })).status === 200, "and he can now be placed in Barrow");
+}
+
 console.log("news + web admins");
 {
   const posts = [], pending = [], ctx = { waitUntil: (p) => pending.push(p) };

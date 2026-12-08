@@ -657,6 +657,20 @@ async function handleApi(req, url, env, who, ctx) {
     return json({ ok: true });
   }
 
+  // Officer adds a player who signed up for one raid to the other one too (they become "both"; the new raid waits as pending until a slot is chosen).
+  if (path === "/api/signup/raid" && method === "POST") {
+    if (!officer) return json({ error: "Officers only." }, 403);
+    let b; try { b = await req.json(); } catch { return json({ error: "bad request" }, 400); }
+    if (b.raid !== "barrow" && b.raid !== "hyjal") return json({ error: "Choose a raid." }, 400);
+    const k = `signup:${String(b.sub)}:${key(clean(b.character, 80))}`, s = await store.get(k);
+    if (!s) return json({ error: "Sign-up not found." }, 404);
+    if (raidsOf(s.raid).includes(b.raid)) return json({ ok: true });
+    const cur = statusesOf(s), slots = slotsOf(s); cur[b.raid] = "pending";
+    const { status: _legacy, ...rest } = s;
+    await store.put(k, { ...rest, raid: "both", statuses: cur, slots, updated: Date.now() });
+    return json({ ok: true });
+  }
+
   // Officer puts an approved player into a roster slot ("" clears it). Choosing a slot also approves that raid.
   if (path === "/api/signup/slot" && method === "POST") {
     if (!officer) return json({ error: "Officers only." }, 403);

@@ -198,7 +198,8 @@ const real={
   put:b=>call("/api/signup",{method:"PUT",body:JSON.stringify(b)}),
   del:(c,sub,raid)=>call("/api/signup?character="+encodeURIComponent(c)+(sub?"&sub="+encodeURIComponent(sub):"")+(raid?"&raid="+encodeURIComponent(raid):""),{method:"DELETE"}),
   status:b=>call("/api/signup/status",{method:"POST",body:JSON.stringify(b)}),
-  slot:b=>call("/api/signup/slot",{method:"POST",body:JSON.stringify(b)})
+  slot:b=>call("/api/signup/slot",{method:"POST",body:JSON.stringify(b)}),
+  addraid:b=>call("/api/signup/raid",{method:"POST",body:JSON.stringify(b)})
 };
 let demoRows=null;
 function demoSeed(){
@@ -226,6 +227,7 @@ const demo={
     demoRows=demoRows.filter(x=>x!==r);return{ok:true};
   },
   async status(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(r)for(const x of(b.raid?[b.raid]:raidList(r.raid))){r.statuses[x]=b.status;if(b.status!=="approved")delete r.slots[x]}return{ok:true}},
+  async addraid(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(r&&r.raid!==b.raid&&r.raid!=="both"){r.statuses[b.raid]="pending";r.raid="both"}return{ok:true}},
   async slot(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(!r)return{ok:true};
     if(b.slot){r.statuses[b.raid]="approved";r.slots[b.raid]=b.slot}else delete r.slots[b.raid];return{ok:true}}
 };
@@ -299,12 +301,19 @@ function slotPicker(s,raid){
       const b=bucket(v),n=used[b]||0,cap=lay[b]||0,full=n>=cap&&cur!==v,shown=n+(cur&&bucket(cur)===b?1:0);
       return`<option value="${v}"${cur===v?" selected":""}${full?" disabled":""}>${esc(SLOT_LABEL[v])} (${shown}/${cap})</option>`}).join("")+`</select>`;
 }
+// Officers: bring in someone who only signed up for the other raid.
+function addFromOther(raid){
+  if(!S.me.officer)return"";
+  const others=S.signups.filter(s=>s.raid!=="both"&&s.raid!==raid);
+  if(!others.length)return"";
+  return`<div class="addraid" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select class="slotsel" data-addsel="${raid}" aria-label="Add a player to ${esc(SHORT[raid])}"><option value="">Add a player from ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}…</option>${others.map(s=>`<option value="${esc(s.sub)}|${esc(s.character)}">${esc(s.character)}</option>`).join("")}</select><button class="mini" data-addraid="${raid}" type="button">Add to ${esc(SHORT[raid])}</button></div>`;
+}
 function lineup(){
   const col=raid=>{
     const rows=S.signups.filter(s=>s.raid===raid||s.raid==="both"),cap=S.caps[raid];
     const ok=rows.filter(s=>stOf(s,raid)==="approved").length,wait=rows.filter(s=>stOf(s,raid)==="pending").length,need=rows.filter(s=>stOf(s,raid)==="approved"&&!slotOf(s,raid)).length;
     return`<div class="card"><h3>${esc(RAIDS[raid])}</h3><span class="muted">${ok} of ${cap} confirmed${wait?" · "+wait+" waiting":""}${S.me.officer&&need?" · "+need+" need a slot":""}</span>
-      ${rows.length?`<ul class="lu">`+rows.filter(s=>stOf(s,raid)!=="declined"||S.me.officer).map(s=>`<li><span class="nm">${charLink(s.character)}</span>${s.roles.map(roleChip).join("")}<span class="st ${stOf(s,raid)}">${stOf(s,raid)}</span>${slotOf(s,raid)&&!S.me.officer?`<span class="chip ok">${esc(SLOT_LABEL[slotOf(s,raid)])}</span>`:""}${s.raid==="both"?`<span class="muted" title="This player signed up for both raids. Each raid is approved on its own.">+ ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}</span>`:""}${s.verified?"":'<span class="chip warn" title="Claimed from the roster, not confirmed by Battle.net">unverified</span>'}${S.me.officer?`<span class="sp">${slotPicker(s,raid)}<button class="mini" data-set="approved" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Approve</button><button class="mini" data-set="declined" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Decline</button><button class="mini" data-del="${esc(s.character)}" data-sub="${esc(s.sub)}" data-raid="${raid}" type="button"${s.raid==="both"?` title="Takes them out of ${esc(SHORT[raid])} only. They stay signed up for ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}."`:""}>Remove</button></span>`:""}</li>`).join("")+`</ul>`:`<p class="muted" style="margin:10px 0 0">Nobody yet. Be the first!</p>`}</div>`;
+      ${rows.length?`<ul class="lu">`+rows.filter(s=>stOf(s,raid)!=="declined"||S.me.officer).map(s=>`<li><span class="nm">${charLink(s.character)}</span>${s.roles.map(roleChip).join("")}<span class="st ${stOf(s,raid)}">${stOf(s,raid)}</span>${slotOf(s,raid)&&!S.me.officer?`<span class="chip ok">${esc(SLOT_LABEL[slotOf(s,raid)])}</span>`:""}${s.raid==="both"?`<span class="muted" title="This player signed up for both raids. Each raid is approved on its own.">+ ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}</span>`:""}${s.verified?"":'<span class="chip warn" title="Claimed from the roster, not confirmed by Battle.net">unverified</span>'}${S.me.officer?`<span class="sp">${slotPicker(s,raid)}<button class="mini" data-set="approved" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Approve</button><button class="mini" data-set="declined" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Decline</button><button class="mini" data-del="${esc(s.character)}" data-sub="${esc(s.sub)}" data-raid="${raid}" type="button"${s.raid==="both"?` title="Takes them out of ${esc(SHORT[raid])} only. They stay signed up for ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}."`:""}>Remove</button></span>`:""}</li>`).join("")+`</ul>`:`<p class="muted" style="margin:10px 0 0">Nobody yet. Be the first!</p>`}${addFromOther(raid)}</div>`;
   };
   return`<h3 class="sec">Raid line-up</h3><div class="lineup">${col("barrow")}${col("hyjal")}</div>`;
 }
@@ -373,6 +382,10 @@ view.addEventListener("click",async e=>{
       await api.del(t.dataset.del,t.dataset.sub&&t.dataset.sub!==S.me.sub?t.dataset.sub:undefined,t.dataset.raid||undefined);await refresh();
       if(S.pick&&key(S.pick)===key(t.dataset.del)){pickChar(S.pick)}
       S.msg="";render();return
+    }
+    if(t.dataset.addraid){
+      const sel=view.querySelector(`select[data-addsel="${t.dataset.addraid}"]`),v=sel&&sel.value;if(!v)return;
+      const i=v.indexOf("|");await api.addraid({sub:v.slice(0,i),character:v.slice(i+1),raid:t.dataset.addraid});await refresh();render();return
     }
     if(t.dataset.set){await api.status({sub:t.dataset.sub,character:t.dataset.c,raid:t.dataset.raid,status:t.dataset.set});await refresh();render()}
   }catch(err){if(err.message!=="auth"){S.notice=err.message}render()}
