@@ -1,6 +1,585 @@
 {
  "weeks": [
   {
+   "date": "2026-12-08",
+   "specs": [
+    {
+     "id": "balance-druid",
+     "label": "Balance",
+     "cls": "Druid",
+     "changes": [
+      {
+       "slot": "Main Hand",
+       "kind": "bis",
+       "from": "Mindfang",
+       "fromId": 20214,
+       "to": "Sageclaw (Horde: Mindfang)",
+       "toId": 20070
+      }
+     ]
+    },
+    {
+     "id": "holy-priest",
+     "label": "Holy",
+     "cls": "Priest",
+     "changes": [
+      {
+       "slot": "Head",
+       "kind": "enchant",
+       "from": "Arcanum of Focus",
+       "to": "Lesser Arcanum of Voracity"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Mantle of Lost Hope (Lord Roccor, Blackrock Depths)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Devout Mantle (Solakar Flamewreath, Blackrock Spire)"
+      },
+      {
+       "slot": "Back",
+       "kind": "enchant",
+       "from": null,
+       "to": "Enchant Cloak - Greater Resistance"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Soulwoven Drape (Vectus, Scholomance)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Cloak of the Cosmos (Immol'thar, Dire Maul)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Heliotrope Cloak (Illyanna Ravenoak, Dire Maul)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Archivist Cape (Kirtonos the Herald, Stratholme)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-add",
+       "to": "Embrace of the Wind Serpent (Shade of Hakkar, The Temple of Atal'Hakkar)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-remove",
+       "from": "Devout Robe (General Drakkisath, Blackrock Spire)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-add",
+       "to": "Wyrmthalak's Shackles (Warlord's Command / Maxwell's Mission, Blackrock Spire)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-remove",
+       "from": "Ironweave Bracers (General Drakkisath's Command / General Drakkisath's Demise)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "enchant",
+       "from": "Enchant Gloves - Healing Power",
+       "to": "Enchant Gloves - Minor Haste"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Mooncloth Gloves (Pattern: Mooncloth Gloves Tailoring)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Devout Gloves (Archivist Galford, Stratholme)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Virtuous Belt (T0.5 Questline 25g)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "enchant",
+       "from": "Mystic Rugged Armor Kit",
+       "to": "Enchant Boots - Speed"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Boots of the Full Moon (Captain Kromcrush, Dire Maul)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Mooncloth Boots (Crafted Tailoring)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Ring of Nature's Cycles (Work Well Done)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Murmuring Ring (World Drop)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Ring of Nature's Cycles (Work Well Done)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Murmuring Ring (World Drop)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Masterwork Crimson Hammer (Crimson Hammersmith, Stratholme)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Lorespinner (Lethtendris's Web, Dire Maul)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Lei of the Lifegiver (Exalted with Stormpike Guard or Frostwolf Clan, Alterac Valley)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Thaurissan's Royal Scepter (Emperor Dagran Thaurissan, Blackrock Depths)"
+      },
+      {
+       "slot": "Wand",
+       "kind": "alt-add",
+       "to": "Oblivion's Touch (Death Knight Darkreaver, Scholomance)"
+      },
+      {
+       "slot": "Wand",
+       "kind": "alt-add",
+       "to": "Brilliant Wand (Formula: Brilliant Wand Enchanting)"
+      },
+      {
+       "slot": "Wand",
+       "kind": "alt-remove",
+       "from": "Noxious Shooter (Crafted Enchanting)"
+      },
+      {
+       "slot": "Wand",
+       "kind": "alt-remove",
+       "from": "Lethtendris's Wand (Kirtonos the Herald, Scholomance)"
+      }
+     ]
+    },
+    {
+     "id": "survival-hunter",
+     "label": "Survival",
+     "cls": "Hunter",
+     "changes": [
+      {
+       "slot": "Head",
+       "kind": "alt-add",
+       "to": "Crown of Tyranny (Zone Drop, Stratholme)"
+      },
+      {
+       "slot": "Head",
+       "kind": "alt-remove",
+       "from": "Dinofrill Casque (Thunderhoof, The Shaper's Terrace)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Beads of Ogre Might (Falrin's Vendetta, Dire Maul)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Pendant of Celerity (Lord Valthalak, Blackrock Spire)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Prismatic Pendant of Agility (Baron Rivendare, Stratholme)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Scout's Medallion (Kelm Hargunth, The Barrens, Warsong Outriders: Requires Honored, 7g 50s)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Death's Clutch (Ras Frostwhisper, Scholomance)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Bone Golem Shoulders (Rattlegore, Scholomance)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Howler's Furs (Pix Xizzix, Stranglethorn Vale: 75 tokens)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Shadow Prowler's Cloak (General Drakkisath, Blackrock Spire)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-add",
+       "to": "Furbolg Rib Protector (Sabella No-Eyes)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-remove",
+       "from": "Shadowcraft Tunic (General Drakkisath, Blackrock Spire; Black Market)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-add",
+       "to": "Slashclaw Bracers (Halycon, Blackrock Spire)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-remove",
+       "from": "Satyrhide Armbands (Lethtendris's Web Alliance, Dire Maul; Lethtendris's Web Horde, Dire Maul)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "bis",
+       "from": "Raider Gloves",
+       "fromId": 272099,
+       "to": "Devilsaur Gauntlets",
+       "toId": 15063
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Voone's Vice Grips (Quest, Blackrock Spire)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Stormshroud Gloves (Leatherworking crafted)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-add",
+       "to": "Gauntlets of Accuracy (Illyanna Ravenoak, Dire Maul)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Theramore Gloves (Bryanna Embreeze, The Barrens, Theramore Expeditionary Force: Requires Exalted, 11g 16s 34c)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Gordok's Gloves (Unfinished Gordok Business, Dire Maul; Unfinished Gordok Business, Dire Maul)"
+      },
+      {
+       "slot": "Hands",
+       "kind": "alt-remove",
+       "from": "Gauntlets of Deftness (Baron Rivendare, Stratholme)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "bis",
+       "from": "Plaguehound Leggings",
+       "fromId": 18736,
+       "to": "Devilsaur Leggings",
+       "toId": 15062
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Plaguehound Leggings (Stratholme trash)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Blademaster Leggings (The Beast, Blackrock Spire)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-add",
+       "to": "Defias Enforcer's Legguards (Blazeroar, Alcaz Prison)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Legguards of the Chromatic Defier (Legplates of the Chromatic Defier, Western Plaguelands)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Beaststalker's Pants (Baron Rivendare, Stratholme; Black Market)"
+      },
+      {
+       "slot": "Legs",
+       "kind": "alt-remove",
+       "from": "Beastmaster's Pants (Anthion's Parting Words Alliance, Ironforge; Anthion's Parting Words Horde, Orgrimmar; Vendor: 50g)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "bis",
+       "from": "Windreaver Greaves",
+       "fromId": 13967,
+       "to": "Beastmaster's Boots",
+       "toId": 22061
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Windreaver Greaves (Kirtonos the Herald, Scholomance)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Bloodmail Boots (Zone Drop, Scholomance)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-add",
+       "to": "Apprentice's Protective Treads (Gortek the Apprentice, Blackmaw Hold)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Beastmaster's Boots (Quest)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Shadowcraft Boots (Rattlegore, Scholomance; Black Market)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "alt-remove",
+       "from": "Mongoose Boots (Leatherworking crafted)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Amalgam's Band (Kormok, Scholomance)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Cutthroat's Signet (Pix Xizzix, 75 TUR)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Channeler's Ring (Pix Xizzix, Stranglethorn Vale: 75 tokens)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Tarnished Elven Ring (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Eagle's Head Signet (Blackmaw Reclamation, Blackmaw Hold)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-remove",
+       "from": "Painweaver Band (General Drakkisath, UBRS)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "bis",
+       "from": "Cutthroat's Signet",
+       "fromId": 272408,
+       "to": "Painweaver Band",
+       "toId": 13098
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Amalgam's Band (Kormok, Scholomance)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Cutthroat's Signet (Pix Xizzix, 75 TUR)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Channeler's Ring (Pix Xizzix, Stranglethorn Vale: 75 tokens)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Tarnished Elven Ring (Zone Drop, Dire Maul)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Eagle's Head Signet (Blackmaw Reclamation, Blackmaw Hold)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-remove",
+       "from": "Painweaver Band (General Drakkisath, UBRS)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Blackhand's Breadth (UBRS quest For The Horde! / General Drakkisath's Demise)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Adaptive Combat Assistant (Pix Xizzix, Stranglethorn Vale: 125 tokens)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Rune of the Guard Captain (Job Opening: Guard Captain of Revantusk Village, The Hinterlands; Primal Torntusk, The Hinterlands: 5g 86s 19c)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Highborne Research Tablet (Your Final Reward, Azshara)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Behemoth Bones (Blackmaw Behemoth)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Flamebreak Talisman (Unbound Spirit, Blackmaw Hold)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "bis",
+       "from": "Blackhand's Breadth",
+       "fromId": 13965,
+       "to": "Highborne Research Tablet",
+       "toId": 260205
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Blackhand's Breadth (UBRS quest For The Horde! / General Drakkisath's Demise)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Adaptive Combat Assistant (Pix Xizzix, Stranglethorn Vale: 125 tokens)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Rune of the Guard Captain (Job Opening: Guard Captain of Revantusk Village, The Hinterlands; Primal Torntusk, The Hinterlands: 5g 86s 19c)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Highborne Research Tablet (Your Final Reward, Azshara)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Behemoth Bones (Blackmaw Behemoth)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Flamebreak Talisman (Unbound Spirit, Blackmaw Hold)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "bis",
+       "from": "The Blackrock Slicer",
+       "fromId": 13285,
+       "to": "Teebu's Blazing Longsword",
+       "toId": 1728
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Sword of Zeal (Drop)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Dal'Rend's Sacred Charge (Warchief Rend Blackhand, Blackrock Spire)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-add",
+       "to": "Krol Blade (Drop)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-remove",
+       "from": "Arcanite Reaper (Blacksmithing crafted)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-remove",
+       "from": "Demonshear (Zone Drop, Stratholme)"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "alt-remove",
+       "from": "Dreadforge Retaliator (Emperor Dagran Thaurissan, Blackrock Depths)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "bis",
+       "from": "Bloodseeker",
+       "fromId": 19107,
+       "to": "Satyr's Bow",
+       "toId": 18323
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-add",
+       "to": "Blackcrow (Shadow Hunter Vosh'gajin, Blackrock Spire)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-add",
+       "to": "Ancient Bone Bow (Zone Drop, Scholomance)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-remove",
+       "from": "Heartseeking Crossbow (Drop)"
+      },
+      {
+       "slot": "Ranged",
+       "kind": "alt-remove",
+       "from": "Carapace Spine Crossbow (Nerub'enkan, Stratholme)"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "specs": [
     {
