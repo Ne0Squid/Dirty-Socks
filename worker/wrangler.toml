@@ -22,3 +22,7 @@ class_name = "Store"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Store"]
+
+# Every 15 minutes: send new Blizzard patch notes to Discord (needs the DISCORD_PATCH_WEBHOOK_URL secret; without it the run does nothing).
+[triggers]
+crons = ["*/15 * * * *"]

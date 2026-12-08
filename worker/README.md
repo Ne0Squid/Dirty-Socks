@@ -118,6 +118,14 @@ BattleTag, Blizzard account id, the character list Battle.net shares (kept 7 day
 Their BiS checklist ticks are stored too (private to them, see above).
 No passwords, no Battle.net tokens are stored: the Battle.net access token is used once during login and then discarded.
 
+## Patch notes in Discord
+With the secret `DISCORD_PATCH_WEBHOOK_URL` (a Discord webhook for the channel; add it as a Secret in the Cloudflare dashboard under the Worker's Settings -> Variables and Secrets, or as a GitHub secret of the same name), the cron trigger in `wrangler.toml` runs
+every 15 minutes and sends every new Blizzard hotfix / patch notes / known issues post (the same posts the Patch Notes page shows) to that channel.
+- Each post: an `@here` ping, the title, the summary line, links to Blizzard's post and the Patch Notes page, and the **full text** as Discord Markdown. Long notes continue in follow-up messages (at most 6, then a link).
+- The very first run sends only the newest post (so you can see it) and treats everything older as already sent. After that each post goes out once: it waits until it is 5 minutes old (Blizzard often fixes typos straight away), edits are not sent again, and a post older than 3 days is never sent.
+- If Discord or Blizzard's forum fails, nothing is marked as sent and the next run tries again. Without the secret the run does nothing.
+- The code is `patchFeedRun` in `src/index.js` (it reuses `scripts/blue-posts.mjs`, so a change to that file redeploys the Worker too); tests are in `worker/test.mjs`.
+
 ## Characters: verified or claimed
 At login the worker asks Battle.net for the player's characters (`/profile/user/wow`, namespace `profile-forever-us`).
 - If Battle.net answers, only characters on that account can be signed up (marked verified).

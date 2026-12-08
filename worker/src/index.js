@@ -3,7 +3,9 @@
 //   site -> /auth/login -> Battle.net -> /auth/callback -> site#session=<signed token>
 //   site then calls /api/* with "Authorization: Bearer <token>".
 // Secrets: BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET, SESSION_SECRET, and optionally DISCORD_WEBHOOK_URL (sign-up alerts),
-// DISCORD_NEWS_WEBHOOK_URL (new news posts) and WEB_ADMIN_SUBS (who may post news; kept secret so the group stays hidden). Settings live in wrangler.toml.
+// DISCORD_NEWS_WEBHOOK_URL (new news posts), DISCORD_PATCH_WEBHOOK_URL (Blizzard's hotfix / patch notes, sent every 15 minutes by the cron trigger)
+// and WEB_ADMIN_SUBS (who may post news; kept secret so the group stays hidden). Settings live in wrangler.toml.
+import { entryOf, safeHtml, decode, plain as postPlain } from "../../scripts/blue-posts.mjs";
 
 const RAIDS = { barrow: 10, hyjal: 20, both: 0 };
 const ROLES = ["Tank", "Healer", "DPS"];
@@ -415,6 +417,110 @@ async function publicBluePost(env, idText) {
   return json({ id, cooked: rec.cooked, updated_at: rec.updated_at, fetched: new Date(rec.at).toISOString() }, 200, blueHdr(600));
 }
 
+// ---- Patch notes -> Discord ---------------------------------------------------------------------------
+// With a DISCORD_PATCH_WEBHOOK_URL secret, every 15 minutes (the cron trigger in wrangler.toml) the worker looks at the same Blizzard posts the
+// Patch Notes page shows, and sends each new one to that channel: an @here ping and the full text (long notes continue in follow-up messages).
+//   bluepush        { started, first }  set on the very first run. Everything already known then counts as sent, except the newest post, so
+//                   the channel gets the current notes once and not the whole archive.
+//   bluesent:<id>   a post that has been announced. Edits are not announced again.
+// A post is sent once it is 5 minutes old (Blizzard often fixes a typo right after posting) and only if it is under 3 days old (the very first
+// post excepted), so a restored archive can never flood the channel. If Discord or Blizzard fails, nothing is marked and the next run tries again.
+const PATCH_MIN_AGE_MS = 5 * 60e3, PATCH_RECENT_MS = 3 * 864e5, PATCH_MAX_POSTS = 4, PATCH_MAX_MSGS = 6, PATCH_CHUNK = 3900;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Blizzard's post HTML -> Discord Markdown. Only formatting survives (safeHtml drops everything else); links keep only https addresses.
+function discordMd(cooked) {
+  let depth = 0;
+  let t = safeHtml(cooked)
+    .replace(/<a href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, u, label) => { const x = label.replace(/<[^>]*>/g, "").trim(); return x ? `[${x}](${u})` : u; })
+    .replace(/<\/?a>/gi, "")
+    .replace(/<(\/?)([a-z][a-z0-9]*)>/gi, (m, close, tag) => {
+      tag = tag.toLowerCase();
+      if (tag === "ul" || tag === "ol") { depth = Math.max(0, depth + (close ? -1 : 1)); return close && depth === 0 ? "\n\n" : ""; }
+      if (tag === "li") return close ? "" : "\n" + "  ".repeat(Math.max(0, depth - 1)) + "- ";
+      if (tag === "p" || tag === "blockquote") return close ? "\n\n" : "";
+      if (/^h[1-6]$/.test(tag)) return close ? "**\n\n" : "\n**";
+      if (tag === "strong" || tag === "b") return "**";
+      if (tag === "em" || tag === "i") return "*";
+      if (tag === "code") return "`";
+      if (tag === "br" || tag === "hr") return "\n";
+      return "";
+    });
+  return decode(t).replace(/[ \t]+\n/g, "\n").replace(/^(\s*- )\s*\n+/gm, "$1").replace(/\n{3,}/g, "\n\n").trim();
+}
+// Splits at line ends so no message is longer than Discord allows.
+function chunkText(text, n = PATCH_CHUNK) {
+  const out = [];
+  while (text.length > n) {
+    let cut = text.lastIndexOf("\n", n); if (cut < n / 2) cut = text.lastIndexOf(" ", n); if (cut < n / 2) cut = n;
+    out.push(text.slice(0, cut).trimEnd()); text = text.slice(cut).trimStart();
+  }
+  if (text) out.push(text);
+  return out;
+}
+async function hookSend(hook, payload) {
+  for (let i = 0; i < 3; i++) {
+    let r; try { r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } catch { return false; }
+    if (r.ok) return true;
+    if (r.status !== 429) return false;
+    const j = await r.json().catch(() => ({})); await sleep(Math.min(Math.max(Number(j.retry_after) || 1, 0.2), 5) * 1000);
+  }
+  return false;
+}
+// The messages for one post. Only the first carries the @here, and nothing in Blizzard's text can ping anyone (only "everyone" pings are allowed, and only our own @here is a ping).
+function patchMessages(env, entry, text) {
+  const site = String(env.SITE_ORIGIN || "").replace(/\/+$/, "");
+  const links = [`[Blizzard's post](${entry.link})`, site && `[Patch Notes page](${site}/patch-notes)`].filter(Boolean).join(" · ");
+  const parts = chunkText(`${entry.summary}\n\n${links}${text ? "\n\n" + text : ""}`);
+  let more = false;
+  if (parts.length > PATCH_MAX_MSGS) { parts.length = PATCH_MAX_MSGS; more = true; }
+  if (more) parts[parts.length - 1] = parts[parts.length - 1].slice(0, PATCH_CHUNK - 80).trimEnd() + `\n\n…the rest is on [Blizzard's post](${entry.link})`;
+  const title = String(entry.title).replace(/[@*_`~|<>\\[\]()]/g, "").slice(0, 200);   // a title can never smuggle a mention or Markdown into the @here line
+  return parts.map((d, i) => {
+    const embed = { description: d, color: 0xd9534f };
+    if (i === 0) { Object.assign(embed, { title, url: entry.link, timestamp: entry.posted || undefined }); }
+    else embed.footer = { text: `${title} · part ${i + 1} of ${parts.length}` };
+    return { username: "Blizzard Patch Notes", allowed_mentions: { parse: ["everyone"] }, ...(i === 0 ? { content: `@here New WoW: Forever notes from Blizzard: **${title}**` } : {}), embeds: [embed] };
+  });
+}
+
+async function patchFeedRun(env) {
+  const hook = env.DISCORD_PATCH_WEBHOOK_URL;
+  if (!hook || !WEBHOOK_RE.test(hook)) return { skipped: "no webhook" };
+  const store = db(env), now = Date.now();
+  const saved = new Map((await store.list("blue:")).map((i) => [i.value.id, i.value]));
+  const l = await blueList(); if (l.fail) return { skipped: "blizzard" };
+  await blueSave(store, saved, l.posts);   // the same archive the Patch Notes page reads
+  const byNew = [...saved.values()].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  let meta = await store.get("bluepush");
+  if (!meta) {   // first run: everything already known counts as sent, except the newest post, which the channel gets now
+    const first = byNew[0] ? byNew[0].id : null;
+    for (const m of byNew) if (m.id !== first) await store.put(`bluesent:${m.id}`, { at: now, baseline: true });
+    meta = { started: new Date(now).toISOString(), first }; await store.put("bluepush", meta);
+  }
+  const todo = [];
+  for (const m of byNew) {
+    const age = now - Date.parse(m.created_at);
+    if (!(age >= PATCH_MIN_AGE_MS) || (m.id !== meta.first && age > PATCH_RECENT_MS)) continue;
+    if (await store.get(`bluesent:${m.id}`)) continue;
+    todo.push(m);
+  }
+  let sent = 0;
+  for (const m of todo.reverse().slice(0, PATCH_MAX_POSTS)) {   // oldest first, so the channel reads in order
+    const age = now - Date.parse(m.created_at), g = await blueGet(`${BLUE_POST}${m.id}.json`, 60);
+    if (g.fail && age < 2 * 3600e3) continue;   // the text isn't available yet: try again next time (after 2 hours it goes out with its short excerpt)
+    const cooked = g.fail ? "" : String(g.data?.cooked ?? "").slice(0, 80000);
+    if (!g.fail) { await store.put(`body:${m.id}`, { cooked, updated_at: g.data?.updated_at || null, at: Date.now() }); if (!m.body) await store.put(`blue:${m.id}`, { ...m, body: true }); }
+    const entry = entryOf({ ...m, cooked }), text = cooked ? discordMd(cooked) : postPlain(m.excerpt);
+    const msgs = patchMessages(env, entry, text);
+    if (!(await hookSend(hook, msgs[0]))) return { sent, failed: m.id };   // Discord is refusing: nothing is marked, the next run tries again
+    for (let i = 1; i < msgs.length; i++) { await sleep(900); await hookSend(hook, msgs[i]); }   // a lost follow-up part is not worth a second @here
+    await store.put(`bluesent:${m.id}`, { at: Date.now() }); sent++;
+    await sleep(900);
+  }
+  return { sent };
+}
+
 // ---- BiS checklist: the gear a player has ticked off on the Pre-Raid BiS page. Private: only the owner can read or change it. ----
 // Stored per account as { specs: { "resto-druid": ["i:Head", "e:Head", "a:Head:Bad Hat", ...] } }. The worker does not need to know the lists (they live on the site),
 // it only keeps short, cleaned text keys and caps how many of them there can be.
@@ -653,4 +759,7 @@ export default {
     for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
     return out;
   },
+  // Cloudflare's cron trigger (wrangler.toml): look for new Blizzard patch notes and send them to Discord.
+  async scheduled(event, env, ctx) { ctx.waitUntil(patchFeedRun(env).catch(() => {})); },
+  patchFeedRun,   // exported on the default object so tests can run it directly
 };

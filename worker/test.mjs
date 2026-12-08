@@ -645,6 +645,84 @@ console.log("blizzard blue posts");
   Date.now = realNow;
   globalThis.fetch = baseFetch;
 }
+
+console.log("patch notes -> discord");
+{
+  const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../tests/fixtures/blue-posts-sample.json", import.meta.url), "utf8")).posts;
+  const HOOK = "https://discord.com/api/webhooks/123456789012345678/abc-DEF_ghi123";
+  const baseFetch = globalThis.fetch, realSleep = globalThis.setTimeout;
+  let forum = [], sent = [], discord = "ok", bodies = {}, blizzard = "ok";
+  globalThis.fetch = async (input, init = {}) => {
+    const u = new URL(typeof input === "string" ? input : input.url ?? String(input));
+    if (u.hostname === "discord.com") {
+      if (discord === "down") return new Response("no", { status: 500 });
+      if (discord === "429" && !sent.__tried) { sent.__tried = true; return new Response(JSON.stringify({ retry_after: 0.2 }), { status: 429 }); }
+      sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 });
+    }
+    if (u.hostname !== "us.forums.blizzard.com") return baseFetch(input, init);
+    if (blizzard === "down") throw new Error("network");
+    if (u.pathname.startsWith("/en/wow/posts/")) { const id = u.pathname.match(/(\d+)\.json/)[1]; return new Response(JSON.stringify({ id: +id, cooked: bodies[id] ?? "<p>Full text</p>", updated_at: "2026-12-08T00:00:00Z" }), { status: 200 }); }
+    return new Response(JSON.stringify({ posts: forum }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  const mk = (extra = {}) => makeEnv({ DISCORD_PATCH_WEBHOOK_URL: HOOK, ...extra });
+  const mkPost = (id, minsAgo, title = "SAMPLE WoW: Forever Hotfixes - December 8, 2026") => ({ id, username: "SampleBlue", created_at: new Date(Date.now() - minsAgo * 60e3).toISOString(), post_number: 2, topic_id: 9100001, topic_slug: "sample-hotfixes", topic_title: title, category_id: 352, excerpt: "Excerpt", cooked: "x" });
+  forum = sample.map((p) => ({ ...p })); for (const p of sample) bodies[p.id] = p.cooked;
+
+  // no secret / a webhook that isn't Discord's: nothing happens (and Blizzard isn't even asked)
+  { const e = makeEnv({}); const r = await worker.patchFeedRun(e); ok(r.skipped && sent.length === 0, "no webhook secret: the run does nothing"); }
+  { const e = makeEnv({ DISCORD_PATCH_WEBHOOK_URL: "https://evil.example/api/webhooks/1/x" }); await worker.patchFeedRun(e); ok(sent.length === 0, "a webhook that is not Discord's is ignored"); }
+
+  // first run: only the newest post goes out, with an @here and the full text
+  const e1 = mk();
+  await worker.patchFeedRun(e1);
+  ok(sent.length === 1, "first run sends the newest post once, not the archive", String(sent.length));
+  const m0 = sent[0];
+  ok(m0 && m0.content.startsWith("@here ") && m0.content.includes("Hotfix, December 1, 2026"), "the message pings @here and names the notes", m0 && m0.content);
+  ok(m0 && JSON.stringify(m0.allowed_mentions) === JSON.stringify({ parse: ["everyone"] }), "only an @here/@everyone ping is allowed, never a user or role mention");
+  ok(m0 && m0.embeds[0].title === "Hotfix, December 1, 2026" && m0.embeds[0].url.startsWith("https://us.forums.blizzard.com/en/wow/t/"), "embed has the title and links to Blizzard's post");
+  ok(m0 && m0.embeds[0].description.includes("posted at") && m0.embeds[0].description.includes("Patch Notes page") && m0.embeds[0].description.includes("Sample change"), "embed has the summary line, the site link and the full text", m0 && m0.embeds[0].description.slice(0, 200));
+  // the other posts are known but never sent
+  sent.length = 0; await worker.patchFeedRun(e1); ok(sent.length === 0, "a second run with nothing new sends nothing");
+
+  // a new post: not before it is 5 minutes old, then once
+  forum = [mkPost(91000001, 2), ...forum]; bodies[91000001] = "<p><strong>December 8, 2026</strong></p><p><strong>Classes</strong></p><ul><li><strong>Druid</strong><ul><li>Moonfire <a href=\"https://example.com/x\">link</a> now &amp; then deals more damage.</li></ul></li></ul>";
+  await worker.patchFeedRun(e1); ok(sent.length === 0, "a post younger than 5 minutes waits");
+  const realNow = Date.now; Date.now = () => realNow() + 10 * 60e3; await worker.patchFeedRun(e1); Date.now = realNow;   // ten minutes later
+  ok(sent.length === 1 && sent[0].content.startsWith("@here "), "a new post is announced once it is 5+ minutes old");
+  ok(sent[0].embeds[0].description.includes("- **Druid**\n  - Moonfire [link](https://example.com/x) now & then deals more damage."), "HTML becomes Discord Markdown (bold, nested bullets, links, entities)", sent[0].embeds[0].description);
+  sent.length = 0; await worker.patchFeedRun(e1); ok(sent.length === 0, "...and is never sent twice");
+  bodies[91000001] = "<p>Edited</p>"; await worker.patchFeedRun(e1); ok(sent.length === 0, "an edited post is not announced again");
+
+  // old new posts are not announced; a mention in a title can't ping
+  forum = [mkPost(91000002, 60 * 24 * 5), mkPost(91000003, 30, "Hotfixes @everyone *bold* <@123> - December 8, 2026"), ...forum];
+  sent.length = 0; await worker.patchFeedRun(e1);
+  ok(sent.length === 1 && !sent[0].content.slice(5).includes("@") && !/[*<>]/.test(sent[0].content.replace(/\*\*/g, "").replace("@here", "")), "a post older than 3 days is skipped; a title cannot add pings or Markdown", sent[0] && sent[0].content);
+
+  // long notes are split into messages, only the first pings; absurdly long ones stop with a link
+  const bullets = (n) => "<ul>" + Array.from({ length: n }, (_, i) => `<li>Change number ${i} with a reasonably long sentence about what was fixed in the game today.</li>`).join("") + "</ul>";
+  forum = [mkPost(91000004, 30), ...forum]; bodies[91000004] = "<p><strong>Classes</strong></p>" + bullets(400);
+  sent.length = 0; await worker.patchFeedRun(e1);
+  ok(sent.length > 1 && sent.length <= 6 && sent[0].content.startsWith("@here") && sent.slice(1).every((m) => !m.content && m.embeds[0].description.length <= 4096), "long notes continue in follow-up messages (max 6), each under Discord's limit, only the first pings", String(sent.length));
+  ok(sent.length === 6 && sent[5].embeds[0].description.includes("the rest is on"), "notes longer than that end with a link to the rest");
+
+  // Discord refusing: nothing is marked, the next run sends it. A 429 is waited out.
+  forum = [mkPost(91000005, 30), ...forum]; discord = "down"; sent.length = 0;
+  await worker.patchFeedRun(e1); ok(sent.length === 0, "Discord down: nothing sent");
+  discord = "ok"; await worker.patchFeedRun(e1); ok(sent.length === 1, "...and the next run sends it");
+  forum = [mkPost(91000006, 30), ...forum]; discord = "429"; sent.length = 0; delete sent.__tried;
+  await worker.patchFeedRun(e1); ok(sent.length === 1, "Discord's rate limit is waited out and the message still goes");
+  discord = "ok";
+
+  // Blizzard down: nothing happens, nothing breaks
+  blizzard = "down"; sent.length = 0; const r = await worker.patchFeedRun(e1); ok(r.skipped === "blizzard" && sent.length === 0, "Blizzard's forum down: the run is skipped quietly"); blizzard = "ok";
+
+  // a brand-new site with an empty archive: the newest post goes out, older ones do not
+  const e2 = mk(); sent.length = 0; forum = sample.map((p) => ({ ...p })); await worker.patchFeedRun(e2); ok(sent.length === 1, "fresh storage: still only the newest post");
+
+  // the cron entry point runs the same thing
+  const e3 = mk(); sent.length = 0; let waited; await worker.scheduled({}, e3, { waitUntil: (p) => { waited = p; } }); await waited; ok(sent.length === 1, "scheduled() runs the feed");
+  globalThis.fetch = baseFetch;
+}
 bz.restore();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

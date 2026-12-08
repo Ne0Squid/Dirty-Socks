@@ -5,7 +5,7 @@ name: Deploy login worker
 on:
   push:
     branches: [main]
-    paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
+    paths: ["worker/**", "scripts/blue-posts.mjs", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +19,7 @@ jobs:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}   # optional: sign-up alerts (worker/README.md)
       DISCORD_NEWS_WEBHOOK_URL: ${{ secrets.DISCORD_NEWS_WEBHOOK_URL }}   # optional: new news posts
+      DISCORD_PATCH_WEBHOOK_URL: ${{ secrets.DISCORD_PATCH_WEBHOOK_URL }}   # optional: Blizzard patch notes (a secret added in the Cloudflare dashboard is kept either way)
       WEB_ADMIN_SUBS: ${{ secrets.WEB_ADMIN_SUBS }}   # optional: who may post news (kept secret)
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +52,7 @@ jobs:
             echo SESSION_SECRET
             if [ -n "$DISCORD_WEBHOOK_URL" ]; then echo DISCORD_WEBHOOK_URL; fi
             if [ -n "$DISCORD_NEWS_WEBHOOK_URL" ]; then echo DISCORD_NEWS_WEBHOOK_URL; fi
+            if [ -n "$DISCORD_PATCH_WEBHOOK_URL" ]; then echo DISCORD_PATCH_WEBHOOK_URL; fi
             if [ -n "$WEB_ADMIN_SUBS" ]; then echo WEB_ADMIN_SUBS; fi
             echo EOF
           } >> "$GITHUB_OUTPUT"
@@ -69,6 +71,7 @@ jobs:
           SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_NEWS_WEBHOOK_URL: ${{ secrets.DISCORD_NEWS_WEBHOOK_URL }}
+          DISCORD_PATCH_WEBHOOK_URL: ${{ secrets.DISCORD_PATCH_WEBHOOK_URL }}
           WEB_ADMIN_SUBS: ${{ secrets.WEB_ADMIN_SUBS }}
 
       # Running the workflow by hand (Actions -> Deploy login worker -> Run workflow) also posts one test message.
