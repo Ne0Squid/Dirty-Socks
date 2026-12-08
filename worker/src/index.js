@@ -14,7 +14,7 @@ const STATUSES = ["pending", "approved", "declined"];
 // A "both" sign-up is two separate requests: each raid keeps its own status.
 const raidsOf = (raid) => (raid === "both" ? ["barrow", "hyjal"] : [raid]);
 const statusesOf = (s) => Object.fromEntries(raidsOf(s.raid).map((r) => [r, STATUSES.includes(s.statuses?.[r]) ? s.statuses[r] : (STATUSES.includes(s.status) ? s.status : "pending")]));
-// Roster slots per raid (keep in step with RAIDS in recruitment.html). Backups are one shared pool, tagged with the role they cover.
+// Roster slots per raid (keep in step with RAIDS in raid-roster.html). Backups are one shared pool, tagged with the role they cover.
 const LAYOUT = { barrow: { main: 1, off: 1, heal: 2, dps: 6, bak: 2 }, hyjal: { main: 1, off: 1, heal: 4, dps: 14, bak: 4 } };
 const SLOTS = ["main", "off", "heal", "dps", "bak-tank", "bak-heal", "bak-dps"];
 const bucket = (slot) => (slot.startsWith("bak") ? "bak" : slot);

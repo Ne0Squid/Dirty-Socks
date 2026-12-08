@@ -18,7 +18,7 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 | `tests/` | Tests for the news formatter, the news builder, the character data and the BiS refresher. |
 | `.github/workflows/` | The scheduled and push-triggered jobs. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `google*.html` | Domain, crawler and search-console files. They must stay in the root. |
-| `hotfixes.html`, `raid-roster.html` | Small redirect pages for old links. Keep them so old bookmarks still work. |
+| `hotfixes.html`, `recruitment.html` | Small redirect pages for old links. Keep them so old bookmarks still work. |
 
 ## Running the checks
 

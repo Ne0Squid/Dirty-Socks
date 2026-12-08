@@ -5,7 +5,7 @@
   var path=location.pathname,clean=path.replace(/\/index\.html$/,"/").replace(/\.html$/,"");
   if(clean!==path&&history.replaceState)history.replaceState(history.state,"",clean+location.search+location.hash);
   var page=clean.replace(/\/+$/,"")||"/";
-  var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Raid Roster","/recruitment"],["Hall of Fame","/hall-of-fame"]];
+  var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Raid Roster","/raid-roster"],["Hall of Fame","/hall-of-fame"]];
   var here=function(h){return h===page||(h!=="/"&&page.indexOf(h+"/")===0)};   // News also lights up on each post's own page (/news/<title>)
   var a=function(l){return '<a href="'+l[1]+'"'+(here(l[1])?' class="here" aria-current="page"':'')+'>'+l[0]+'</a>'};
   // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (last item in the bar, after Hall of Fame).

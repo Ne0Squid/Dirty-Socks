@@ -91,17 +91,17 @@ Same idea as the sign-up alerts, with its own channel: create a webhook in the c
 to the post's own page (`/news/<title>`); the cover photo (or else the post's first picture) is shown in the message. Edits and deletes are not sent. Nobody can be pinged (mentions are off), only http(s) links go across, nothing identifies the author,
 and one admin can send at most 10 messages an hour (posts are still saved). It is separate from `DISCORD_WEBHOOK_URL`, so the two can go to different channels.
 
-## Roster slots (the Raid Roster on Recruitment)
+## Roster slots (the Raid Roster page)
 In the Raid line-up on /signup, officers get a slot picker on every row: Main Tank, Off Tank, Healer, DPS, or a
 Backup tagged Tank / Healer / DPS (so a healer on the bench shows as "Backup · Healer"). Picking a slot also approves that raid,
 and a slot type that is full (for example 2 Healers in Barrow) cannot be picked. Declining a player, or the player editing
 their sign-up, frees the slot again.
 
-The Recruitment page reads the public, read-only feed `GET /api/roster` (names and slots only, no BattleTags or notes) and
+The Raid Roster page reads the public, read-only feed `GET /api/roster` (names and slots only, no BattleTags or notes) and
 drops each placed player into the first free row of that kind. Names pinned by hand in `data/raid-roster.json` still win, so clear that
 file's entries once you place everyone from the sign-up page, otherwise a pinned name and a placed name can clash.
 If the feed cannot be reached the page simply shows the pinned names. Slot counts live in `LAYOUT` in `src/index.js` and in
-`RAIDS` in `recruitment.html`; change both together if a raid size changes.
+`RAIDS` in `raid-roster.html`; change both together if a raid size changes.
 
 ## BiS checklist (private ticks on the Pre-Raid BiS page)
 When a player is logged in, every BiS item, enchant and alternative on /bis gets a tick box, with progress bars on top
