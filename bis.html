@@ -141,7 +141,7 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 </footer>
 
 <script src="js/auth-config.js"></script>
-<script src="js/tooltips.js"></script>
+<script src="js/tooltips.js?v=2"></script>
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch("data/bis-changes.json").then(r=>r.ok?r.json():null).then(j=>{const w=j&&j.weeks&&j.weeks[0];if(!w)return;const t=new Date(w.date+"T12:00:00");if(!isNaN(t))document.getElementById("updd").textContent="Latest: "+t.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})}).catch(()=>{});
