@@ -270,7 +270,7 @@ document.getElementById("view").addEventListener("click",e=>{
 document.getElementById("classes").addEventListener("click",e=>{const b=e.target.closest("[data-cls]");if(!b)return;const first=DATA.find(x=>x.cls===b.dataset.cls);pick(first.id)});
 document.getElementById("specs").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(DATA.some(x=>x.id===id))pick(id,true)});
-Promise.all([fetch("data/bis.json").then(r=>r.json()),fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([b,g])=>{
+Promise.all([fetch("data/bis.json",{cache:"no-cache"}).then(r=>r.json()),fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([b,g])=>{
   DATA=b.specs;GUILD=(g.roster||[]);
   const h=location.hash.slice(1),last=store.get("ds-bis-last");
   pick(DATA.some(x=>x.id===h)?h:DATA.some(x=>x.id===last)?last:"resto-druid",true);
