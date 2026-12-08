@@ -458,10 +458,12 @@ function chunkText(text, n = PATCH_CHUNK) {
   if (text) out.push(text);
   return out;
 }
+let hookWhy = "";   // what Discord last answered, for /api/patch-feed
 async function hookSend(hook, payload) {
   for (let i = 0; i < 3; i++) {
-    let r; try { r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } catch { return false; }
+    let r; try { r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } catch { hookWhy = "couldn't reach Discord"; return false; }
     if (r.ok) return true;
+    hookWhy = `Discord answered HTTP ${r.status}`;
     if (r.status !== 429) return false;
     const j = await r.json().catch(() => ({})); await sleep(Math.min(Math.max(Number(j.retry_after) || 1, 0.2), 5) * 1000);
   }
@@ -484,9 +486,17 @@ function patchMessages(env, entry, text) {
   });
 }
 
+// Remembers how the last run went, so /api/patch-feed can say why nothing arrived (it never shows the webhook itself).
 async function patchFeedRun(env) {
-  const hook = env.DISCORD_PATCH_WEBHOOK_URL;
-  if (!hook || !WEBHOOK_RE.test(hook)) return { skipped: "no webhook" };
+  let r; hookWhy = "";
+  try { r = await patchFeedRun0(env); } catch (e) { r = { error: String(e && e.message || e).slice(0, 200) }; }
+  try { await db(env).put("patchrun", { at: new Date().toISOString(), ...r }); } catch {}
+  return r;
+}
+async function patchFeedRun0(env) {
+  const hook = String(env.DISCORD_PATCH_WEBHOOK_URL || "").trim();
+  if (!hook) return { skipped: "no webhook secret" };
+  if (!WEBHOOK_RE.test(hook)) return { skipped: "the webhook URL doesn't look like a Discord webhook" };
   const store = db(env), now = Date.now();
   const saved = new Map((await store.list("blue:")).map((i) => [i.value.id, i.value]));
   const l = await blueList(); if (l.fail) return { skipped: "blizzard" };
@@ -513,7 +523,7 @@ async function patchFeedRun(env) {
     if (!g.fail) { await store.put(`body:${m.id}`, { cooked, updated_at: g.data?.updated_at || null, at: Date.now() }); if (!m.body) await store.put(`blue:${m.id}`, { ...m, body: true }); }
     const entry = entryOf({ ...m, cooked }), text = cooked ? discordMd(cooked) : postPlain(m.excerpt);
     const msgs = patchMessages(env, entry, text);
-    if (!(await hookSend(hook, msgs[0]))) return { sent, failed: m.id };   // Discord is refusing: nothing is marked, the next run tries again
+    if (!(await hookSend(hook, msgs[0]))) return { sent, failed: m.id, why: hookWhy };   // Discord is refusing: nothing is marked, the next run tries again
     for (let i = 1; i < msgs.length; i++) { await sleep(900); await hookSend(hook, msgs[i]); }   // a lost follow-up part is not worth a second @here
     await store.put(`bluesent:${m.id}`, { at: Date.now() }); sent++;
     await sleep(900);
@@ -746,6 +756,7 @@ export default {
       else if (url.pathname === "/api/roster" && req.method === "GET") res = await publicRoster(env);
       else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts(env, ctx);
       else if (url.pathname.startsWith("/api/blue-post/") && req.method === "GET") res = await publicBluePost(env, url.pathname.slice("/api/blue-post/".length));
+      else if (url.pathname === "/api/patch-feed" && req.method === "GET") res = json({ webhookSet: !!String(env.DISCORD_PATCH_WEBHOOK_URL || "").trim(), lastRun: (await db(env).get("patchrun")) || null }, 200, { "Cache-Control": "no-store" });
       else if (url.pathname === "/api/news" && req.method === "GET") res = await publicNews(env, url);
       else if (url.pathname.startsWith("/api/news/post/") && req.method === "GET") res = await publicPostBySlug(env, url.pathname.slice("/api/news/post/".length));
       else if (url.pathname.startsWith("/api/news/img/") && req.method === "GET") res = await newsImage(env, url.pathname.slice("/api/news/img/".length));
