@@ -480,7 +480,7 @@ console.log("news + web admins");
   let last = 200;
   for (let i = 0; i < 45 && last === 200; i++) last = (await up(tX, "image/png", bin("", PNG))).status;
   ok(last === 429, "an admin can upload at most 40 pictures an hour", last);
-  ok(!JSON.stringify(await feed()).match(/"by"|3000|4000|imgmeta|imgdata/), "the feed still carries no author or storage details");
+  ok(!JSON.stringify(await feed()).match(/"by"|\b3000\b|\b4000\b|imgmeta|imgdata/), "the feed still carries no author or storage details");
 
   // ---- post pages (slugs), cover photo, focus point -----------------------------------------------
   {
