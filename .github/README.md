@@ -47,6 +47,7 @@ How a refresh works:
 Things to know:
 
 - A spec is only changed if the guide's layout is recognised (head, chest, legs and feet tables present) and at least 80% of the page's slots were read. Otherwise it is skipped and the old list stays.
+- Each enchant keeps the Wowhead link the guide uses for it (`enchantRef`, e.g. `spell=20014` or `item=11649`), so `/bis` and `/bis-updates` can show Wowhead's tooltip on hover. It is kept per slot, not looked up by name, because one name can mean several items (Lesser Arcanum of Voracity has a version for each stat).
 - A slot Wowhead has no section for (Protection Paladin *Shield*, Marksmanship Hunter *Off Hand*) keeps its old entry.
 - An item that is already on the page keeps its existing "where" wording; only new items get a freshly written source. A source Wowhead leaves empty reads "Source not listed on Wowhead".
 - Ticks on the page are saved per login and keyed by slot plus item name, so when an item changes its tick quietly drops off instead of sitting on the wrong item.

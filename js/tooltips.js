@@ -7,6 +7,7 @@
 .tip .c-chalk{color:#f2f2f2}.tip .c-q2{color:#1eff00}.tip .c-fog{color:#9aa0b4}
 .q0{color:#9d9d9d}.q1{color:#fff}.q2{color:#1eff00}.q3{color:#4a9bff}.q4{color:#c06bff}.q5{color:#ff8000}
 a[data-wowhead]{color:#c9a8ff;text-decoration:underline dotted rgba(255,255,255,.3);text-underline-offset:3px}
+a[data-wowhead].ench{color:#7fdc6f}
 .has-tip{cursor:help;text-decoration:underline dotted rgba(255,255,255,.3);text-underline-offset:3px}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -64,6 +65,8 @@ a[data-wowhead]{color:#c9a8ff;text-decoration:underline dotted rgba(255,255,255,
         return /^[A-Za-z]/.test(n) && (!paren || horde) && (items[n] || wh(n) || (first && id)) ? esc(t.slice(0, t.indexOf(n))) + window.DSTips.span(n, first ? id : 0, first = false) + esc(t.slice(t.indexOf(n) + n.length)) : esc(t);
       }).join("");
     },
+    // An enchant, with Wowhead's tooltip when we know its link ("spell=20014" or "item=11649", from data/bis.json).
+    enchant: (n, ref) => !n ? "" : !/^(spell|item)=\d+$/.test(ref || "") ? esc(n) : (setTimeout(wowhead, 0), `<a class="ench" href="https://www.wowhead.com/forever/${ref}" target="_blank" rel="noopener" data-wowhead="${ref}&domain=forever">${esc(n)}</a>`),
     // Wrap an item name in a tooltip span (plain text if there is no data for it).
     span: (n, id) => { const w = id || wh(n); return !w ? `<span${items[n] ? ` class="has-tip q${items[n].q}"` : ""} data-tip="${esc(n)}">${esc(n)}</span>` : (setTimeout(wowhead, 0), `<a href="https://www.wowhead.com/forever/item=${w}" target="_blank" rel="noopener" data-wowhead="item=${w}&domain=forever">${esc(n)}</a>`); },
   };

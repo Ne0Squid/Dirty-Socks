@@ -124,6 +124,19 @@ export function parseEnchants(md, N) {
   return out;
 }
 
+// The same table's Wowhead links ("spell=20014", "item=11649"), so the page can show Wowhead's tooltip for each enchant.
+// Kept per slot rather than per name: "Lesser Arcanum of Voracity" is a different item for each stat.
+export function parseEnchantRefs(md) {
+  const out = {};
+  const t = md.match(/\[tr[^\]]*\]\s*\[td[^\]]*\]\s*Slot\s*\[\/td\]\s*\[td[^\]]*\]\s*Enchant[^\[]*\[\/td\][\s\S]*?\[\/table\]/);
+  if (!t) return out;
+  for (const r of t[0].matchAll(/\[tr[^\]]*\]([\s\S]*?)\[\/tr\]/g)) {
+    const c = cells(r[1]); if (c.length < 2 || /^slot$/i.test(c[0])) continue;
+    const m = c[1].match(/\[(spell|item)=(\d+)/); if (m) out[ENCHANT_SLOT[c[0]] || c[0]] = `${m[1]}=${m[2]}`;
+  }
+  return out;
+}
+
 function pickItem(cell, N) {
   const m = cell.match(/^\s*\[item=(\d+)\]\s*$/);
   if (m) return { id: +m[1], name: nameOf(N, "item", m[1]) || null };
@@ -146,7 +159,7 @@ export function buildSpec(old, guide) {
   const known = new Map();
   for (const it of old.items) { known.set(norm(it.item), it.where); for (const a of it.alts) { const m = a.match(/^(.*?) \((.*)\)$/); if (m) known.set(norm(m[1]), m[2]); } }
   const where = (name, cell) => { const w = known.has(norm(name)) ? known.get(norm(name)) : describeSource(cell, N); return !w || /^[-–—.]+$/.test(w) || norm(w) === norm(name) ? "" : w; };   // an empty source cell on Wowhead gives ""
-  const enchants = parseEnchants(guide.md, N);
+  const enchants = parseEnchants(guide.md, N), enchantRefs = parseEnchantRefs(guide.md);
   const items = [], kept = [], changes = [];
   const paired = {};   // "Rings" -> rows already handed out
   for (const o of old.items) {
@@ -166,6 +179,8 @@ export function buildSpec(old, guide) {
     if (p.id) n.id = p.id;
     n.where = where(p.name, top.source) || "Source not listed on Wowhead";
     n.enchant = enchants[o.slot] !== undefined ? enchants[o.slot] : o.enchant;
+    const ref = enchants[o.slot] !== undefined ? enchantRefs[o.slot] : o.enchantRef;
+    if (n.enchant && ref) n.enchantRef = ref;
     n.alts = alts;
     items.push(n);
     if (norm(o.item) !== norm(p.name)) changes.push(`${o.slot}: ${o.item} -> ${p.name}`);
@@ -251,7 +266,7 @@ export function diffSpec(old, next) {
     const o = was.get(n.slot); if (!o) continue;
     if (norm(o.item) !== norm(n.item)) out.push({ slot: n.slot, kind: "bis", from: o.item, fromId: o.id, to: n.item, toId: n.id });
     else if ((o.where || "") !== (n.where || "")) out.push({ slot: n.slot, kind: "where", item: n.item, id: n.id, from: o.where || "", to: n.where || "" });
-    if ((o.enchant || null) !== (n.enchant || null)) out.push({ slot: n.slot, kind: "enchant", from: o.enchant || null, to: n.enchant || null });
+    if ((o.enchant || null) !== (n.enchant || null)) out.push({ slot: n.slot, kind: "enchant", from: o.enchant || null, ...(o.enchant && o.enchantRef ? { fromRef: o.enchantRef } : {}), to: n.enchant || null, ...(n.enchant && n.enchantRef ? { toRef: n.enchantRef } : {}) });
     const before = new Set(o.alts.map(altKey)), after = new Set(n.alts.map(altKey));
     for (const a of n.alts) if (!before.has(altKey(a))) out.push({ slot: n.slot, kind: "alt-add", to: a });
     for (const a of o.alts) if (!after.has(altKey(a))) out.push({ slot: n.slot, kind: "alt-remove", from: a });
@@ -282,6 +297,7 @@ export function check(bis) {
       if (slots.has(it.slot)) bad.push(`${s.id}: ${it.slot} appears twice`); slots.add(it.slot);
       if (!it.item || /^(item|npc|quest|spell) \d+$/.test(it.item)) bad.push(`${s.id}/${it.slot}: unresolved item name "${it.item}"`);
       if ([it.item, it.where, it.enchant, ...(it.alts || [])].some(x => typeof x === "string" && /[\[\]]/.test(x))) bad.push(`${s.id}/${it.slot}: leftover markup`);
+      if (it.enchantRef !== undefined && (!it.enchant || !/^(spell|item)=\d+$/.test(it.enchantRef))) bad.push(`${s.id}/${it.slot}: bad enchant link "${it.enchantRef}"`);
       if (!Array.isArray(it.alts)) bad.push(`${s.id}/${it.slot}: alts is not a list`);
       for (const a of it.alts || []) if (/ \(.*\(/.test(a)) bad.push(`${s.id}/${it.slot}: nested brackets in "${a}"`);
     }

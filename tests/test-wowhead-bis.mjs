@@ -1,5 +1,5 @@
 // Run: node tests/test-wowhead-bis.mjs   (checks scripts/wowhead-bis.mjs reads Wowhead BiS guides and builds the lists correctly)
-import { summarize, extractGuide, describeSource, parseSections, parseEnchants, buildSpec, refresh, applyPatch, check, diffSpec, logChanges, GUIDES } from "../scripts/wowhead-bis.mjs";
+import { summarize, extractGuide, describeSource, parseSections, parseEnchants, parseEnchantRefs, buildSpec, refresh, applyPatch, check, diffSpec, logChanges, GUIDES } from "../scripts/wowhead-bis.mjs";
 let pass = 0, fail = 0;
 const ok = (c, name, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "  ok  " : " FAIL "} ${name}${c ? "" : "  " + extra}`); };
 
@@ -102,6 +102,15 @@ const L1 = logChanges({ specs: [A] }, [B], { weeks: [{ date: "2026-11-25", specs
 const L2 = logChanges({ specs: [A] }, [B], L1, "2026-12-02");
 ok(L1.weeks.length === 2 && L1.weeks[0].date === "2026-12-02" && L2.weeks.length === 2, "logChanges puts the newest week first and replaces a repeat run on the same date");
 ok(logChanges({ specs: [A] }, [{ ...A, source: "x" }], { weeks: [] }, "2026-12-09").weeks.length === 0, "a wording-only refresh adds nothing to the log");
+
+// Enchant links, for Wowhead's tooltips on the enchant column and on /bis-updates.
+ok(JSON.stringify(parseEnchantRefs(g.md)) === '{"Head":"item=60","Wrist":"spell=61"}', "reads each enchant's Wowhead link, by our slot name", JSON.stringify(parseEnchantRefs(g.md)));
+ok(by("Head").enchantRef === "item=60" && by("Neck").enchantRef === undefined, "the enchant's link comes with it, and a slot with no enchant gets none", JSON.stringify([by("Head"), by("Neck")]));
+const keptRef = buildSpec({ ...old, items: old.items.map(i => i.slot === "Shield" ? { ...i, enchant: "Shield Spike", enchantRef: "spell=7" } : i) }, g).spec.items.find(i => i.slot === "Shield");
+ok(keptRef.enchantRef === "spell=7", "a slot the guide doesn't cover keeps its enchant link", JSON.stringify(keptRef));
+const ed = diffSpec({ ...A, items: [{ ...A.items[0], enchantRef: "spell=1" }, A.items[1]] }, { ...B, items: [{ ...B.items[0], enchantRef: "item=2" }, B.items[1]] }).find(c => c.kind === "enchant");
+ok(ed.fromRef === "spell=1" && ed.toRef === "item=2", "the change log keeps both enchant links", JSON.stringify(ed));
+ok(check({ specs: [{ id: "x", items: [{ slot: "Head", item: "A", where: "", enchant: "E", enchantRef: "spell=abc", alts: [] }] }] }).some(p => /enchant link/.test(p)), "the check catches a broken enchant link");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

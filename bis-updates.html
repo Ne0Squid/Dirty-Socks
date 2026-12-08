@@ -89,6 +89,7 @@ html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data
 .ch .tag{justify-self:start}
 .ch .tx{min-width:0;overflow-wrap:anywhere}
 .ch .old{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--k-rem) 70%,transparent)}
+.ch .old a[data-wowhead]{color:inherit;text-decoration:inherit}
 .ch .arr{color:var(--muted);margin:0 6px}
 .ch.k-bis{--c:var(--k-bis)}.ch.k-add{--c:var(--k-add)}.ch.k-rem{--c:var(--k-rem)}.ch.k-ench{--c:var(--k-ench)}.ch.k-where{--c:var(--k-where)}
 .ch.k-bis .tx{font-weight:600}
@@ -137,7 +138,7 @@ function row(c){
   if(c.kind==="bis")tx=`<span class="old">${esc(c.from)}</span><span class="arr">&rarr;</span>${DSTips.line(c.to,c.toId)}`;
   else if(c.kind==="alt-add")tx=DSTips.line(c.to);
   else if(c.kind==="alt-remove")tx=`<span class="old">${esc(c.from)}</span>`;
-  else if(c.kind==="enchant")tx=(c.from?`<span class="old">${esc(c.from)}</span><span class="arr">&rarr;</span>`:"")+esc(c.to||"No enchant");
+  else if(c.kind==="enchant")tx=(c.from?`<span class="old">${DSTips.enchant(c.from,c.fromRef)}</span><span class="arr">&rarr;</span>`:"")+(c.to?DSTips.enchant(c.to,c.toRef):"No enchant");
   else tx=`${DSTips.line(c.item,c.id)}<span class="muted"> &mdash; now from: ${esc(c.to||"?")}</span>`;
   return `<div class="ch ${k[1]}" data-kind="${esc(c.kind)}"><span class="sl">${esc(c.slot)}</span>${tag}<span class="tx">${tx}</span></div>`;
 }
