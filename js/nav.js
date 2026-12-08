@@ -5,10 +5,10 @@
   var path=location.pathname,clean=path.replace(/\/index\.html$/,"/").replace(/\.html$/,"");
   if(clean!==path&&history.replaceState)history.replaceState(history.state,"",clean+location.search+location.hash);
   var page=clean.replace(/\/+$/,"")||"/";
-  var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Hall of Fame","/hall-of-fame"],["Recruitment","/recruitment"]];
+  var links=[["Home","/"],["News","/news"],["Roster","/roster"],["Raid Roster","/recruitment"],["Hall of Fame","/hall-of-fame"]];
   var here=function(h){return h===page||(h!=="/"&&page.indexOf(h+"/")===0)};   // News also lights up on each post's own page (/news/<title>)
   var a=function(l){return '<a href="'+l[1]+'"'+(here(l[1])?' class="here" aria-current="page"':'')+'>'+l[0]+'</a>'};
-  // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (last item in the bar, after Recruitment).
+  // Tools: the pages that are reference lists rather than guild news, grouped in one drop-down (last item in the bar, after Hall of Fame).
   var tools=[["Pre-Raid BiS","/bis"],["BiS Updates","/bis-updates"],["Dungeon Loot","/dungeon-loot"],["Patch Notes","/patch-notes"]];
   var drop=function(){var on=tools.some(function(t){return here(t[1])});
     return '<div class="navdrop"><button type="button" class="navdrop-btn'+(on?' here':'')+'" aria-haspopup="true" aria-expanded="false">Tools <i aria-hidden="true">▾</i></button>'
