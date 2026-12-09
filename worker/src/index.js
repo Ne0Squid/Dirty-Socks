@@ -5,7 +5,7 @@
 // Secrets: BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET, SESSION_SECRET, and optionally DISCORD_WEBHOOK_URL (sign-up alerts),
 // DISCORD_NEWS_WEBHOOK_URL (new news posts), DISCORD_PATCH_WEBHOOK_URL (Blizzard's hotfix / patch notes, sent every 15 minutes by the cron trigger)
 // and WEB_ADMIN_SUBS (who may post news; kept secret so the group stays hidden). Settings live in wrangler.toml.
-import { entryOf, safeHtml, decode, plain as postPlain } from "../../scripts/blue-posts.mjs";
+import { entryOf, buildFeed, safeHtml, decode, plain as postPlain } from "../../scripts/blue-posts.mjs";
 
 const RAIDS = { barrow: 10, hyjal: 20, both: 0 };
 const ROLES = ["Tank", "Healer", "DPS"];
@@ -397,6 +397,14 @@ async function publicBluePosts(env, ctx) {
   const posts = [...saved.values()].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 300).map(({ body, ...m }) => ({ ...m, cooked: "" }));
   return json({ posts, fetched, stale }, 200, blueHdr(stale ? 60 : 300));
 }
+// Just the newest patch-notes / hotfix entry (id, title, date), small enough for every page's nav badge to ask for.
+async function publicPatchLatest(env, ctx) {
+  const r = await publicBluePosts(env, ctx);
+  if (!r.ok) return r;
+  let j; try { j = await r.clone().json(); } catch { return json({ error: "no posts" }, 502, blueHdr(60)); }
+  const e = buildFeed(j).entries[0];
+  return json({ latest: e ? { id: e.id, title: e.title, date: e.date, posted: e.posted, kind: e.kind } : null }, 200, blueHdr(j.stale ? 60 : 300));
+}
 // One post's full text. Only posts in the saved list can be asked for, so the worker is not a way to read the rest of the forum.
 async function publicBluePost(env, idText) {
   const id = /^\d{1,12}$/.test(idText) ? Number(idText) : 0; if (!id) return json({ error: "not found" }, 404);
@@ -769,6 +777,7 @@ export default {
       else if (url.pathname === "/auth/callback") res = await callback(url, env);
       else if (url.pathname === "/api/roster" && req.method === "GET") res = await publicRoster(env);
       else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts(env, ctx);
+      else if (url.pathname === "/api/patch-latest" && req.method === "GET") res = await publicPatchLatest(env, ctx);
       else if (url.pathname.startsWith("/api/blue-post/") && req.method === "GET") res = await publicBluePost(env, url.pathname.slice("/api/blue-post/".length));
       else if (url.pathname === "/api/patch-feed" && req.method === "GET") res = json({ webhookSet: !!String(env.DISCORD_PATCH_WEBHOOK_URL || "").trim(), lastRun: (await db(env).get("patchrun")) || null }, 200, { "Cache-Control": "no-store" });
       else if (url.pathname === "/api/news" && req.method === "GET") res = await publicNews(env, url);

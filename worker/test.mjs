@@ -633,6 +633,12 @@ console.log("blizzard blue posts");
   ok(b.posts[0].id === 90000012 && /max-age=300/.test(r.headers.get("Cache-Control")) && typeof b.fetched === "string", "newest first, and browsers keep it for 5 minutes");
   ok(asked.filter((a) => /\/en\/wow\/posts\//.test(a.url)).length === 3, "the full text of those posts is saved straight away, ahead of anyone opening them", String(asked.length));
 
+  // the small "newest patch" answer the nav badge asks for
+  const pl = await post("/api/patch-latest", makeEnv({})), plj = await pl.json();
+  ok(pl.status === 200 && plj.latest && plj.latest.id === "blue-" + b.posts[0].id && typeof plj.latest.title === "string" && !("cooked" in plj.latest) && pl.headers.get("Access-Control-Allow-Origin") === SITE, "patch-latest gives just the newest entry (id, title, date), readable from the site", JSON.stringify(plj));
+  mode = "403"; const plNone = await post("/api/patch-latest", makeEnv({})); mode = "ok";
+  ok(plNone.status === 502, "patch-latest says so when nothing is saved and Blizzard won't answer");
+
   // Blizzard goes away: everything is still there
   mode = "down"; asked = [];
   const r2 = await post("/api/blue-posts", fresh), b2 = await r2.json();

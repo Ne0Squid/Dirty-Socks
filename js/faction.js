@@ -17,7 +17,10 @@
     '.faction-toggle button[aria-pressed="true"]{color:#fff}' +
     '.faction-toggle button[data-f="horde"][aria-pressed="true"]{background:#b3241f}' +
     '.faction-toggle button[data-f="alliance"][aria-pressed="true"]{background:#2a5db0}' +
-    '.faction-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}';
+    '.faction-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}' +
+    '.facbar{display:flex;justify-content:flex-end;padding:10px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}' +
+    '.splash>.faction-toggle{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));z-index:2;background:rgba(11,13,17,.72);border-color:rgba(255,255,255,.18);backdrop-filter:blur(4px)}' +
+    '.splash>.faction-toggle button{color:#cfc9bb}.splash>.faction-toggle button:hover{color:#fff}.splash>.faction-toggle button[aria-pressed="true"]{color:#fff}';
   document.head.appendChild(css);
 
   var current = saved();
@@ -35,13 +38,15 @@
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-f") === f));
   }
   document.addEventListener("DOMContentLoaded", function () {
-    var nav = document.querySelector("nav");
-    if (nav) {
+    var nav = document.querySelector("nav"), splash = document.querySelector(".splash");
+    // Home page: the switch sits in the top-right corner of the banner. Other pages: on its own row under the bar, at the right.
+    var host = splash || (nav && (function () { var bar = document.createElement("div"); bar.className = "facbar"; nav.insertAdjacentElement("afterend", bar); return bar; })());
+    if (host) {
       var box = document.createElement("div");
       box.className = "faction-toggle"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Choose your faction");
       box.innerHTML = '<button type="button" data-f="horde">Horde</button><button type="button" data-f="alliance">Alliance</button>';
       box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) apply(b.getAttribute("data-f")); });
-      nav.appendChild(box);
+      host.appendChild(box);
     }
     apply(current);
   });

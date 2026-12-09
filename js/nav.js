@@ -17,7 +17,8 @@
     +'<img class="logo logo-horde" src="images/logo-horde-sm.png" alt="" width="44" height="46">'
     +'<img class="logo logo-alliance" src="images/logo-alliance-sm.png" alt="" width="44" height="46">'
     +'</a>'
-    +'<div class="navlinks">'+links.map(a).join("")+drop()+'</div>';
+    +'<div class="navlinks">'+links.map(a).join("")+drop()+'</div>'
+    +'<a class="navpatch" href="/patch-notes" hidden></a>';
   var css=document.createElement("style");
   css.textContent='html{scroll-padding-top:72px;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none}'
   +'nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;padding:8px max(20px,env(safe-area-inset-left,0px)) 8px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}'
@@ -28,9 +29,20 @@
   +'.navlinks{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}'
   +'.navlinks a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}'
   +'.navlinks a:hover{color:var(--text)}.navlinks a.here{color:var(--accent);border-bottom-color:var(--accent)}'
-  +'nav .faction-toggle{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);background:var(--bg)}'
+  // New patch-notes badge in the top-right slot (the Horde / Alliance switch now lives in the banner or just under the bar: js/faction.js).
+  +'.navpatch{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--text)}'
+  +'.navpatch[hidden]{display:none}'
+  +'.navpatch:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:999px}'
+  +'.np-pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;white-space:nowrap;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:999px;padding:5px 14px}'
+  +'.np-pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:np-pulse 1.8s infinite}'
+  +'.np-pill em{font-style:normal;color:var(--accent);letter-spacing:.08em;font-size:.76rem;margin-right:-2px}'
+  +'.navpatch:hover .np-pill{background:color-mix(in srgb,var(--accent) 26%,transparent)}'
+  +'.navpatch small{font-size:.68rem;line-height:1;color:var(--muted);letter-spacing:.02em}'
+  +'@keyframes np-pulse{0%{box-shadow:0 0 0 0 rgba(var(--glow),.5)}70%{box-shadow:0 0 0 8px rgba(var(--glow),0)}100%{box-shadow:0 0 0 0 rgba(var(--glow),0)}}'
+  +'@media (prefers-reduced-motion:reduce){.np-pill i{animation:none}}'
+  +'@media (max-width:520px){nav{gap:8px 10px}.np-pill{padding:4px 9px;font-size:.74rem;gap:6px}.np-pill em{font-size:.66rem}.navpatch small{font-size:.64rem}}'
   +'.menu-btn{display:none}'
-  +'@media (max-width:1100px){nav{flex-wrap:wrap;justify-content:space-between}nav .faction-toggle{position:static!important;transform:none!important;order:2;margin-left:auto}.menu-btn{order:3;margin-left:0!important}nav .brand{order:1}.navlinks{order:4}.menu-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-weight:600;font-size:.9rem;padding:7px 12px;cursor:pointer}'
+  +'@media (max-width:1100px){nav{flex-wrap:wrap;justify-content:space-between}.navpatch{position:static!important;transform:none!important;order:2;margin-left:auto}.menu-btn{order:3;margin-left:0!important}nav .brand{order:1}.navlinks{order:4}.menu-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-weight:600;font-size:.9rem;padding:7px 12px;cursor:pointer}'
   +'.navlinks{display:none;flex-basis:calc(100% + 40px);flex-direction:column;gap:0;margin:2px -20px -8px;border-top:1px solid var(--line)}nav.open .navlinks{display:flex}'
   +'.navlinks a{padding:12px 20px;border-bottom:1px solid var(--line);text-align:left;font-size:.98rem}.navlinks a.here{border-bottom-color:var(--line);background:rgba(127,127,127,.1)}}'
   +'@media (max-width:420px){nav .logo{height:42px}}'
@@ -98,8 +110,7 @@
     +'.acct-menu a:hover,.acct-menu button:hover{background:rgba(127,127,127,.14);color:var(--accent)}'
     +'@media (max-width:1100px){nav .acct{position:relative;left:auto;top:auto;transform:none;order:1}}'
     +'@media (max-width:520px){.acct-btn{padding:5px 10px;gap:6px}.acct-name{max-width:7.5rem}'
-    // On phones the Horde/Alliance switch moves into the opened menu so the login keeps the top row to itself.
-    +'nav .faction-toggle{display:none}nav.open .faction-toggle{display:inline-flex;order:5;margin:6px auto 2px 0}}';
+    +'}';
     document.head.appendChild(css);
     var box=document.createElement("div");box.className="acct";nav.insertBefore(box,nav.firstChild);
     var cached=function(tok){try{var c=JSON.parse(ls.get(CKEY));return c&&c.t===tok.slice(-16)?c:null}catch(e){return null}};
@@ -168,4 +179,32 @@
   if(/xmas=off/.test(q)||!(season||/xmas=1/.test(q)))return;
   var l=document.createElement("link");l.rel="stylesheet";l.href="css/christmas.css";document.head.appendChild(l);
   var j=document.createElement("script");j.src="js/christmas.js";document.body.appendChild(j);
+})();
+// New patch-notes badge: "NEW Patch Notes" with the date of the newest Blizzard hotfix / patch-notes post under it.
+// NEW shows until this browser has opened the Patch Notes page (or clicked the badge) and comes back with the next post. The newest post is
+// asked of the guild server (/api/patch-latest) and kept in the browser, so the badge appears at once on the next page.
+(function(){
+  var nav=document.querySelector("nav"),el=nav&&nav.querySelector(".navpatch");if(!el)return;
+  var LKEY="ds-patch-latest",SKEY="ds-patch-seen",Q=new URLSearchParams(location.search);
+  var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+  var onPage=/\/patch-notes(\.html)?\/?$/.test(location.pathname),latest=null;
+  try{latest=JSON.parse(get(LKEY)||"null")}catch(e){}
+  var day=function(d){var t=new Date(d);return isNaN(t)?"":t.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})};
+  function draw(){
+    if(!latest||!latest.id){el.hidden=true;return}
+    if(onPage)put(SKEY,latest.id);
+    var fresh=get(SKEY)!==latest.id,d=day(latest.date||latest.posted);
+    el.innerHTML='<span class="np-pill">'+(fresh?'<i></i><em>NEW</em>':'')+'Patch Notes</span>'+(d?'<small>'+d+'</small>':'');
+    el.setAttribute("aria-label",(fresh?"New: ":"")+"Patch notes"+(d?", latest "+d:""));
+    el.hidden=false;
+  }
+  el.addEventListener("click",function(){if(latest&&latest.id)put(SKEY,latest.id)});
+  draw();
+  function go(){
+    var api=((location.hostname==="localhost"&&Q.get("api"))||window.DS_API||"").replace(/\/+$/,"");if(!api)return;
+    fetch(api+"/api/patch-latest").then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&j.latest&&j.latest.id){latest=j.latest;put(LKEY,JSON.stringify(latest));draw()}
+    }).catch(function(){});
+  }
+  if(window.DS_API!==undefined||(location.hostname==="localhost"&&Q.get("api")))go();else window.addEventListener("load",go);
 })();
