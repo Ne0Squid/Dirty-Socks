@@ -1,6 +1,253 @@
 {
  "weeks": [
   {
+   "date": "2026-12-09",
+   "specs": [
+    {
+     "id": "resto-druid",
+     "label": "Restoration",
+     "cls": "Druid",
+     "changes": [
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-add",
+       "to": "Royal Seal of Eldre'Thalas (Quest The Emerald Dream Dire Maul)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Darkmoon Card: Blue Dragon (Not Currently Available Darkmoon Beast Deck)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "bis",
+       "from": "Royal Seal of Eldre'Thalas",
+       "fromId": 18470,
+       "to": "Darkmoon Card: Blue Dragon",
+       "toId": 19288
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-add",
+       "to": "Royal Seal of Eldre'Thalas (Quest The Emerald Dream Dire Maul)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Darkmoon Card: Blue Dragon (Not Currently Available Darkmoon Beast Deck)"
+      }
+     ]
+    },
+    {
+     "id": "balance-druid",
+     "label": "Balance",
+     "cls": "Druid",
+     "changes": [
+      {
+       "slot": "Ring 1",
+       "kind": "bis",
+       "from": "Songstone of Ironforge (Horde: Eye of Orgrimmar) and Rune Band of Wizardry",
+       "to": "Songstone of Ironforge Alliance or Eye of Orgrimmar Horde, and Rune Band of Wizardry"
+      },
+      {
+       "slot": "Main Hand",
+       "kind": "bis",
+       "from": "Sageclaw (Horde: Mindfang)",
+       "fromId": 20070,
+       "to": "Sageclaw Alliance or Mindfang Horde"
+      }
+     ]
+    },
+    {
+     "id": "holy-paladin",
+     "label": "Holy",
+     "cls": "Paladin",
+     "changes": [
+      {
+       "slot": "Neck",
+       "kind": "alt-add",
+       "to": "Jeweled Amulet of Cainwyn (Drop)"
+      },
+      {
+       "slot": "Neck",
+       "kind": "alt-remove",
+       "from": "Beads of Ogre Mojo (Falrin's Vendetta, Dire Maul)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Darkspear Mantle / Theramore Mantle (Darkspear Raiders/Theramore Expeditionary Force Exalted)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-add",
+       "to": "Dawnbringer Shoulders (Blacksmithing crafted)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Living Shoulders (Leatherworking crafted)"
+      },
+      {
+       "slot": "Shoulders",
+       "kind": "alt-remove",
+       "from": "Royal Cap Spaulders (Jandice Barov, Scholomance)"
+      },
+      {
+       "slot": "Back",
+       "kind": "bis",
+       "from": "Drape of Recovery",
+       "fromId": 272413,
+       "to": "Hide of the Wild",
+       "toId": 18510
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-add",
+       "to": "Drape of Recovery (Pix Xizzix, 75 TUR)"
+      },
+      {
+       "slot": "Back",
+       "kind": "alt-remove",
+       "from": "Soulwoven Drape (Vectus, Scholomance)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "bis",
+       "from": "Crownroar Chestplate",
+       "fromId": 280027,
+       "to": "Breastplate of Salvation",
+       "toId": 250601
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-add",
+       "to": "Crownroar Chestplate (Drop)"
+      },
+      {
+       "slot": "Chest",
+       "kind": "alt-remove",
+       "from": "Frostfang Mail Vest (Tor'Rel, The Shaper's Terrace)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-add",
+       "to": "Soulforge Bindings (Tier 0.5)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-add",
+       "to": "Verek's Loyal Wraps (Verek, Blackrock Depths)"
+      },
+      {
+       "slot": "Wrist",
+       "kind": "alt-remove",
+       "from": "Lightforge Bracers (Lord Alexei Barov, Scholomance)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Soulforge Cord (Tier 0.5)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-add",
+       "to": "Redeemer's Waistcord (Pix Xizzix, Stranglethorn Vale: 100 Tarnished Undermine Real)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-remove",
+       "from": "Eyestalk Cord (Immol'thar, Dire Maul)"
+      },
+      {
+       "slot": "Waist",
+       "kind": "alt-remove",
+       "from": "Belt of the Ordained (Zone Drop, Scholomance)"
+      },
+      {
+       "slot": "Feet",
+       "kind": "enchant",
+       "from": "Enchant Boots - Spirit",
+       "fromRef": "spell=20024",
+       "to": "Mystic Rugged Armor Kit",
+       "toRef": "item=252487"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "bis",
+       "from": "Band of Mending",
+       "fromId": 22334,
+       "to": "Fordring's Seal",
+       "toId": 16058
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Rosewine Circle (Urok Doomhowl, Blackrock Spire)"
+      },
+      {
+       "slot": "Ring 1",
+       "kind": "alt-add",
+       "to": "Ring of Nature's Cycles (Work Well Done, Mount Hyjal)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "bis",
+       "from": "Fordring's Seal",
+       "fromId": 16058,
+       "to": "Band of Mending",
+       "toId": 22334
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Rosewine Circle (Urok Doomhowl, Blackrock Spire)"
+      },
+      {
+       "slot": "Ring 2",
+       "kind": "alt-add",
+       "to": "Ring of Nature's Cycles (Work Well Done, Mount Hyjal)"
+      },
+      {
+       "slot": "Trinket 1",
+       "kind": "alt-remove",
+       "from": "Dormant Heart of the Mountain (Enchanting crafted)"
+      },
+      {
+       "slot": "Trinket 2",
+       "kind": "alt-remove",
+       "from": "Dormant Heart of the Mountain (Enchanting crafted)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Penelope's Rose (Kirtonos the Herald, Scholomance)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-add",
+       "to": "Thaurissan's Royal Scepter (Emperor Dagran Thaurissan, Blackrock Depths)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-remove",
+       "from": "Backroom Bulwark (Phalanx, Blackrock Depths)"
+      },
+      {
+       "slot": "Off Hand",
+       "kind": "alt-remove",
+       "from": "Sunderbark Vigil (The Dying Ancients, Mount Hyjal)"
+      },
+      {
+       "slot": "Libram",
+       "kind": "alt-add",
+       "to": "Libram of Holy Alacrity (Enchanting crafted)"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "specs": [
     {
