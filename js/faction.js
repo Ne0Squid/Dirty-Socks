@@ -18,8 +18,8 @@
     '.faction-toggle button[data-f="horde"][aria-pressed="true"]{background:#b3241f}' +
     '.faction-toggle button[data-f="alliance"][aria-pressed="true"]{background:#2a5db0}' +
     '.faction-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}' +
-    '.facbar{display:flex;justify-content:flex-end;padding:10px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}' +
-    '.splash>.faction-toggle{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));z-index:2;background:rgba(11,13,17,.72);border-color:rgba(255,255,255,.18);backdrop-filter:blur(4px)}' +
+    '.facbar{display:flex;justify-content:flex-end;padding:12px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}' +
+    '.splash>.faction-toggle{position:absolute;top:12px;right:max(20px,env(safe-area-inset-right,0px));z-index:2;background:rgba(11,13,17,.72);border-color:rgba(255,255,255,.18);backdrop-filter:blur(4px)}' +
     '.splash>.faction-toggle button{color:#cfc9bb}.splash>.faction-toggle button:hover{color:#fff}.splash>.faction-toggle button[aria-pressed="true"]{color:#fff}';
   document.head.appendChild(css);
 
