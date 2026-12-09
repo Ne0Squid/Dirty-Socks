@@ -157,7 +157,6 @@ details.boss.hit{animation:hit 1.8s ease-out}
     <button type="button" class="tbtn" id="toggle">Expand all</button>
   </div>
   <div id="view" aria-live="polite"></div>
-  <details class="card" style="margin-top:22px"><summary style="cursor:pointer;font-weight:600">About this data</summary><ul id="notes" class="muted" style="margin:12px 0 0;padding-left:20px"></ul><p class="muted" style="margin:12px 0 0;font-size:.85rem">Item stats in the hover tooltips come from <a href="https://endgametools.com/en/wow-forever/items" target="_blank" rel="noopener">Endgame Tools</a> and may differ slightly from the game.</p></details>
 </section>
 </main>
 
@@ -293,7 +292,6 @@ fetch("data/dungeon-loot.json").then(r=>r.json()).then(j=>{
   D=j.dungeons.slice().sort((a,b)=>(a.raid?1:0)-(b.raid?1:0)||lv(a.levels)-lv(b.levels)||(a.raid||0)-(b.raid||0)||a.name.localeCompare(b.name));TRASH=j.trash;
   const slots=[...new Set(D.flatMap(d=>d.bosses.flatMap(b=>b.items.map(i=>i.slot))).concat(Object.values(TRASH).flat().map(i=>i.slot)))].filter(s=>s&&s!=="Not yet discovered").sort();
   $("slot").innerHTML='<option value="">All slots</option>'+slots.map(s=>`<option>${esc(s)}</option>`).join("");
-  $("notes").innerHTML=j.notes.map(n=>`<li>${esc(n)}</li>`).join("");
   DSTips.ready(()=>{if(cur)draw()});
   const h=location.hash.slice(1);pick(D.some(d=>slug(d.name)===h)?h:slug(D[0].name),true);
 }).catch(()=>{$("view").innerHTML='<p class="muted">Could not load the loot tables. Try refreshing the page.</p>'});
