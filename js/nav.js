@@ -189,7 +189,8 @@
   var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
   var onPage=/\/patch-notes(\.html)?\/?$/.test(location.pathname),latest=null;
   try{latest=JSON.parse(get(LKEY)||"null")}catch(e){}
-  var day=function(d){var t=new Date(d);return isNaN(t)?"":t.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})};
+  var day=function(d){var t=new Date(d);if(isNaN(t))return "";var n=+t.toLocaleDateString("en-US",{day:"numeric",timeZone:"UTC"}),sfx=(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");   // Dec 8th 2026
+    return t.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"})+" "+n+sfx+" "+t.toLocaleDateString("en-US",{year:"numeric",timeZone:"UTC"})};
   function draw(){
     if(!latest||!latest.id){el.hidden=true;return}
     if(onPage)put(SKEY,latest.id);
