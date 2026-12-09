@@ -82,6 +82,19 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
 .bis .item{font-weight:600}
 .bis .alt{color:var(--muted)}.bis .alt div+div{margin-top:4px}
 .note{margin-top:14px}
+/* consumables, under the gear list */
+.cons{margin-top:30px}
+.cons h3{font-size:1.25rem;margin-bottom:4px}
+.cons>.muted{margin:0 0 12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cg{padding:14px 16px}
+.cg h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.cg h4 b{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
+.cg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.cg li{font-size:.92rem;line-height:1.35}
+.cg li:first-child>a,.cg li:first-child>span[data-tip]{font-weight:600}
+.cg li .ce{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
+.cg li .best{display:inline-block;margin-left:6px;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:999px;padding:0 6px;vertical-align:2px}
 .upd{margin:-6px 0 18px;font-weight:600}.upd a{text-decoration:none}.upd a:hover{text-decoration:underline}.upd .muted{font-weight:400;margin-left:6px}
 /* ticking off gear (logged-in players) */
 :root{--ok:#2f9d5c}
@@ -126,7 +139,6 @@ table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
   <p class="upd"><a href="/bis-updates">See this week&rsquo;s BiS changes &rarr;</a> <span class="muted" id="updd"></span></p>
   <div class="pick"><div class="cls" id="classes" role="group" aria-label="Class"></div><div class="cls spec" id="specs" role="group" aria-label="Spec"></div></div>
   <div id="view" aria-live="polite"></div>
-  <p class="muted note">TUR = Tarnished Undermine Real, a currency earned from bosses in the level 55+ dungeons and spent with Pix Xizzix in Booty Bay.</p>
 </section>
 </main>
 
@@ -148,7 +160,7 @@ fetch("data/bis-changes.json").then(r=>r.ok?r.json():null).then(j=>{const w=j&&j
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
-let DATA=[],GUILD=[],cur=null;
+let DATA=[],GUILD=[],CONS=null,cur=null;
 const fullName=m=>m.surname&&m.name.length<=3?m.name+" "+m.surname:m.name;
 function pick(id,fromHash){
   const s=DATA.find(x=>x.id===id)||DATA[0];cur=s;
@@ -219,8 +231,15 @@ function draw(s){
   ${top}<div class="card bwrap"><table class="bis"><thead><tr><th>Slot</th><th>BiS item</th><th>Where to get it</th>${s.enchants?"<th>Enchant</th>":""}<th>Alternatives</th></tr></thead><tbody>
   ${s.items.map(row).join("")}
   </tbody></table></div>
-  <p class="muted note">Source: ${esc(s.source)}</p>`;
+  ${consHtml(s)}`;
   if(on)paint(s);
+}
+// Consumables for the spec (data/consumables.json): one box per group, best pick first.
+const CCOL={K:"#c06bff",E:"#4a9bff",W:"#9aa0b4",F:"#d9a441",P:"#db433b",O:"#2f9d5c"};
+function consHtml(s){
+  const c=CONS&&CONS.specs[s.id];if(!c)return "";
+  const boxes=CONS.groups.filter(g=>(c[g.key]||[]).length).map(g=>`<div class="card cg" style="--cc:${CCOL[g.key]||"var(--muted)"}"><h4><b></b>${esc(g.label)}</h4><ul>${c[g.key].map((id,i)=>{const it=CONS.items[id]||[String(id),""];return `<li>${DSTips.span(it[0],id)}${i===0&&c[g.key].length>1&&(g.key==="K"||g.key==="F")?'<span class="best">Best</span>':""}${it[1]?`<span class="ce">${esc(it[1])}</span>`:""}</li>`}).join("")}</ul></div>`).join("");
+  return `<section class="cons" aria-label="Consumables"><h3>Consumables</h3><p class="muted">What to bring to a raid as a ${esc(s.label)} ${esc(s.cls)}. Elixirs, food and the weapon buff stack with each other; potions share one cooldown.</p><div class="cgrid">${boxes}</div></section>`;
 }
 // saving: a short pause after the last tick, then the whole list for that spec goes to the login service
 const timers={};
@@ -275,6 +294,7 @@ Promise.all([fetch("data/bis.json",{cache:"no-cache"}).then(r=>r.json()),fetch("
   const h=location.hash.slice(1),last=store.get("ds-bis-last");
   pick(DATA.some(x=>x.id===h)?h:DATA.some(x=>x.id===last)?last:"resto-druid",true);
   DSTips.ready(()=>{if(cur)draw(cur)});
+  fetch("data/consumables.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.specs){CONS=j;if(cur)draw(cur)}}).catch(()=>{});
   return loadTicks().then(()=>{if(cur)draw(cur)});
 }).catch(()=>{document.getElementById("view").innerHTML='<p class="muted">Could not load the gear lists. Try refreshing the page.</p>'});
 </script>
