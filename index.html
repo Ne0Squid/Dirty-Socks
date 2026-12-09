@@ -167,7 +167,6 @@ html:root:not([data-faction="alliance"]) .vframe .fr-a,html:root[data-faction="a
 <section id="raidprog">
   <h2>Raid Progression</h2>
   <div class="grid" id="raids"></div>
-  <p class="muted" id="raidnote" style="margin-top:12px">All three raids unlock for level 60 characters on December 9, 2026.</p>
 </section>
 <section id="waypath">
   <h2>Waypath+ addon</h2>
@@ -201,9 +200,6 @@ const raidKilledByHand=[];
 const raidsOpen=DS_RAIDS.open;
 const raidsLiveUntil=new Date(raidsOpen.getTime()+14*864e5); // the "Raids are open!" badge stays up for two weeks, then goes away
 var raidBk=null; // latest boss kills, kept so the cards can be redrawn the moment the raids open
-// After the raids open, the note under the raid cards stops announcing the unlock date.
-function raidsNowOpen(){document.getElementById("raidnote").textContent="The raids are open. Bosses are checked off automatically from the guild’s kill statistics."}
-if(new Date()>=raidsOpen)raidsNowOpen();
 // =====================================================================
 (function(){
   const units=document.getElementById("cdunits"),box=document.getElementById("countdown");
@@ -217,7 +213,7 @@ if(new Date()>=raidsOpen)raidsNowOpen();
         box.classList.add("live");
         document.getElementById("cdtitle").textContent="The raids are open!";
         units.innerHTML='<span class="cd-dot" aria-hidden="true"></span>';
-        if(wasWaiting){raidsNowOpen();drawRaids(raidBk)}
+        if(wasWaiting){drawRaids(raidBk)}
       }
       return}
     const s=Math.floor(ms/1000),v=[["d",Math.floor(s/86400)],["h",Math.floor(s%86400/3600)],["m",Math.floor(s%3600/60)],["s",s%60]];
