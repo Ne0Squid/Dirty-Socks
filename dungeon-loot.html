@@ -149,10 +149,10 @@ details.boss.hit{animation:hit 1.8s ease-out}
 <main class="wrap">
 <section>
   <h2>End-Game Dungeon Loot</h2>
-  <p class="muted" style="margin:-6px 0 18px">What drops from every boss in the level 50+ dungeons, in the order you meet them. Loot is still being discovered, so some lists may be incomplete.</p>
-  <div class="tiles" id="dungeons" role="group" aria-label="Dungeon"></div>
+  <p class="muted" style="margin:-6px 0 18px">What drops from every boss in the level 50+ dungeons and the three level 60 raids, in the order you meet them. Loot is still being discovered, so some lists may be incomplete (raid loot is added as it becomes known).</p>
+  <div class="tiles" id="dungeons" role="group" aria-label="Dungeon or raid"></div>
   <div class="tools">
-    <input type="search" id="q" placeholder="Search for an item or boss in every dungeon…" aria-label="Search items and bosses">
+    <input type="search" id="q" placeholder="Search for an item or boss in every dungeon and raid…" aria-label="Search items and bosses">
     <select id="slot" aria-label="Filter by slot"><option value="">All slots</option></select>
     <button type="button" class="tbtn" id="toggle">Expand all</button>
   </div>
@@ -203,10 +203,11 @@ function pick(id,fromHash){
   cur=D.find(d=>slug(d.name)===id)||D[0];
   if(!fromHash){try{history.replaceState(null,"","#"+slug(cur.name))}catch(_){}}
   const box=$("dungeons");
-  if(box.children.length!==D.length)box.innerHTML=D.map(d=>`<button type="button" class="tile" aria-pressed="false" data-id="${slug(d.name)}"><img src="images/dungeon-tiles/${slug(d.name)}.webp" alt="" width="600" height="400" decoding="async"><span class="tt"><span class="tname">${esc(d.name)}</span><span class="tlvl">Level ${esc(String(d.levels).replace("-","–"))}</span></span></button>`).join("");
+  if(box.children.length!==D.length)box.innerHTML=D.map(d=>`<button type="button" class="tile" aria-pressed="false" data-id="${slug(d.name)}"><img src="images/dungeon-tiles/${slug(d.name)}.webp" alt="" width="600" height="400" decoding="async" onerror="this.remove()"><span class="tt"><span class="tname">${esc(d.name)}</span><span class="tlvl">${d.raid?d.raid+"-player raid":"Level "+esc(String(d.levels).replace("-","–"))}</span></span></button>`).join("");
   [...box.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===slug(cur.name)));
   draw();
 }
+const b0=b=>b.items.length>0; // a boss with no loot recorded yet (the raids) still gets its row
 function draw(){
   const q=qv(),view=$("view");
   $("dungeons").hidden=!!q;
@@ -220,7 +221,7 @@ function draw(){
     $("toggle").hidden=true;return;
   }
   $("toggle").hidden=false;
-  const bosses=cur.bosses.map(b=>({b,items:b.items.filter(slotOk)})).filter(x=>x.items.length);
+  const bosses=cur.bosses.map(b=>({b,items:b.items.filter(slotOk)})).filter(x=>x.items.length||(!b0(x.b)&&!sv()));
   const trash=(TRASH[cur.trashGroup]||[]).filter(slotOk);
   const drops=bosses.reduce((n,x)=>n+x.items.length,0);
   const por=cur.bosses.filter(b=>b.portrait||b.model).length*2>=cur.bosses.length;
@@ -228,9 +229,9 @@ function draw(){
     if(b.portrait)return`<span class="por"><img src="images/boss-portraits/${esc(b.portrait)}.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></span>`;
     if(b.model)return`<span class="por mdl"><img src="${thumb(b.model)}" alt="" width="60" height="60" loading="lazy" decoding="async" onerror="this.parentNode.className='por none';this.parentNode.innerHTML=SKULL"></span>`;
     return`<span class="por none">${SKULL}</span>`};
-  view.innerHTML=`<div class="dhead"><h3>${esc(cur.name)}</h3><span class="muted">Level ${esc(cur.levels)} · ${cur.bosses.length} bosses · ${drops} ${sv()?esc(sv().toLowerCase())+" ":""}drops</span></div>`
+  view.innerHTML=`<div class="dhead"><h3>${esc(cur.name)}</h3><span class="muted">${cur.raid?cur.raid+"-player raid · Level "+esc(cur.levels):"Level "+esc(cur.levels)} · ${cur.bosses.length} ${cur.bosses.length===1?"boss":"bosses"}${drops||!cur.raid?` · ${drops} ${sv()?esc(sv().toLowerCase())+" ":""}drops`:" · loot not known yet"}</span></div>`
   +mapHtml()
-  +(bosses.length?bosses.map(({b,items})=>`<details class="card boss" data-n="${b.n}"${allOpen?" open":""}><summary><span class="bn">${b.n}</span>${portrait(b)}<span class="bt">${esc(b.name)}</span>${badge(b.type)}<span class="cnt">${items.length} ${items.length===1?"item":"items"}</span></summary>${rows(items)}</details>`).join(""):`<p class="empty">No ${esc(sv().toLowerCase())} drops from bosses in this dungeon.</p>`)
+  +(bosses.length?bosses.map(({b,items})=>`<details class="card boss" data-n="${b.n}"${allOpen?" open":""}><summary><span class="bn">${b.n}</span>${portrait(b)}<span class="bt">${esc(b.name)}</span>${badge(b.type)}<span class="cnt">${items.length?items.length+(items.length===1?" item":" items"):"Loot not known yet"}</span></summary>${items.length?rows(items):`<p class="muted" style="margin:0;padding:10px 16px;border-top:1px solid var(--line)">No loot recorded yet. It will be added once it is known.</p>`}</details>`).join(""):`<p class="empty">No ${esc(sv().toLowerCase())} drops from bosses in this dungeon.</p>`)
   +(trash.length?`<details class="card boss"${allOpen?" open":""}><summary><span class="bn"></span><span class="bt">Trash drops</span><span class="badge">Not tied to a boss</span><span class="cnt">${trash.length} items</span></summary>${cur.trashGroup!==cur.name?`<p class="muted" style="margin:0;padding:10px 16px;border-top:1px solid var(--line)">Shared across ${esc(cur.trashGroup)}.</p>`:""}${rows(trash)}</details>`:"");
   $("toggle").textContent=allOpen?"Collapse all":"Expand all";
 }
@@ -289,7 +290,7 @@ $("toggle").addEventListener("click",()=>{allOpen=!allOpen;document.querySelecto
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(D.some(d=>slug(d.name)===id))pick(id,true)});
 fetch("data/dungeon-loot.json").then(r=>r.json()).then(j=>{
   const lv=s=>parseInt(s,10)||0;
-  D=j.dungeons.slice().sort((a,b)=>lv(a.levels)-lv(b.levels)||a.name.localeCompare(b.name));TRASH=j.trash;
+  D=j.dungeons.slice().sort((a,b)=>(a.raid?1:0)-(b.raid?1:0)||lv(a.levels)-lv(b.levels)||(a.raid||0)-(b.raid||0)||a.name.localeCompare(b.name));TRASH=j.trash;
   const slots=[...new Set(D.flatMap(d=>d.bosses.flatMap(b=>b.items.map(i=>i.slot))).concat(Object.values(TRASH).flat().map(i=>i.slot)))].filter(s=>s&&s!=="Not yet discovered").sort();
   $("slot").innerHTML='<option value="">All slots</option>'+slots.map(s=>`<option>${esc(s)}</option>`).join("");
   $("notes").innerHTML=j.notes.map(n=>`<li>${esc(n)}</li>`).join("");
