@@ -223,7 +223,7 @@ function draw(s){
     const w=on?worn(s,it.item):"",gotI=have.has(kI(it))||!!w,part=on&&!gotI&&it.alts.some(a=>have.has(kA(it,a))||worn(s,a));
     const item=on?`<div class="ar">${box(kI(it),have.has(kI(it)),!!w,"I have "+it.item)}<div>${DSTips.line(it.item,it.id)}${eqTag(w)}</div></div>`:DSTips.line(it.item,it.id);
     const ench=!s.enchants?"":`<td data-l="Enchant">${on&&it.enchant?`<div class="ar">${box(kE(it),have.has(kE(it)),false,"I have the enchant on my "+it.slot)}<div>${DSTips.enchant(it.enchant,it.enchantRef)}</div></div>`:DSTips.enchant(it.enchant,it.enchantRef)}</td>`;
-    const alts=it.alts.map(a=>{const aw=on?worn(s,a):"";return on?`<div class="ar">${box(kA(it,a),have.has(kA(it,a)),!!aw,"I am using "+altName(a)+" for "+it.slot)}<div>${DSTips.line(a)}${eqTag(aw)}</div></div>`:`<div>${DSTips.line(a)}</div>`}).join("");
+    const alts=it.alts.map(a=>{const aw=on?worn(s,a):"";return on?`<div class="ar">${box(kA(it,a),have.has(kA(it,a)),!!aw,"I am using "+altName(a)+" for "+it.slot)}<div>${DSTips.line(a,(it.altIds||{})[a])}${eqTag(aw)}</div></div>`:`<div>${DSTips.line(a,(it.altIds||{})[a])}</div>`}).join("");
     return `<tr data-slot="${esc(it.slot)}"${gotI?' class="got"':part?' class="part"':""}><td class="slot" data-l="Slot">${esc(it.slot)}</td><td class="item" data-l="BiS">${item}</td><td data-l="From">${esc(it.where||"")}</td>${ench}<td class="alt" data-l="Alternatives">${alts}</td></tr>`;
   };
   document.getElementById("view").innerHTML=`<div class="head"><h3 style="color:${COLORS[s.cls]}">${esc(s.label)} ${s.cls}</h3></div>

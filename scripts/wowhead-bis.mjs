@@ -169,11 +169,13 @@ export function buildSpec(old, guide) {
     const top = rows[idx]; if (!top) { items.push(o); kept.push(o.slot); continue; }
     const p = pickItem(top.item, N); if (!p.name) { items.push(o); kept.push(o.slot); continue; }
     const used = PAIRED.has(o.slot) ? 2 : 1;
-    const alts = [], seen = new Set(rows.slice(0, used).map(r => norm(pickItem(r.item, N).name || "")));
+    const alts = [], altIds = {}, seen = new Set(rows.slice(0, used).map(r => norm(pickItem(r.item, N).name || "")));
     for (const r of rows.slice(used)) {
       const a = pickItem(r.item, N); if (!a.name || seen.has(norm(a.name))) continue;
       seen.add(norm(a.name)); const w = where(a.name, r.source).replace(/[()]/g, "");
-      alts.push(w ? `${a.name} (${w})` : a.name); if (alts.length === 3) break;
+      const text = w ? `${a.name} (${w})` : a.name; alts.push(text);
+      if (a.id) altIds[text] = a.id;   // the exact item, for names every class shares ("Royal Seal of Eldre'Thalas")
+      if (alts.length === 3) break;
     }
     const n = { slot: o.slot, item: p.name };
     if (p.id) n.id = p.id;
@@ -182,6 +184,7 @@ export function buildSpec(old, guide) {
     const ref = enchants[o.slot] !== undefined ? enchantRefs[o.slot] : o.enchantRef;
     if (n.enchant && ref) n.enchantRef = ref;
     n.alts = alts;
+    if (Object.keys(altIds).length) n.altIds = altIds;
     items.push(n);
     if (norm(o.item) !== norm(p.name)) changes.push(`${o.slot}: ${o.item} -> ${p.name}`);
   }
