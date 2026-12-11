@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-10",
  "notes": [
   "Which dungeons: every WoW Forever dungeon whose recommended range starts above level 50 (levels from zockify.com's Forever dungeon list).",
   "Left out: Alcaz Prison (48-53), Maraudon (46-55), Zul'Farrak (44-54), Uldaman (42-52) and Krol'dok Stronghold (40-55) start below 50.",
@@ -14,7 +14,10 @@
   "Scholomance mini-bosses (Instructor Malicia, Doctor Theolen Krastinov, Lorekeeper Polkelt, The Ravenian, Lord Alexei Barov): the loot site doesn't list them, so their drops come from the Classic Era tables (Wowpedia). The shared set pieces they also drop (Bloodmail, Deathbone, Necropile, Cadaverous and a few others) are in the Scholomance trash list.",
   "Dire Maul North guards: Guard Fengus, Guard Mol'dar and Guard Slip'kik share one drop pool of 13 items (from the in-game journal via Guild Order).",
   "Sunken Temple: the four drakes (Morphaz & Hazzas, Dreamscythe & Weaver) share one pool of 8 drops; the loot site had those 8 items under trash, so they were moved here. Exact drop rates are not known.",
-  "Raids: The Barrow Deeps, Hyjal Summit and Onyxia's Lair are listed with their bosses (in the order the Raid Progression card uses). Loot, boss pictures and maps are added as they become known; Onyxia's Lair needs the Drakefire Amulet to enter."
+  "Raid loot (Dec 10): Method.gg's \"all known loot\" list for the three raids is the base; item types come from Method, wowtbc.gg and conquestcapped.com, and Wowhead's Barrow Deeps rewards guide supplies the item links. Raid loot is still being confirmed, so lists may change.",
+  "The Barrow Deeps: Method and Wowhead call the first boss Chillhowl; it is shown here as Deepscar Matriarch. Del'lynar Songwood, Ravus and Darlissa and Sonya Darkhallow have no drops listed yet. Wowhead's guide is incomplete (the game hides some raid loot), so Method's longer list is used.",
+  "Hyjal Summit: sites disagree on a few items (for example Valiant's Waistguard, Astral Veil and Oath of Elune); Method's list is followed.",
+  "Onyxia's Lair: only Method has a drop list, and it mixes the old Onyxia loot with new items. Onyxia's Lair needs the Drakefire Amulet to enter."
  ],
  "dungeons": [
   {
@@ -6252,38 +6255,361 @@
    "name": "The Barrow Deeps",
    "levels": "60",
    "raid": 10,
-   "trashGroup": null,
+   "trashGroup": "The Barrow Deeps",
    "maps": [],
    "bosses": [
     {
      "n": 1,
      "name": "Deepscar Matriarch",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Crown of the Hollow Queen",
+       "slot": "Head",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Auroral Epaulets",
+       "slot": "Shoulder",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Eskhandar's Pelt",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null,
+       "id": 18204
+      },
+      {
+       "item": "Deepwell Armguards",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null,
+       "id": 278657
+      },
+      {
+       "item": "Chillhowl's Dominion",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Winterhide Cinch",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null,
+       "id": 278616
+      },
+      {
+       "item": "Legguards of Bitter Cold",
+       "slot": "Legs",
+       "kind": "Mail",
+       "chance": null,
+       "id": 278611
+      },
+      {
+       "item": "Snowrunners",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null,
+       "id": 278656
+      },
+      {
+       "item": "Deepscar Knucklebreaker",
+       "slot": "One-hand",
+       "kind": "Mace",
+       "chance": null
+      },
+      {
+       "item": "Crystalstring Hornbow",
+       "slot": "Ranged",
+       "kind": "Bow",
+       "chance": null,
+       "id": 278666
+      },
+      {
+       "item": "Corrupted Chillhowl Shard",
+       "slot": "Quest item",
+       "kind": "Shard",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 2,
      "name": "Elder Tangleclaw",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Crown of the Blackmaw",
+       "slot": "Head",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Skyhowl Spaulder",
+       "slot": "Shoulder",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Omenfur Pelt",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null,
+       "id": 278962
+      },
+      {
+       "item": "Hands of the Ancestors",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null,
+       "id": 278947
+      },
+      {
+       "item": "Warbelt of the Wildlord",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Greatbear Legguards",
+       "slot": "Legs",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Earthshaker Sabatons",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null,
+       "id": 278961
+      },
+      {
+       "item": "Blackmaw Chopper",
+       "slot": "Two-hand",
+       "kind": "Axe",
+       "chance": null,
+       "id": 278669
+      },
+      {
+       "item": "The Tangleclaw",
+       "slot": "Main hand",
+       "kind": "Fist weapon",
+       "chance": null,
+       "id": 278668
+      },
+      {
+       "item": "Totem of Elders",
+       "slot": "Relic",
+       "kind": "Totem",
+       "chance": null,
+       "id": 278963
+      },
+      {
+       "item": "Corrupted Tangleclaw Shard",
+       "slot": "Quest item",
+       "kind": "Shard",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 3,
      "name": "Khalith the Dreadspinner",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Mask of the Dreadmother",
+       "slot": "Head",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Gravesilk Mantle",
+       "slot": "Shoulder",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Twin Fang Mantle",
+       "slot": "Shoulder",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Scarletfang Vest",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Venomclasp Gauntlets",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null,
+       "id": 278938
+      },
+      {
+       "item": "Webwoven Sash",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Dreadspun Legwraps",
+       "slot": "Legs",
+       "kind": "Cloth",
+       "chance": null,
+       "id": 278934
+      },
+      {
+       "item": "Broodweaver's Sabatons",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null,
+       "id": 279496
+      },
+      {
+       "item": "The Hanging Thread",
+       "slot": "Trinket",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Gallowsbough",
+       "slot": "Two-hand",
+       "kind": "Staff",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Dreadspinner Shard",
+       "slot": "Quest item",
+       "kind": "Shard",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 4,
      "name": "Well of Sorrow",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Moonmist Mask",
+       "slot": "Head",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Riptide Pendant",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Breastplate of the Drowned Moon",
+       "slot": "Chest",
+       "kind": "Mail",
+       "chance": null,
+       "id": 278931
+      },
+      {
+       "item": "Manaflow Bracers",
+       "slot": "Wrist",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Undertow Legplates",
+       "slot": "Legs",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Stillwater Striders",
+       "slot": "Feet",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Hexcalibur",
+       "slot": "Two-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Sorrowful Shard",
+       "slot": "Quest item",
+       "kind": "Shard",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 5,
      "name": "Amethrax",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Crystalheart Skullcap",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Garb of Endless Gleam",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null,
+       "id": 278662
+      },
+      {
+       "item": "Gemcutter's Grips",
+       "slot": "Hands",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Talusguard Legplates",
+       "slot": "Legs",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Pulsewalker Boots",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Ring of Violet Diamonds",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null,
+       "id": 278921
+      },
+      {
+       "item": "Strataspike",
+       "slot": "Two-hand",
+       "kind": "Polearm",
+       "chance": null
+      },
+      {
+       "item": "Crystalline Rampart",
+       "slot": "Off hand",
+       "kind": "Shield",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Amethrax Shard",
+       "slot": "Quest item",
+       "kind": "Shard",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 6,
@@ -6316,79 +6642,1106 @@
      "n": 1,
      "name": "Bandalar",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Dreamcaller's Visage",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Mantle of the Greatstag",
+       "slot": "Shoulder",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Drape of the Black Thorn",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Ironoak Breastplate",
+       "slot": "Chest",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Vest of the Lightless Sky",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Moonwake Bands",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Stormroot Bindings",
+       "slot": "Wrist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Longwatch Handguards",
+       "slot": "Hands",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Starbreaker Gauntlets",
+       "slot": "Hands",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Belt of Fallen Kingdoms",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Wildkeeper's Cord",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Moonwoven Leggings",
+       "slot": "Legs",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Grovewalker Treads",
+       "slot": "Feet",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Rootbreaker Boots",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Votive Ring",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Seed of Eternity",
+       "slot": "Trinket",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Dreampiercer",
+       "slot": "Two-hand",
+       "kind": "Polearm",
+       "chance": null
+      },
+      {
+       "item": "Bandalar's Grasp",
+       "slot": "One-hand",
+       "kind": "Fist weapon",
+       "chance": null
+      },
+      {
+       "item": "Eskhandar's Left Claw",
+       "slot": "Off hand",
+       "kind": "Fist weapon",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 2,
      "name": "Ancient of Decay",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Hood of Twisted Renewal",
+       "slot": "Head",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Mask of Festering Madness",
+       "slot": "Head",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Shawl of the Seventh Vision",
+       "slot": "Head",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Seed of Unreason",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Decayer's Drape",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Blightbark Hauberk",
+       "slot": "Chest",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Dynastic Breastplate",
+       "slot": "Chest",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Robe of Withered Boughs",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sporebloom Bracers",
+       "slot": "Wrist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Gloves of Unbound Thought",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Grips of Fading Life",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Rootbound Girdle",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Valiant's Waistguard",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Kaldorei Resistance Leggings",
+       "slot": "Legs",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Leggings of Forgotten Duty",
+       "slot": "Legs",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Fallen Grove Sabatons",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Thornrot Treads",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Wyr'raendor, the Rotcleaver",
+       "slot": "Two-hand",
+       "kind": "Axe",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 3,
      "name": "Time-Lost Battalion",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Greathelm of the Colossus",
+       "slot": "Head",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Pauldrons of Zin-Azshari",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Spritewing Mantle",
+       "slot": "Shoulder",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Phantom Commander Cloak",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Echoesworn Brigandine",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Spiritbound Wristguards",
+       "slot": "Wrist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Vaelorian's Clutches",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Belt of Endless Marches",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Girdle of Living Granite",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Starcaller Cord",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Legguards of the Last Stand",
+       "slot": "Legs",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Moonscribe Trousers",
+       "slot": "Legs",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Footwraps of the Fallen Watch",
+       "slot": "Feet",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Legionstriders",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Basaltus' Seal",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Rumination",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Wraithfang Knives",
+       "slot": "Thrown",
+       "kind": null,
+       "chance": null
+      }
+     ]
     },
     {
      "n": 4,
      "name": "Sylvestris Dusksong",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Roostkeeper's Visage",
+       "slot": "Head",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Tempestwing Circlet",
+       "slot": "Head",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Shockseed Amulet",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Thundercrest Pauldrons",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Aerieguard Breastplate",
+       "slot": "Chest",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Cuirass of the Broken Oath",
+       "slot": "Chest",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Huntmaster's Gauntlets",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Belt of Restorative Gales",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Girdle of Soothing Winds",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Dusksong Dungarees",
+       "slot": "Legs",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Summitrider Footpads",
+       "slot": "Feet",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Stormwraith's Talon",
+       "slot": "One-hand",
+       "kind": "Fist weapon",
+       "chance": null
+      },
+      {
+       "item": "Eskhandar's Right Claw",
+       "slot": "Main hand",
+       "kind": "Fist weapon",
+       "chance": null
+      },
+      {
+       "item": "Featherstorm Longbow",
+       "slot": "Ranged",
+       "kind": "Bow",
+       "chance": null
+      },
+      {
+       "item": "Libram of the Wild Sky",
+       "slot": "Relic",
+       "kind": "Libram",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 5,
      "name": "Old Gloomlurker",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Helm of the Murkwatch",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Patient Terror Pauldrons",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Spaulders of Lost Paths",
+       "slot": "Shoulder",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Shroud of Bygone Thrones",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Gloomhide Chestguard",
+       "slot": "Chest",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Robe of Unseen Whispers",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Last Seer's Handwraps",
+       "slot": "Hands",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Mirewoven Mitts",
+       "slot": "Hands",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Suffocating Gauntlets",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Thunderwake Handguards",
+       "slot": "Hands",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Belt of Faded Steps",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Girdle of the Drowned",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Miststalker Leggings",
+       "slot": "Legs",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Boots of Hidden Tracks",
+       "slot": "Feet",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Gloomrunner's Ring",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Old Gloomlurker Eye",
+       "slot": "Trinket",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Dreadmire Hatchet",
+       "slot": "One-hand",
+       "kind": "Axe",
+       "chance": null
+      },
+      {
+       "item": "Wand of Forgotten Wails",
+       "slot": "Ranged",
+       "kind": "Wand",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 6,
      "name": "Gharalis the Abyssal",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Helm of the Empty Vessel",
+       "slot": "Head",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Gharalis' Nightmare",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Dreamless Sky Epaulets",
+       "slot": "Shoulder",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Pauldrons of the Hollow God",
+       "slot": "Shoulder",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Sunken Spaulders",
+       "slot": "Shoulder",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Bands of the Abyss",
+       "slot": "Wrist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Dawnbloom Bracers",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Specterskin Bracers",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Rothide Handguards",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Soulwake Gauntlets",
+       "slot": "Hands",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Cincture of Possession",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Stagspeaker Sash",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Leggings of Borrowed Flesh",
+       "slot": "Legs",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Boots of Gentle Rain",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Monolith Sabatons",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Loop of Lingering Echoes",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Abysswalker Greathammer",
+       "slot": "Two-hand",
+       "kind": "Mace",
+       "chance": null
+      },
+      {
+       "item": "Halberd of Regret",
+       "slot": "Two-hand",
+       "kind": "Polearm",
+       "chance": null
+      },
+      {
+       "item": "Totem of The Undergrove",
+       "slot": "Relic",
+       "kind": "Totem",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 7,
      "name": "Kathris the Haunted",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Corrupted Pauldrons of the Harbinger",
+       "slot": "Shoulder",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Pauldrons of the Sentinel",
+       "slot": "Shoulder",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Pauldrons of the Warden",
+       "slot": "Shoulder",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Phantomspeaker Mask",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Whisperchain Amulet",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Tunic of the Restless",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Vambraces of Bound Spirit",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Shriekstep Slippers",
+       "slot": "Feet",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Soulrip Staff",
+       "slot": "Two-hand",
+       "kind": "Staff",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 8,
      "name": "Anara Chillwind",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Crown of the Crescent Hunt",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Moon Guard Warhelm",
+       "slot": "Head",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Convergence Plate",
+       "slot": "Chest",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Robe of Veiled Stars",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Starshaper Vestments",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Astral Bindings",
+       "slot": "Wrist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Gauntlets of Lunar Resolve",
+       "slot": "Hands",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Moonsplitter Cord",
+       "slot": "Waist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Shattering Star Girdle",
+       "slot": "Waist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Starfall Leggings",
+       "slot": "Legs",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Moonstep Slippers",
+       "slot": "Feet",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Phasewalkers",
+       "slot": "Feet",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Ring of Last Light",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Prism of Duality",
+       "slot": "Trinket",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Eventide Blade",
+       "slot": "Main hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Wand of Pale Light",
+       "slot": "Ranged",
+       "kind": "Wand",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 9,
      "name": "Elder Minderel",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Cowl of Winter's Grace",
+       "slot": "Head",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Headdress of Enduring Faith",
+       "slot": "Head",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Helm of the Unbreakable",
+       "slot": "Head",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Frozen Shoulderpads",
+       "slot": "Shoulder",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Shroud of Vitality",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Chain of the Dark Elder",
+       "slot": "Chest",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Vest of Unshackled Beasts",
+       "slot": "Chest",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Dreamsap Wristguards",
+       "slot": "Wrist",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Waistband of Ala'ro",
+       "slot": "Waist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Leggings of the White Summit",
+       "slot": "Legs",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Foreststalker Treads",
+       "slot": "Feet",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Froststride Sabatons",
+       "slot": "Feet",
+       "kind": "Plate",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 10,
      "name": "Tracker Stillwind",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Corrupted Boots of the Harbinger",
+       "slot": "Feet",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Boots of the Sentinel",
+       "slot": "Feet",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Boots of the Warden",
+       "slot": "Feet",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Crown of Vigilance",
+       "slot": "Head",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Cloak of the Unerring",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Godhunter Grips",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Wildweave Pants",
+       "slot": "Legs",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Yjn'raathma, Sword of the Still Wind",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Tome of Tranquilizing Shot",
+       "slot": "Book",
+       "kind": "Hunter",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 11,
      "name": "Council of Thorns",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Leggings of Ancient Council",
+       "slot": "Legs",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Footwraps of Serenity",
+       "slot": "Feet",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Rootbinder's Boots",
+       "slot": "Feet",
+       "kind": "Leather",
+       "chance": null
+      }
+     ]
     },
     {
      "n": 12,
      "name": "Nythus the Dreambound",
      "type": "Boss",
-     "items": []
+     "items": [
+      {
+       "item": "Gorget of Remorse",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Drake Root Pauldrons",
+       "slot": "Shoulder",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Dreambound Husk",
+       "slot": "Chest",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Sky-Shorn Bracers",
+       "slot": "Wrist",
+       "kind": "Mail",
+       "chance": null
+      },
+      {
+       "item": "Gloves of Bitter Service",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Legplates of Mourning",
+       "slot": "Legs",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Band of the Bound Wyrm",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Secare'alas, Edge of Shattering Skies",
+       "slot": "One-hand",
+       "kind": "Dagger",
+       "chance": null
+      },
+      {
+       "item": "Despair's End",
+       "slot": "Held in off-hand",
+       "kind": null,
+       "chance": null
+      }
+     ]
     },
     {
      "n": 13,
      "name": "The Wild King",
      "type": "Final boss",
-     "items": []
+     "items": [
+      {
+       "item": "Corrupted Chestguard of the Harbinger",
+       "slot": "Chest",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Chestguard of the Sentinel",
+       "slot": "Chest",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Chestguard of the Warden",
+       "slot": "Chest",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Darkened Apotheosis Signet",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Sorlandris, Branch of a Thousand Shapes",
+       "slot": "Two-hand",
+       "kind": "Staff",
+       "chance": null
+      }
+     ]
     }
    ]
   },
@@ -6403,7 +7756,164 @@
      "n": 1,
      "name": "Onyxia",
      "type": "Final boss",
-     "items": []
+     "items": [
+      {
+       "item": "Corrupted Helm of the Harbinger",
+       "slot": "Head",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Helm of the Sentinel",
+       "slot": "Head",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Corrupted Helm of the Warden",
+       "slot": "Head",
+       "kind": "Tier token",
+       "chance": null
+      },
+      {
+       "item": "Eskhandar's Collar",
+       "slot": "Neck",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Regent's Veil",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Sapphiron Drape",
+       "slot": "Back",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Black Court Bindings",
+       "slot": "Wrist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Bracers of Royal Authority",
+       "slot": "Wrist",
+       "kind": "Plate",
+       "chance": null
+      },
+      {
+       "item": "Grips of Influence",
+       "slot": "Hands",
+       "kind": "Leather",
+       "chance": null
+      },
+      {
+       "item": "Sash of the Broodmother",
+       "slot": "Waist",
+       "kind": "Cloth",
+       "chance": null
+      },
+      {
+       "item": "Ring of Binding",
+       "slot": "Finger",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Shard of the Scale",
+       "slot": "Trinket",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Key to the Kingdom",
+       "slot": "Two-hand",
+       "kind": "Staff",
+       "chance": null
+      },
+      {
+       "item": "Deathbringer",
+       "slot": "One-hand",
+       "kind": "Axe",
+       "chance": null
+      },
+      {
+       "item": "Vis'kag the Bloodletter",
+       "slot": "One-hand",
+       "kind": "Sword",
+       "chance": null
+      },
+      {
+       "item": "Deceit",
+       "slot": "Main hand",
+       "kind": "Dagger",
+       "chance": null
+      },
+      {
+       "item": "Matron's Call",
+       "slot": "Main hand",
+       "kind": "Mace",
+       "chance": null
+      },
+      {
+       "item": "Ancient Cornerstone Grimoire",
+       "slot": "Held in off-hand",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Dragonslayer's Javelin",
+       "slot": "Thrown",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Onyxia Hide Backpack",
+       "slot": "Bag",
+       "kind": "16 slot",
+       "chance": null
+      },
+      {
+       "item": "Grimoire of Shadow Ward IV",
+       "slot": "Book",
+       "kind": "Warlock",
+       "chance": null
+      },
+      {
+       "item": "Tome of Frost Ward V",
+       "slot": "Book",
+       "kind": "Mage",
+       "chance": null
+      },
+      {
+       "item": "Scale of Onyxia",
+       "slot": "Material",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Draconic for Dummies",
+       "slot": "Quest item",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Head of Onyxia",
+       "slot": "Quest item",
+       "kind": null,
+       "chance": null
+      },
+      {
+       "item": "Mature Black Dragon Sinew",
+       "slot": "Quest item",
+       "kind": null,
+       "chance": null
+      }
+     ]
     }
    ]
   }
@@ -7294,6 +8804,95 @@
     "item": "Mindseye Circle",
     "slot": "Finger",
     "kind": null,
+    "chance": null
+   }
+  ],
+  "The Barrow Deeps": [
+   {
+    "item": "Rootsilk Cuffs",
+    "slot": "Wrist",
+    "kind": "Cloth",
+    "chance": null,
+    "id": 279511
+   },
+   {
+    "item": "Ring of Feral Hunger",
+    "slot": "Finger",
+    "kind": null,
+    "chance": null,
+    "id": 279512
+   },
+   {
+    "item": "Barrow Bastion",
+    "slot": "Off hand",
+    "kind": "Shield",
+    "chance": null,
+    "id": 278992
+   },
+   {
+    "item": "Book: Gift of the Wild II",
+    "slot": "Book",
+    "kind": "Druid",
+    "chance": null
+   },
+   {
+    "item": "Codex: Prayer of Fortitude II",
+    "slot": "Book",
+    "kind": "Priest",
+    "chance": null
+   },
+   {
+    "item": "Codex: Prayer of Shadow Protection",
+    "slot": "Book",
+    "kind": "Priest",
+    "chance": null
+   },
+   {
+    "item": "Formula: Totem of Urgency",
+    "slot": "Recipe",
+    "kind": null,
+    "chance": null
+   },
+   {
+    "item": "Pattern: Cloak of Earth and Sky",
+    "slot": "Recipe",
+    "kind": null,
+    "chance": null
+   },
+   {
+    "item": "Pattern: Elderwild Waistcord",
+    "slot": "Recipe",
+    "kind": null,
+    "chance": null
+   },
+   {
+    "item": "Plans: Evergreen Shield",
+    "slot": "Recipe",
+    "kind": "Blacksmithing",
+    "chance": null
+   },
+   {
+    "item": "Plans: Greenhammer",
+    "slot": "Recipe",
+    "kind": "Blacksmithing",
+    "chance": null
+   },
+   {
+    "item": "Plans: Ironwood Blade",
+    "slot": "Recipe",
+    "kind": "Blacksmithing",
+    "chance": null
+   },
+   {
+    "item": "Plans: Lionheart Helm",
+    "slot": "Recipe",
+    "kind": "Blacksmithing",
+    "chance": null
+   },
+   {
+    "item": "Schematic: Hyper Deluxe Sniper Rifle Mk XVII",
+    "slot": "Recipe",
+    "kind": "Engineering",
     "chance": null
    }
   ]

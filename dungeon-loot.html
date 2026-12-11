@@ -149,7 +149,7 @@ details.boss.hit{animation:hit 1.8s ease-out}
 <main class="wrap">
 <section>
   <h2>End-Game Dungeon Loot</h2>
-  <p class="muted" style="margin:-6px 0 18px">What drops from every boss in the level 50+ dungeons and the three level 60 raids, in the order you meet them. Loot is still being discovered, so some lists may be incomplete (raid loot is added as it becomes known).</p>
+  <p class="muted" style="margin:-6px 0 18px">What drops from every boss in the level 50+ dungeons and the three level 60 raids, in the order you meet them. Loot is still being discovered, so some lists may be incomplete.</p>
   <div class="tiles" id="dungeons" role="group" aria-label="Dungeon or raid"></div>
   <div class="tools">
     <input type="search" id="q" placeholder="Search for an item or boss in every dungeon and raid…" aria-label="Search items and bosses">
@@ -182,7 +182,7 @@ const slotOk=i=>!sv()||i.slot===sv();
 const chance=i=>i.chance||"";
 function rows(items){
   const showC=items.some(i=>i.chance);
-  return `<div class="tw"><table class="loot"><thead><tr><th>Item</th><th>Slot</th><th>Type</th>${showC?"<th>Drop chance</th>":""}</tr></thead><tbody>${items.map(i=>`<tr><td class="it">${DSTips.span(i.item)}</td><td class="${i.slot==="Not yet discovered"?"mu":""}">${esc(i.slot==="Not yet discovered"?"Slot unknown":i.slot||"")}</td><td class="mu">${esc(i.kind||"")}</td>${showC?`<td class="mu">${esc(chance(i))}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tw"><table class="loot"><thead><tr><th>Item</th><th>Slot</th><th>Type</th>${showC?"<th>Drop chance</th>":""}</tr></thead><tbody>${items.map(i=>`<tr><td class="it">${DSTips.span(i.item,i.id)}</td><td class="${i.slot==="Not yet discovered"?"mu":""}">${esc(i.slot==="Not yet discovered"?"Slot unknown":i.slot||"")}</td><td class="mu">${esc(i.kind||"")}</td>${showC?`<td class="mu">${esc(chance(i))}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
 }
 const SKULL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-4.4 0-8 3.2-8 7.5 0 2.5 1.2 4.4 3 5.7V19c0 .6.4 1 1 1h1.5v-2h1v2h3v-2h1v2H16c.6 0 1-.4 1-1v-3.3c1.8-1.3 3-3.2 3-5.7 0-4.3-3.6-7.5-8-7.5zM8.5 12.8a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zm7 0a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zM12 13.2l1.1 2.2h-2.2z"/></svg>';
 const thumb=id=>`https://wow.zamimg.com/modelviewer/classicplus/webthumbs/npc/${id&255}/${id}.webp`;
@@ -216,7 +216,7 @@ function draw(){
       d.bosses.forEach(b=>b.items.forEach(i=>{if(slotOk(i)&&(i.item.toLowerCase().includes(q)||b.name.toLowerCase().includes(q)))hits.push({i,src:b.name,d:d.name})}));
       (TRASH[d.trashGroup]||[]).forEach(i=>{if(d===D.find(x=>x.trashGroup===d.trashGroup)&&slotOk(i)&&i.item.toLowerCase().includes(q))hits.push({i,src:"Trash",d:d.trashGroup})});
     });
-    view.innerHTML=`<div class="dhead res"><h3>Search results</h3><span class="muted">${hits.length} ${hits.length===1?"item":"items"}</span></div>`+(hits.length?`<div class="card" style="padding:0"><div class="tw" style="border:0"><table class="loot"><thead><tr><th>Item</th><th>Slot</th><th>Type</th><th>Dropped by</th></tr></thead><tbody>${hits.map(h=>`<tr><td class="it">${DSTips.span(h.i.item)}</td><td>${esc(h.i.slot==="Not yet discovered"?"Slot unknown":h.i.slot||"")}</td><td class="mu">${esc(h.i.kind||"")}</td><td>${esc(h.src)} <span class="mu">· ${esc(h.d)}</span></td></tr>`).join("")}</tbody></table></div></div>`:'<p class="empty">Nothing matches that search.</p>');
+    view.innerHTML=`<div class="dhead res"><h3>Search results</h3><span class="muted">${hits.length} ${hits.length===1?"item":"items"}</span></div>`+(hits.length?`<div class="card" style="padding:0"><div class="tw" style="border:0"><table class="loot"><thead><tr><th>Item</th><th>Slot</th><th>Type</th><th>Dropped by</th></tr></thead><tbody>${hits.map(h=>`<tr><td class="it">${DSTips.span(h.i.item,h.i.id)}</td><td>${esc(h.i.slot==="Not yet discovered"?"Slot unknown":h.i.slot||"")}</td><td class="mu">${esc(h.i.kind||"")}</td><td>${esc(h.src)} <span class="mu">· ${esc(h.d)}</span></td></tr>`).join("")}</tbody></table></div></div>`:'<p class="empty">Nothing matches that search.</p>');
     $("toggle").hidden=true;return;
   }
   $("toggle").hidden=false;
