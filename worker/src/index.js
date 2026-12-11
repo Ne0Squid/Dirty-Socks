@@ -438,29 +438,50 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Blizzard's post HTML -> Discord Markdown. Only formatting survives (safeHtml drops everything else); links keep only https addresses.
 function discordMd(cooked) {
-  let depth = 0;
-  let t = safeHtml(cooked)
+  const t = safeHtml(cooked)
     .replace(/<a href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, u, label) => { const x = label.replace(/<[^>]*>/g, "").trim(); return x ? `[${x}](${u})` : u; })
-    .replace(/<\/?a>/gi, "")
-    .replace(/<(\/?)([a-z][a-z0-9]*)>/gi, (m, close, tag) => {
-      tag = tag.toLowerCase();
-      if (tag === "ul" || tag === "ol") { depth = Math.max(0, depth + (close ? -1 : 1)); return close && depth === 0 ? "\n\n" : ""; }
-      if (tag === "li") return close ? "" : "\n" + "  ".repeat(Math.max(0, depth - 1)) + "- ";
-      if (tag === "p" || tag === "blockquote") return close ? "\n\n" : "";
-      if (/^h[1-6]$/.test(tag)) return close ? "**\n\n" : "\n**";
-      if (tag === "strong" || tag === "b") return "**";
-      if (tag === "em" || tag === "i") return "*";
-      if (tag === "code") return "`";
-      if (tag === "br" || tag === "hr") return "\n";
-      return "";
-    });
-  return decode(t).replace(/[ \t]+\n/g, "\n").replace(/^(\s*- )\s*\n+/gm, "$1").replace(/\n{3,}/g, "\n\n").trim();
+    .replace(/<\/?a>/gi, "");
+  // Builds a list of lines: bullets ("li", with their nesting depth), headings ("h": a bold line that stands alone) and paragraphs ("p").
+  const lines = []; let buf = "", depth = 0, kind = null;
+  const flush = () => {
+    const text = decode(buf).replace(/[ \t]*\n[ \t]*/g, "\n").replace(/ {2,}/g, " ").trim(); buf = "";
+    if (!text) return;
+    if (kind === "li") lines.push({ k: "li", d: Math.max(1, depth), text });
+    else lines.push({ k: kind === "h" || /^\*\*[^*\n]+\*\*$/.test(text) ? "h" : "p", text });
+  };
+  for (const tok of t.split(/(<\/?[a-z][a-z0-9]*>)/i)) {
+    const m = /^<(\/?)([a-z][a-z0-9]*)>$/i.exec(tok);
+    if (!m) { buf += tok.replace(/\s+/g, " "); continue; }   // the source's own line breaks and indents are only spacing
+    const close = !!m[1], tag = m[2].toLowerCase();
+    if (tag === "ul" || tag === "ol") { flush(); depth = Math.max(0, depth + (close ? -1 : 1)); kind = null; }
+    else if (tag === "li") { flush(); kind = close ? null : "li"; }
+    else if (tag === "p" || tag === "blockquote") { if (kind === "li") { if (!close && buf.trim()) buf += "\n"; } else { flush(); kind = null; } }
+    else if (/^h[1-6]$/.test(tag)) { flush(); kind = close ? null : "h"; if (!close) buf = ""; else { flush(); kind = null; } }
+    else if (tag === "strong" || tag === "b") buf += kind === "h" ? "" : "**";
+    else if (tag === "em" || tag === "i") buf += "*";
+    else if (tag === "code") buf += "`";
+    else if (tag === "br") buf += kind === "li" ? "\n" : " ";
+    else if (tag === "hr") flush();
+  }
+  flush();
+  // Bullets sit directly under each other and sub-bullets are indented two spaces per level; a blank line only separates a block of bullets from the
+  // heading or paragraph around it, and a heading is bold with its bullets right underneath.
+  let out = "";
+  lines.forEach((l, i) => {
+    const prev = lines[i - 1];
+    const text = l.k === "h" ? (/^\*\*[^\n]*\*\*$/.test(l.text) ? l.text : `**${l.text}**`) : l.text;
+    const pad = "  ".repeat(l.k === "li" ? l.d - 1 : 0);
+    const body = l.k === "li" ? pad + "- " + text.replace(/\n/g, "\n" + pad + "  ") : text;
+    if (i) out += prev.k === "h" && l.k !== "p" ? "\n" : prev.k === "li" && l.k === "li" ? "\n" : prev.k === "h" && l.k === "h" ? "\n" : "\n\n";
+    out += body;
+  });
+  return out.trim();
 }
 // Splits at line ends so no message is longer than Discord allows.
 function chunkText(text, n = PATCH_CHUNK) {
   const out = [];
   while (text.length > n) {
-    let cut = text.lastIndexOf("\n", n); if (cut < n / 2) cut = text.lastIndexOf(" ", n); if (cut < n / 2) cut = n;
+    let cut = text.lastIndexOf("\n\n", n); if (cut < n / 2) cut = text.lastIndexOf("\n", n); if (cut < n / 2) cut = text.lastIndexOf(" ", n); if (cut < n / 2) cut = n;
     out.push(text.slice(0, cut).trimEnd()); text = text.slice(cut).trimStart();
   }
   if (text) out.push(text);

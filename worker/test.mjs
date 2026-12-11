@@ -737,6 +737,13 @@ console.log("patch notes -> discord");
   await worker.patchFeedRun(e1); ok(sent.length === 1, "Discord's rate limit is waited out and the message still goes");
   discord = "ok";
 
+  // layout: bullets sit directly under each other, sub-bullets are indented under their heading, blank lines only around headings and paragraphs
+  forum = [mkPost(91000007, 30), ...forum];
+  bodies[91000007] = "<p><strong>December 8, 2026</strong></p>\n<h3>Raids</h3>\n<ul>\n<li>\n<p><strong>Ancient of Decay</strong></p>\n<ul>\n<li>Health reduced by 20%.</li>\n<li>Mycosis damage reduced by 20%.</li>\n</ul>\n</li>\n<li>\n<p><strong>Gharalis</strong></p>\n<ul>\n<li>Boiling Scream damage reduced by 10%.</li>\n</ul>\n</li>\n</ul>\n<h3>Enemies</h3>\n<ul>\n<li>Felblood Scar - Ashen Acolyte will not always Shadow Bolt you.</li>\n<li>Riverglades - Reduced the healing.</li>\n</ul>";
+  sent.length = 0; await worker.patchFeedRun(e1);
+  { const d = (sent[0] && sent[0].embeds[0].description) || "", body = d.slice(d.indexOf("**December 8, 2026**"));
+    ok(body === "**December 8, 2026**\n**Raids**\n- **Ancient of Decay**\n  - Health reduced by 20%.\n  - Mycosis damage reduced by 20%.\n- **Gharalis**\n  - Boiling Scream damage reduced by 10%.\n\n**Enemies**\n- Felblood Scar - Ashen Acolyte will not always Shadow Bolt you.\n- Riverglades - Reduced the healing.", "Discord notes are compact: bullets stacked, sub-bullets indented, a name and its bullets kept together", JSON.stringify(body)); }
+
   // Blizzard down: nothing happens, nothing breaks
   blizzard = "down"; sent.length = 0; const r = await worker.patchFeedRun(e1); ok(r.skipped === "blizzard" && sent.length === 0, "Blizzard's forum down: the run is skipped quietly"); blizzard = "ok";
 
