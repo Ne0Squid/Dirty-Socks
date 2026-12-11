@@ -1,5 +1,5 @@
 // Run: node tests/test-raid-loot.mjs   (checks scripts/raid-loot.mjs merges wowtbc raid loot into the Dungeon Loot data correctly)
-import { toItem, bossLoot, mergeRaid } from "../scripts/raid-loot.mjs";
+import { toItem, bossLoot, mergeRaid, verifyIds, wowheadName } from "../scripts/raid-loot.mjs";
 let pass = 0, fail = 0;
 const ok = (c, name, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "  ok  " : " FAIL "} ${name}${c ? "" : "  " + extra}`); };
 
@@ -29,4 +29,13 @@ ok(items.some(i => i.item === "Brand New Boots" && i.id === 5 && i.kind === "Mai
 ok(trash.length === 1 && trash[0].id === 6, "raid trash is merged into the trash list");
 ok(log.length > 0 && mergeRaid(entry, trash, loot).length === 0, "a second run changes nothing");
 ok(entry.bosses[0].items.length === 6, "no duplicates after two runs");
+// Wowhead check
+const lists = [[{ item: "Right One", id: 10 }, { item: "Wrong One", id: 11 }, { item: "Gone", id: 12 }, { item: "Wolf's Fang", id: 13 }, { item: "No Id" }], [{ item: "Asked Later", id: 14 }]];
+const names = { 10: "Right One", 11: "Something Else", 12: null, 13: "Wolf’s Fang", 14: undefined };
+const vlog = await verifyIds(lists, async id => names[id]);
+ok(lists[0][0].id === 10 && lists[0][3].id === 13, "keeps ids Wowhead agrees with (curly apostrophes included)");
+ok(lists[0][1].id === undefined && lists[0][2].id === undefined, "drops ids Wowhead names differently or does not know");
+ok(lists[1][0].id === 14 && vlog.some(l => l.includes("could not ask")), "an id Wowhead could not be asked about is kept");
+const mk = (status, body) => async () => ({ status, ok: status < 300, json: async () => body });
+ok(await wowheadName(1, mk(200, { name: "X" })) === "X" && await wowheadName(1, mk(404, null)) === null, "reads Wowhead's name, and a 404 means no such item");
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

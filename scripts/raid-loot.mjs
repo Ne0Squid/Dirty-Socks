@@ -4,6 +4,8 @@
 //   - adds the Wowhead item id to every raid item (so the Dungeon Loot page links it and shows the Wowhead tooltip)
 //   - fills in a missing item type (Cloth/Leather/Mail/Plate, weapon kind) and adds items wowtbc lists that the page does not have yet
 //   - never removes an item, and never touches the dungeons
+// Every id is then checked against Wowhead's Forever tooltip service (nether.wowhead.com): if Wowhead names the id as a different
+// item, the id is dropped (the page falls back to plain text rather than linking the wrong item). Network errors never drop an id.
 // --check only reports what would change (exit code 1 if anything would).
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -57,6 +59,34 @@ export function mergeRaid(entry, trashList, loot) {
   return log;
 }
 
+// Wowhead's own name for an item id: a string, null if Wowhead says there is no such item, undefined if it could not be asked.
+export async function wowheadName(id, get = fetch) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await get(`https://nether.wowhead.com/forever/tooltip/item/${id}`);
+      if (r.status === 404) return null;
+      if (r.ok) { const j = await r.json(); if (j && typeof j.name === "string") return j.name; if (j && j.error) return null; }
+    } catch (e) { /* try again */ }
+    await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+  }
+  return undefined;
+}
+
+// Check every id in `lists` (arrays of items) against Wowhead; drops ids Wowhead names differently. Returns descriptions.
+export async function verifyIds(lists, name = wowheadName, parallel = 8) {
+  const items = lists.flat().filter(i => i.id), log = [];
+  let next = 0, unknown = 0;
+  await Promise.all(Array.from({ length: Math.min(parallel, items.length) }, async () => {
+    while (next < items.length) {
+      const it = items[next++], got = await name(it.id);
+      if (got === undefined) unknown++;
+      else if (got === null || norm(got) !== norm(it.item)) { log.push(`Wowhead says id ${it.id} is ${got === null ? "unknown" : `"${got}"`}, not ${it.item}: id removed`); delete it.id; }
+    }
+  }));
+  if (unknown) log.push(`could not ask Wowhead about ${unknown} item(s) this time`);
+  return log;
+}
+
 async function pageData(slug) {
   const r = await fetch(`https://wowtbc.gg/page-data/warcraftforever/loot-tables/raids/${slug}/page-data.json`);
   if (!r.ok) throw new Error(`${slug}: HTTP ${r.status}`);
@@ -72,6 +102,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const log = mergeRaid(entry, R.trash && (data.trash[R.trash] ||= []), bossLoot(await pageData(R.slug)));
     console.log(`${R.name}: ${log.length ? log.join("; ") : "up to date"}`); all.push(...log);
   }
+  const raids = data.dungeons.filter(d => RAIDS.some(R => R.name === d.name));
+  const bad = await verifyIds([...raids.flatMap(d => d.bosses.map(b => b.items)), ...RAIDS.filter(R => R.trash).map(R => data.trash[R.trash] || [])]);
+  console.log(`Wowhead check: ${bad.length ? bad.join("; ") : "every id matches"}`);
+  all.push(...bad.filter(l => l.includes("removed")));
   if (all.length && !process.argv.includes("--check")) { data.updated = new Date().toISOString().slice(0, 10); writeFileSync(file, JSON.stringify(data, null, 1) + "\n"); console.log(`wrote ${all.length} change(s)`); }
   process.exit(process.argv.includes("--check") && all.length ? 1 : 0);
 }
