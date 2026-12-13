@@ -15,7 +15,7 @@ export const RAIDS = [
   { name: "Hyjal Summit", slug: "hyjal-summit" },
   { name: "Onyxia's Lair", slug: "onyxia-s-lair" },
 ];
-const BOSS_ALIAS = { "deepscar matriarch": "chillhowl" }; // the site and wowtbc name the first Barrow boss differently
+const BOSS_ALIAS = { "deepscar matriarch": "chillhowl" }; // the wiki calls the first Barrow boss the Deepscar Matriarch; the game and wowtbc call it Chillhowl
 const norm = s => String(s || "").replace(/[’‘]/g, "'").toLowerCase().trim();
 const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const TOKEN_SLOT = [[/helm/i, "Head"], [/pauldrons/i, "Shoulder"], [/chestguard/i, "Chest"], [/boots/i, "Feet"], [/gauntlets|gloves/i, "Hands"], [/leggings|legguards/i, "Legs"], [/bracers/i, "Wrist"], [/belt|girdle/i, "Waist"]];
