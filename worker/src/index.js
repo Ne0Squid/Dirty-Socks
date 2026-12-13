@@ -516,6 +516,27 @@ function patchMessages(env, entry, text) {
 }
 
 // Remembers how the last run went, so /api/patch-feed can say why nothing arrived (it never shows the webhook itself).
+// ---- Hourly start of the "Update guild data" GitHub job. GitHub's own schedule skips runs for hours at a time, so every hour (at :30) this
+// asks GitHub to start the job. Needs the GH_DISPATCH_TOKEN secret (a fine-grained token with Actions: read and write on the repo); without it nothing happens.
+// The job never runs twice at once, so a run GitHub starts by itself on top of this is harmless. /api/guild-trigger says how the last call went (never the token).
+const GUILD_WORKFLOW = "update-guild-data.yml";
+async function guildTrigger(env) {
+  const token = String(env.GH_DISPATCH_TOKEN || "").trim(); let r;
+  if (!token) r = { skipped: "no GH_DISPATCH_TOKEN secret" };
+  else try {
+    const repo = /^[\w.-]+\/[\w.-]+$/.test(env.GITHUB_REPO || "") ? env.GITHUB_REPO : "Ne0Squid/Dirty-Socks";
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${GUILD_WORKFLOW}/dispatches`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "dirty-socks-worker", "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    r = { status: res.status, ok: res.status === 204 };
+    if (!r.ok) r.why = clean(await res.text().catch(() => ""), 160);
+  } catch (e) { r = { error: String((e && e.message) || e).slice(0, 160) }; }
+  try { await db(env).put("guildtrigger", { at: new Date().toISOString(), ...r }); } catch {}
+  return r;
+}
+
 async function patchFeedRun(env) {
   let r; hookWhy = "";
   try { r = await patchFeedRun0(env); } catch (e) { r = { error: String(e && e.message || e).slice(0, 200) }; }
@@ -800,6 +821,7 @@ export default {
       else if (url.pathname === "/api/blue-posts" && req.method === "GET") res = await publicBluePosts(env, ctx);
       else if (url.pathname === "/api/patch-latest" && req.method === "GET") res = await publicPatchLatest(env, ctx);
       else if (url.pathname.startsWith("/api/blue-post/") && req.method === "GET") res = await publicBluePost(env, url.pathname.slice("/api/blue-post/".length));
+      else if (url.pathname === "/api/guild-trigger" && req.method === "GET") res = json({ tokenSet: !!String(env.GH_DISPATCH_TOKEN || "").trim(), lastRun: (await db(env).get("guildtrigger")) || null }, 200, { "Cache-Control": "no-store" });
       else if (url.pathname === "/api/patch-feed" && req.method === "GET") res = json({ webhookSet: !!String(env.DISCORD_PATCH_WEBHOOK_URL || "").trim(), lastRun: (await db(env).get("patchrun")) || null }, 200, { "Cache-Control": "no-store" });
       else if (url.pathname === "/api/news" && req.method === "GET") res = await publicNews(env, url);
       else if (url.pathname.startsWith("/api/news/post/") && req.method === "GET") res = await publicPostBySlug(env, url.pathname.slice("/api/news/post/".length));
@@ -815,6 +837,10 @@ export default {
     return out;
   },
   // Cloudflare's cron trigger (wrangler.toml): look for new Blizzard patch notes and send them to Discord.
-  async scheduled(event, env, ctx) { ctx.waitUntil(patchFeedRun(env).catch(() => {})); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(patchFeedRun(env).catch(() => {}));
+    if (new Date(event.scheduledTime || Date.now()).getUTCMinutes() === 30) ctx.waitUntil(guildTrigger(env).catch(() => {}));
+  },
   patchFeedRun,   // exported on the default object so tests can run it directly
+  guildTrigger,
 };

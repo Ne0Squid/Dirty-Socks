@@ -675,6 +675,7 @@ console.log("patch notes -> discord");
   const sample = JSON.parse((await import("node:fs")).readFileSync(new URL("../tests/fixtures/blue-posts-sample.json", import.meta.url), "utf8")).posts;
   const HOOK = "https://discord.com/api/webhooks/123456789012345678/abc-DEF_ghi123";
   const baseFetch = globalThis.fetch, realSleep = globalThis.setTimeout;
+  const gh = Object.assign([], { reply: 204 });
   let forum = [], sent = [], discord = "ok", bodies = {}, blizzard = "ok";
   globalThis.fetch = async (input, init = {}) => {
     const u = new URL(typeof input === "string" ? input : input.url ?? String(input));
@@ -683,6 +684,7 @@ console.log("patch notes -> discord");
       if (discord === "429" && !sent.__tried) { sent.__tried = true; return new Response(JSON.stringify({ retry_after: 0.2 }), { status: 429 }); }
       sent.push(JSON.parse(init.body)); return new Response(null, { status: 204 });
     }
+    if (u.hostname === "api.github.com") { gh.push({ url: u.href, init }); return new Response(gh.reply === 204 ? null : JSON.stringify({ message: "Resource not accessible by personal access token" }), { status: gh.reply }); }
     if (u.hostname !== "us.forums.blizzard.com") return baseFetch(input, init);
     if (blizzard === "down") throw new Error("network");
     if (u.pathname.startsWith("/en/wow/posts/")) { const id = u.pathname.match(/(\d+)\.json/)[1]; return new Response(JSON.stringify({ id: +id, cooked: bodies[id] ?? "<p>Full text</p>", updated_at: "2026-12-08T00:00:00Z" }), { status: 200 }); }
@@ -743,6 +745,17 @@ console.log("patch notes -> discord");
   sent.length = 0; await worker.patchFeedRun(e1);
   { const d = (sent[0] && sent[0].embeds[0].description) || "", body = d.slice(d.indexOf("**December 8, 2026**"));
     ok(body === "**December 8, 2026**\n**Raids**\n- **Ancient of Decay**\n  - Health reduced by 20%.\n  - Mycosis damage reduced by 20%.\n- **Gharalis**\n  - Boiling Scream damage reduced by 10%.\n\n**Enemies**\n- Felblood Scar - Ashen Acolyte will not always Shadow Bolt you.\n- Riverglades - Reduced the healing.", "Discord notes are compact: bullets stacked, sub-bullets indented, a name and its bullets kept together", JSON.stringify(body)); }
+
+  // hourly start of the GitHub guild-data job
+  { const e0 = mk(); gh.length = 0; const r0 = await worker.guildTrigger(e0); ok(r0.skipped && gh.length === 0, "no GH_DISPATCH_TOKEN: nothing is sent to GitHub");
+    const e2 = mk({ GH_DISPATCH_TOKEN: "ghp_testtoken" }); gh.reply = 204; const r2 = await worker.guildTrigger(e2);
+    ok(r2.ok && gh.length === 1 && gh[0].url === "https://api.github.com/repos/Ne0Squid/Dirty-Socks/actions/workflows/update-guild-data.yml/dispatches" && gh[0].init.method === "POST" && gh[0].init.headers.Authorization === "Bearer ghp_testtoken" && JSON.parse(gh[0].init.body).ref === "main", "with the token it asks GitHub to run the guild-data job on main", JSON.stringify(gh[0]));
+    const st = await (await worker.fetch(new Request("https://worker.test/api/guild-trigger"), e2, { waitUntil() {} })).text(); ok(JSON.parse(st).tokenSet === true && JSON.parse(st).lastRun.ok === true && !st.includes("ghp_"), "the status page says how the last call went, without the token", st);
+    gh.reply = 403; const r3 = await worker.guildTrigger(e2); ok(!r3.ok && r3.status === 403 && r3.why, "a refusal from GitHub is recorded with the reason");
+    gh.length = 0; gh.reply = 204; const ctx0 = { waitUntil: (p) => p.catch(() => {}) };
+    await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 8, 30) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50)); const at30 = gh.length;
+    await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 8, 15) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50));
+    ok(at30 === 1 && gh.length === 1, "the cron starts the job at :30 only, not at the other quarter-hours"); }
 
   // Blizzard down: nothing happens, nothing breaks
   blizzard = "down"; sent.length = 0; const r = await worker.patchFeedRun(e1); ok(r.skipped === "blizzard" && sent.length === 0, "Blizzard's forum down: the run is skipped quietly"); blizzard = "ok";

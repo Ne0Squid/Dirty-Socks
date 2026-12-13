@@ -21,6 +21,7 @@ jobs:
       DISCORD_NEWS_WEBHOOK_URL: ${{ secrets.DISCORD_NEWS_WEBHOOK_URL }}   # optional: new news posts
       DISCORD_PATCH_WEBHOOK_URL: ${{ secrets.DISCORD_PATCH_WEBHOOK_URL }}   # optional: Blizzard patch notes (a secret added in the Cloudflare dashboard is kept either way)
       WEB_ADMIN_SUBS: ${{ secrets.WEB_ADMIN_SUBS }}   # optional: who may post news (kept secret)
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}   # optional: lets the worker start the hourly guild-data job on time
     steps:
       - uses: actions/checkout@v4
 
@@ -54,6 +55,7 @@ jobs:
             if [ -n "$DISCORD_NEWS_WEBHOOK_URL" ]; then echo DISCORD_NEWS_WEBHOOK_URL; fi
             if [ -n "$DISCORD_PATCH_WEBHOOK_URL" ]; then echo DISCORD_PATCH_WEBHOOK_URL; fi
             if [ -n "$WEB_ADMIN_SUBS" ]; then echo WEB_ADMIN_SUBS; fi
+            if [ -n "$GH_DISPATCH_TOKEN" ]; then echo GH_DISPATCH_TOKEN; fi
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
@@ -73,6 +75,7 @@ jobs:
           DISCORD_NEWS_WEBHOOK_URL: ${{ secrets.DISCORD_NEWS_WEBHOOK_URL }}
           DISCORD_PATCH_WEBHOOK_URL: ${{ secrets.DISCORD_PATCH_WEBHOOK_URL }}
           WEB_ADMIN_SUBS: ${{ secrets.WEB_ADMIN_SUBS }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
 
       # Running the workflow by hand (Actions -> Deploy login worker -> Run workflow) also posts one test message.
       - name: Send a test message to Discord
