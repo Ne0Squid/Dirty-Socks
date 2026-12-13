@@ -181,6 +181,8 @@ function raidFirst(raid,bk){
     if(!(place&&dkey(place)===dkey(raid.name))&&!boss)continue;
     if(!best||t<best.t)best={t,boss:boss?boss[0]:stat.replace(/\s*\([^)]*\)\s*$/,"").replace(/\s+kills?$/i,"")};
   }
+  // kills ticked by hand in js/raids.js (Blizzard has not reported them); on a tie the boss listed first wins
+  for(const b of raid.bosses){const n=Array.isArray(b)?b[0]:b,t=(DS_RAIDS.byHand||{})[n];if(t!=null&&(!best||t<best.t))best={t,boss:n}}
   return best;
 }
 function drawDungeons(bk){
