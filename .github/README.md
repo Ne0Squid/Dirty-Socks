@@ -14,11 +14,51 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 | `news/` | Static news pages, rebuilt nightly by `scripts/build-news.mjs` (don't edit by hand). |
 | `images/` | Pictures used by the pages. |
 | `worker/` | The Cloudflare Worker (Battle.net login, sign-ups, news, BiS ticks). See `worker/README.md`. |
-| `scripts/` | Scripts the workflows run (guild data, item stats, patch-notes feed, news page builder) and `wowhead-bis.mjs`, the Pre-Raid BiS refresher (see below). |
-| `tests/` | Tests for the news formatter, the news builder, the character data and the BiS refresher. |
+| `scripts/` | Scripts the workflows run (guild data, item stats, raid loot, patch-notes feed, news page builder) and `wowhead-bis.mjs`, the Pre-Raid BiS refresher (see below). |
+| `tests/` | Tests for the news formatter, the news builder, the character data, the raid loot refresher and the BiS refresher. |
 | `.github/workflows/` | The scheduled and push-triggered jobs. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `google*.html` | Domain, crawler and search-console files. They must stay in the root. |
 | `hotfixes.html`, `recruitment.html` | Small redirect pages for old links. Keep them so old bookmarks still work. |
+
+## What runs by itself
+
+| Job | When | What it does |
+|---|---|---|
+| **Update guild data** (`update-guild-data.yml`) | Every hour at :30, started by the Worker, plus GitHub's own hourly schedule as a backup | Reads the guild from Blizzard and writes `guild-data.json` and `characters/`. |
+| **Update raid loot** (`update-raid-loot.yml`) | 05:30 and 17:30 UTC, started by the Worker, plus GitHub's own schedule as a backup | `scripts/raid-loot.mjs` reads wowtbc.gg's raid loot tables and adds new items and Wowhead ids to `data/dungeon-loot.json`. It never removes items, and drops an id if Wowhead's name for it differs. |
+| **Update item stats** | Daily 09:17 | Refreshes `data/item-stats.json`. |
+| **Build news pages** | Nightly | Rebuilds `news/`. |
+| **Deploy login worker** | On every push to `worker/**` | Runs `node worker/test.mjs`, then uploads the Worker and its secrets to Cloudflare. |
+| Discord patch-notes feed | Worker cron every 15 minutes | Posts new Blizzard hotfix notes to Discord. Status at `/api/patch-feed`. |
+
+GitHub's own schedules are unreliable (it skips runs, sometimes for hours), which is why the Worker starts the two data jobs itself. To run any job by hand: repo **Actions** tab, pick the workflow, **Run workflow**.
+
+Status of the Worker's triggers: `https://dirty-socks-login.andrew15butt.workers.dev/api/guild-trigger` shows `lastRun` (guild data) and `raidLoot` (raid loot) with the time and HTTP status of the last start. `204` is fine. It never shows the token.
+
+## Secrets (repo Settings, Secrets and variables, Actions)
+
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`, `SESSION_SECRET`, `DISCORD_WEBHOOK_URL`, `DISCORD_NEWS_WEBHOOK_URL`, `DISCORD_PATCH_WEBHOOK_URL`, `WEB_ADMIN_SUBS`, `GH_DISPATCH_TOKEN`. The Deploy login worker job copies them to Cloudflare, so after changing one, run that workflow (Actions tab) or push any change under `worker/`.
+
+`GH_DISPATCH_TOKEN` is a fine-grained GitHub token (this repo only, Actions: read and write) that lets the Worker start the jobs above. It was created in December 2026 and **expires after at most a year**. When it does, `/api/guild-trigger` shows `401` under `lastRun`, and the jobs fall back to GitHub's unreliable schedule. To renew: GitHub, Settings, Developer settings, Fine-grained tokens, regenerate it, replace the secret, and run Deploy login worker.
+
+## Hand edits
+
+- **Tick a raid boss as killed:** Blizzard doesn't send raid kill stats for this expansion yet, so `js/raids.js` has `DS_RAIDS.byHand`, for example `"Chillhowl": Date.parse("2026-12-12T12:00:00-05:00")`. The home page then shows "Cleared <date>" and the Hall of Fame lists the earliest one as the first kill. Remove an entry once Blizzard's data catches up if you want it to come from there.
+- **Raid roster pins:** `data/raid-roster.json`.
+- **Dungeon and raid loot:** `data/dungeon-loot.json`. The refresher only adds, so hand-added items stay.
+- **BiS lists:** `data/bis.json` (normally written by the refresh below).
+
+## Without Claude
+
+Everything above keeps running with no Claude involved. Only the weekly BiS refresh uses a Claude scheduled task (Wednesdays about 2:23 PM Eastern, on the officer's PC). If it stops, the site just keeps the last BiS lists. To refresh by hand, do the steps under "How a refresh works" below in a Chrome tab on wowhead.com (import `https://www.dirtysocks.net/scripts/wowhead-bis.mjs`, call `startRefresh`, then `download`), then in a checkout run `node scripts/wowhead-bis.mjs apply <patch.json>`, the tests, commit and push. That needs Node and git on your own computer.
+
+## When something fails
+
+1. Actions tab: open the red run and read the failing step.
+2. A Deploy login worker failure is usually a failing test or a bad secret; the log says which.
+3. Update guild data failing with 401/403 from Blizzard means the Blizzard client id or secret is wrong or was reset.
+4. Update raid loot failing at wowtbc.gg means that site is down or changed its layout; the old data stays.
+5. The site itself is only static files, so a failed job never takes it down.
 
 ## Running the checks
 
@@ -29,6 +69,8 @@ node tests/test-build-news.mjs
 node tests/test-character-data.mjs
 node tests/test-wowhead-bis.mjs
 node tests/test-blue-posts.mjs
+node tests/test-raid-loot.mjs
+node scripts/raid-loot.mjs --check   # compare data/dungeon-loot.json with wowtbc.gg (changes nothing)
 node scripts/wowhead-bis.mjs check     # is data/bis.json still well-formed?
 ```
 
