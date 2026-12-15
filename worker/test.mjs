@@ -755,7 +755,12 @@ console.log("patch notes -> discord");
     gh.length = 0; gh.reply = 204; const ctx0 = { waitUntil: (p) => p.catch(() => {}) };
     await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 8, 30) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50)); const at30 = gh.length;
     await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 8, 15) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50));
-    ok(at30 === 1 && gh.length === 1, "the cron starts the job at :30 only, not at the other quarter-hours"); }
+    ok(at30 === 1 && gh.length === 1, "the cron starts the job at :30 only, not at the other quarter-hours");
+    gh.length = 0; await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 17, 30) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50));
+    ok(gh.length === 2 && gh.some((c) => c.url.includes("update-guild-data.yml")) && gh.some((c) => c.url.includes("update-raid-loot.yml")), "at 05:30 and 17:30 UTC it also starts the raid loot job");
+    gh.length = 0; await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 13, 9, 30) }, e2, ctx0); await new Promise((r) => setTimeout(r, 50));
+    ok(gh.length === 1 && gh[0].url.includes("update-guild-data.yml"), "at other hours only the guild data job is started");
+    const st2 = JSON.parse(await (await worker.fetch(new Request("https://worker.test/api/guild-trigger"), e2, { waitUntil() {} })).text()); ok(st2.raidLoot && st2.raidLoot.ok === true, "the status page also shows the last raid loot call"); }
 
   // Blizzard down: nothing happens, nothing breaks
   blizzard = "down"; sent.length = 0; const r = await worker.patchFeedRun(e1); ok(r.skipped === "blizzard" && sent.length === 0, "Blizzard's forum down: the run is skipped quietly"); blizzard = "ok";
