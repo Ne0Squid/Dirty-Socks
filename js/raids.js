@@ -6,7 +6,11 @@ window.DS_RAIDS={
   byHand:{
     "Chillhowl":Date.parse("2026-12-12T12:00:00-05:00"), // The Barrow Deeps, first kill
     "Khalith the Dreadspinner":Date.parse("2026-12-12T12:00:00-05:00"),
-    "Elder Tangleclaw":Date.parse("2026-12-15T12:00:00-05:00")
+    "Elder Tangleclaw":Date.parse("2026-12-15T12:00:00-05:00"),
+    "Bandalar":Date.parse("2026-12-16T12:00:00-05:00"), // Hyjal Summit, first kill
+    "Ancient of Decay":Date.parse("2026-12-16T12:00:00-05:00"),
+    "Time-Lost Battalion":Date.parse("2026-12-16T12:00:00-05:00"),
+    "Kathris the Haunted":Date.parse("2026-12-16T12:00:00-05:00")
   },
   open:new Date("2026-12-09T18:00:00-05:00"), // raids unlock for level 60 characters: 6:00 PM Eastern (EST), the same moment for everyone, whatever their time zone
   raids:[ // bosses: a name, or [name, ...other words the kill statistic might use]
