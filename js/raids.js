@@ -5,7 +5,8 @@ window.DS_RAIDS={
   // The home page ticks them off with "Cleared <date>" and the Hall of Fame counts them for the raid's first kill. A kill Blizzard reports itself always wins.
   byHand:{
     "Chillhowl":Date.parse("2026-12-12T12:00:00-05:00"), // The Barrow Deeps, first kill
-    "Khalith the Dreadspinner":Date.parse("2026-12-12T12:00:00-05:00")
+    "Khalith the Dreadspinner":Date.parse("2026-12-12T12:00:00-05:00"),
+    "Elder Tangleclaw":Date.parse("2026-12-15T12:00:00-05:00")
   },
   open:new Date("2026-12-09T18:00:00-05:00"), // raids unlock for level 60 characters: 6:00 PM Eastern (EST), the same moment for everyone, whatever their time zone
   raids:[ // bosses: a name, or [name, ...other words the kill statistic might use]
