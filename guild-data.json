@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T04:30:33.360Z",
+  "generated": "2026-12-19T05:30:34.303Z",
   "guild": {
     "name": "Dirty Socks",
     "faction": "Horde"
@@ -698,7 +698,7 @@
     {
       "name": "Restoangel",
       "surname": "Inresponse",
-      "level": 47,
+      "level": 48,
       "cls": "Priest",
       "color": "#c8c8c8",
       "rank": 4,
@@ -968,6 +968,43 @@
       "ilvl": 4
     },
     {
+      "name": "Needmore",
+      "surname": "Zyns",
+      "level": 13,
+      "cls": "Priest",
+      "color": "#c8c8c8",
+      "rank": 4,
+      "hk": 0,
+      "spec": "Shadow Magic",
+      "professions": [
+        {
+          "name": "Engineering",
+          "skill": 150,
+          "max": 150,
+          "primary": true
+        },
+        {
+          "name": "Alchemy",
+          "skill": 150,
+          "max": 150,
+          "primary": true
+        },
+        {
+          "name": "Cooking",
+          "skill": 1,
+          "max": 75,
+          "primary": false
+        },
+        {
+          "name": "First Aid",
+          "skill": 27,
+          "max": 75,
+          "primary": false
+        }
+      ],
+      "ilvl": null
+    },
+    {
       "name": "Neo",
       "surname": "Squid",
       "level": 12,
@@ -1003,43 +1040,6 @@
         }
       ],
       "ilvl": 3
-    },
-    {
-      "name": "Needmore",
-      "surname": "Zyns",
-      "level": 12,
-      "cls": "Priest",
-      "color": "#c8c8c8",
-      "rank": 4,
-      "hk": 0,
-      "spec": "Shadow Magic",
-      "professions": [
-        {
-          "name": "Engineering",
-          "skill": 150,
-          "max": 150,
-          "primary": true
-        },
-        {
-          "name": "Alchemy",
-          "skill": 150,
-          "max": 150,
-          "primary": true
-        },
-        {
-          "name": "Cooking",
-          "skill": 1,
-          "max": 75,
-          "primary": false
-        },
-        {
-          "name": "First Aid",
-          "skill": 27,
-          "max": 75,
-          "primary": false
-        }
-      ],
-      "ilvl": null
     },
     {
       "name": "Parttimedad",
@@ -1931,7 +1931,7 @@
         "cameron-croucher": 41,
         "swiftx-shadow": 60,
         "wind-tank": 60,
-        "restoangel-inresponse": 47,
+        "restoangel-inresponse": 48,
         "the-parttimedad": 43,
         "squid-tanks": 34,
         "toppsy-turvy": 33,
@@ -1939,8 +1939,8 @@
         "george-oleary": 15,
         "lloyd-carr": 14,
         "ember-highland": 13,
+        "needmore-zyns": 13,
         "neo-squid": 12,
-        "needmore-zyns": 12,
         "parttimedad-parttimedad": 5,
         "threesixty-noscópe": 4
       }
@@ -2051,18 +2051,18 @@
       "Smelt Silver": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow",
         "the-parttimedad"
       ],
       "Smelt Copper": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
+        "capo-shoots",
         "rowdy-highland",
+        "mrs-capo",
         "swiftx-shadow",
         "the-parttimedad",
         "lloyd-carr"
@@ -2070,8 +2070,8 @@
       "Smelt Gold": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow"
       ],
       "Mining": [
@@ -2079,12 +2079,12 @@
         "needmore-beers",
         "scott-frost",
         "scott-frost",
-        "capo-shoots",
-        "capo-shoots",
         "hotdog-nomustard",
         "hotdog-nomustard",
-        "mrs-capo",
+        "capo-shoots",
+        "capo-shoots",
         "rowdy-highland",
+        "mrs-capo",
         "swiftx-shadow",
         "swiftx-shadow",
         "the-parttimedad",
@@ -2093,38 +2093,38 @@
       "Smelt Iron": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow"
       ],
       "Smelt Bronze": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow",
         "the-parttimedad"
       ],
       "Smelt Tin": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow",
         "the-parttimedad"
       ],
       "Smelt Steel": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow"
       ],
       "Lodestone": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "mrs-capo",
         "swiftx-shadow",
         "the-parttimedad"
@@ -2132,8 +2132,8 @@
       "Smelt Mithril": [
         "needmore-beers",
         "scott-frost",
-        "capo-shoots",
         "hotdog-nomustard",
+        "capo-shoots",
         "swiftx-shadow"
       ],
       "Smelt Thorium": [
@@ -2316,82 +2316,82 @@
     "Cooking": {
       "Plain Ol' Paletusk": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
-        "pope-feratu",
+        "orken-magorken",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow"
       ],
       "Slitherskin Mackerel": [
         "needmore-beers",
         "scott-frost",
-        "pope-feratu",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow",
         "needmore-zyns"
       ],
       "Herb Baked Egg": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "mrs-capo",
-        "rowdy-highland",
+        "pope-feratu",
+        "capo-shoots",
         "emo-erling",
+        "rowdy-highland",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
+        "thick-hogs",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "thick-hogs",
-        "toppsy-turvy",
-        "zeik-soulfly",
-        "george-oleary",
         "the-parttimedad",
+        "toppsy-turvy",
+        "george-oleary",
+        "zeik-soulfly",
         "squid-tanks",
-        "neo-squid",
         "lloyd-carr",
+        "needmore-zyns",
         "ember-highland",
-        "needmore-zyns"
+        "neo-squid"
       ],
       "Basic Campfire": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "mrs-capo",
-        "rowdy-highland",
+        "pope-feratu",
+        "capo-shoots",
         "emo-erling",
+        "rowdy-highland",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
+        "thick-hogs",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "thick-hogs",
-        "toppsy-turvy",
-        "zeik-soulfly",
-        "george-oleary",
         "the-parttimedad",
+        "toppsy-turvy",
+        "george-oleary",
+        "zeik-soulfly",
         "squid-tanks",
-        "neo-squid",
         "lloyd-carr",
+        "needmore-zyns",
         "ember-highland",
-        "needmore-zyns"
+        "neo-squid"
       ],
       "Spotted Yellowtail": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "pope-feratu",
         "swiftx-shadow"
       ],
@@ -2400,8 +2400,8 @@
         "scott-frost",
         "canigeta-summon",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow",
         "needmore-zyns"
       ],
@@ -2413,32 +2413,32 @@
       ],
       "Charred Wolf Meat": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "mrs-capo",
-        "rowdy-highland",
+        "pope-feratu",
+        "capo-shoots",
         "emo-erling",
+        "rowdy-highland",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
+        "thick-hogs",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "thick-hogs",
-        "toppsy-turvy",
-        "zeik-soulfly",
-        "george-oleary",
         "the-parttimedad",
+        "toppsy-turvy",
+        "george-oleary",
+        "zeik-soulfly",
         "squid-tanks",
-        "neo-squid",
         "lloyd-carr",
+        "needmore-zyns",
         "ember-highland",
-        "needmore-zyns"
+        "neo-squid"
       ],
       "Mithril Headed Trout": [
         "needmore-beers",
@@ -2446,180 +2446,74 @@
       ],
       "Briny Seafood Stew": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
-        "pope-feratu",
+        "orken-magorken",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow"
       ],
       "Bristle Whisker Catfish": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
         "pope-feratu"
       ],
       "Goblin Deviled Clams": [
         "needmore-beers",
         "orken-magorken",
-        "pope-feratu",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow"
       ],
       "Twice-Spiced Raptor Slice": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
-        "pope-feratu",
+        "orken-magorken",
         "plucky-recks",
+        "pope-feratu",
         "swiftx-shadow"
       ],
       "Longjaw Mud Snapper": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks"
+        "plucky-recks",
+        "pope-feratu"
       ],
       "Roasted Boar Meat": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "mrs-capo",
-        "rowdy-highland",
+        "pope-feratu",
+        "capo-shoots",
         "emo-erling",
+        "rowdy-highland",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
+        "thick-hogs",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "thick-hogs",
-        "toppsy-turvy",
-        "zeik-soulfly",
-        "george-oleary",
         "the-parttimedad",
+        "toppsy-turvy",
+        "george-oleary",
+        "zeik-soulfly",
         "squid-tanks",
-        "neo-squid",
         "lloyd-carr",
+        "needmore-zyns",
         "ember-highland",
-        "needmore-zyns"
+        "neo-squid"
       ],
       "Filet of Redgill": [
         "needmore-beers",
         "plucky-recks"
-      ],
-      "Rainbow Fin Albacore": [
-        "orken-magorken",
-        "scott-frost",
-        "pope-feratu",
-        "swiftx-shadow"
-      ],
-      "Dry Pork Ribs": [
-        "orken-magorken",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow"
-      ],
-      "Big Bear Steak": [
-        "orken-magorken",
-        "scott-frost",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow"
-      ],
-      "Spider Sausage": [
-        "orken-magorken",
-        "pope-feratu",
-        "swiftx-shadow"
-      ],
-      "Soothing Turtle Bisque": [
-        "orken-magorken",
-        "scott-frost",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow"
-      ],
-      "Barbecued Buzzard Wing": [
-        "orken-magorken",
-        "pope-feratu",
-        "swiftx-shadow"
-      ],
-      "Expert Campfire": [
-        "orken-magorken"
-      ],
-      "Spiced Wolf Meat": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "rowdy-highland",
-        "restoangel-inresponse",
-        "wind-tank",
-        "cameron-croucher",
-        "swiftx-shadow",
-        "zeik-soulfly",
-        "squid-tanks"
-      ],
-      "Sagefish Delight": [
-        "orken-magorken",
-        "scott-frost",
-        "pope-feratu"
-      ],
-      "Crispy Lizard Tail": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu"
-      ],
-      "Boiled Clams": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow",
-        "zeik-soulfly"
-      ],
-      "Crab Cake": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow"
-      ],
-      "Hot Lion Chops": [
-        "orken-magorken",
-        "scott-frost",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow"
-      ],
-      "Coyote Steak": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "swiftx-shadow",
-        "zeik-soulfly"
-      ],
-      "Tasty Raptor Bites": [
-        "orken-magorken",
-        "pope-feratu",
-        "plucky-recks",
-        "squid-tanks"
-      ],
-      "Raging Raptor Ribs": [
-        "orken-magorken",
-        "pope-feratu",
-        "swiftx-shadow"
       ],
       "Tender Wolf Steak": [
         "scott-frost",
@@ -2630,9 +2524,57 @@
         "scott-frost",
         "pope-feratu"
       ],
+      "Rainbow Fin Albacore": [
+        "scott-frost",
+        "orken-magorken",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
       "Journeyman Campfire": [
         "scott-frost",
         "pope-feratu"
+      ],
+      "Big Bear Steak": [
+        "scott-frost",
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Soothing Turtle Bisque": [
+        "scott-frost",
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Spiced Wolf Meat": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "plucky-recks",
+        "pope-feratu",
+        "rowdy-highland",
+        "wind-tank",
+        "restoangel-inresponse",
+        "cameron-croucher",
+        "swiftx-shadow",
+        "zeik-soulfly",
+        "squid-tanks"
+      ],
+      "Sagefish Delight": [
+        "scott-frost",
+        "orken-magorken",
+        "pope-feratu"
+      ],
+      "Boiled Clams": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow",
+        "zeik-soulfly"
       ],
       "Runn Tum Tuber Surprise": [
         "scott-frost",
@@ -2642,6 +2584,22 @@
         "scott-frost",
         "pope-feratu",
         "swiftx-shadow"
+      ],
+      "Hot Lion Chops": [
+        "scott-frost",
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Coyote Steak": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow",
+        "zeik-soulfly"
       ],
       "Steaming Stag Steak": [
         "scott-frost",
@@ -2653,8 +2611,58 @@
         "swiftx-shadow",
         "needmore-zyns"
       ],
-      "Bat Hachee": [
+      "Dry Pork Ribs": [
+        "orken-magorken",
+        "plucky-recks",
         "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Spider Sausage": [
+        "orken-magorken",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Barbecued Buzzard Wing": [
+        "orken-magorken",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Expert Campfire": [
+        "orken-magorken"
+      ],
+      "Crispy Lizard Tail": [
+        "orken-magorken",
+        "squid-zero",
+        "pope-feratu"
+      ],
+      "Crab Cake": [
+        "orken-magorken",
+        "squid-zero",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Tasty Raptor Bites": [
+        "orken-magorken",
+        "plucky-recks",
+        "pope-feratu",
+        "squid-tanks"
+      ],
+      "Raging Raptor Ribs": [
+        "orken-magorken",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Bat Hachee": [
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Scorpid Surprise": [
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
+      ],
+      "Rockscale Cod": [
         "plucky-recks"
       ],
       "Savory Stag Sliders": [
@@ -2662,11 +2670,6 @@
       ],
       "Thistle Tea": [
         "pope-feratu",
-        "swiftx-shadow"
-      ],
-      "Scorpid Surprise": [
-        "pope-feratu",
-        "plucky-recks",
         "swiftx-shadow"
       ],
       "Grilled Squid": [
@@ -2684,9 +2687,6 @@
       ],
       "Strider Stew": [
         "pope-feratu"
-      ],
-      "Rockscale Cod": [
-        "plucky-recks"
       ],
       "Jungle Stew": [
         "swiftx-shadow"
@@ -2716,8 +2716,8 @@
     "Fishing": {
       "Fish Bowl": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
         "pope-feratu",
         "swiftx-shadow",
@@ -2725,12 +2725,12 @@
       ],
       "Fishing": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
+        "pope-feratu",
         "wind-tank",
         "cameron-croucher",
         "swiftx-shadow",
@@ -2740,86 +2740,86 @@
     "First Aid": {
       "Silk Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "cameron-croucher",
         "swiftx-shadow"
       ],
       "Heavy Wool Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "mr-capo",
+        "mrs-capo",
         "cameron-croucher",
         "swiftx-shadow"
       ],
       "Heavy Linen Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "rowdy-highland",
         "mr-capo",
+        "mrs-capo",
         "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "zeik-soulfly",
         "the-parttimedad",
+        "zeik-soulfly",
         "squid-tanks"
       ],
       "Mageweave Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "hotdog-nomustard",
+        "pope-feratu",
         "swiftx-shadow"
       ],
       "Wool Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "mr-capo",
+        "mrs-capo",
         "cameron-croucher",
         "swiftx-shadow",
         "zeik-soulfly"
       ],
       "First Aid Kit": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
         "zeik-soulfly",
@@ -2828,116 +2828,116 @@
       ],
       "Linen Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
         "hotdog-nomustard",
-        "mrs-capo",
-        "rowdy-highland",
+        "plucky-recks",
+        "pope-feratu",
+        "capo-shoots",
         "emo-erling",
+        "rowdy-highland",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "zeik-soulfly",
         "the-parttimedad",
+        "zeik-soulfly",
         "squid-tanks",
-        "neo-squid",
+        "needmore-zyns",
         "ember-highland",
-        "needmore-zyns"
+        "neo-squid"
       ],
       "Minor Healing Potion": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
         "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu",
         "emo-erling",
-        "restoangel-inresponse",
         "wind-tank",
-        "zeik-soulfly",
+        "restoangel-inresponse",
         "the-parttimedad",
+        "zeik-soulfly",
         "squid-tanks",
         "needmore-zyns"
       ],
       "Heavy Silk Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
+        "hotdog-nomustard",
         "pope-feratu",
         "capo-shoots",
-        "hotdog-nomustard",
         "swiftx-shadow"
       ],
       "Heavy Mageweave Bandage": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
         "pope-feratu",
         "swiftx-shadow"
       ],
       "Runecloth Bandage": [
-        "orken-magorken",
         "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "swiftx-shadow"
-      ],
-      "Lesser Healing Potion": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "hotdog-nomustard",
-        "restoangel-inresponse",
-        "zeik-soulfly",
-        "squid-tanks"
-      ],
-      "Healing Potion": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "hotdog-nomustard"
-      ],
-      "Anti-Venom": [
         "orken-magorken",
         "squid-zero",
         "pope-feratu",
-        "plucky-recks",
-        "hotdog-nomustard",
-        "zeik-soulfly"
-      ],
-      "Woolen Tourniquet": [
-        "orken-magorken",
-        "scott-frost",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "hotdog-nomustard"
-      ],
-      "Simple Poultice": [
-        "orken-magorken",
-        "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "hotdog-nomustard",
         "swiftx-shadow"
       ],
       "Major Healing Potion": [
         "scott-frost",
         "squid-zero",
         "pope-feratu"
+      ],
+      "Lesser Healing Potion": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu",
+        "restoangel-inresponse",
+        "zeik-soulfly",
+        "squid-tanks"
+      ],
+      "Healing Potion": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Woolen Tourniquet": [
+        "scott-frost",
+        "orken-magorken",
+        "squid-zero",
+        "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu"
+      ],
+      "Anti-Venom": [
+        "orken-magorken",
+        "squid-zero",
+        "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu",
+        "zeik-soulfly"
+      ],
+      "Simple Poultice": [
+        "orken-magorken",
+        "squid-zero",
+        "hotdog-nomustard",
+        "plucky-recks",
+        "pope-feratu",
+        "swiftx-shadow"
       ],
       "Heavy Runecloth Bandage": [
         "squid-zero",
@@ -2959,6 +2959,1312 @@
       ],
       "Powerful Anti-Venom": [
         "swiftx-shadow"
+      ]
+    },
+    "Tailoring": {
+      "Mageweave Bag": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Blue Linen Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Runecloth Belt": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Shadow Gloves": [
+        "canigeta-summon"
+      ],
+      "Stylish Red Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Cindercloth Robe": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Fiery Slippers": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Azure Silk Belt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Crimson Silk Cloak": [
+        "canigeta-summon"
+      ],
+      "Silk Headband": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Phoenix Pants": [
+        "canigeta-summon",
+        "restoangel-inresponse"
+      ],
+      "White Swashbuckler's Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Felcloth Pants": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Earthen Vest": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Woolen Boots": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Cindercloth Boots": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Simple Black Dress": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Runecloth Cloak": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Reinforced Linen Cape": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Bolt of Silk Cloth": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Frothing Slippers": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Green Silken Shoulders": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Black Mageweave Boots": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Green Silk Armor": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Red Mageweave Headband": [
+        "canigeta-summon"
+      ],
+      "Red Swashbuckler's Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Pearl-clasped Cloak": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Tuxedo Jacket": [
+        "canigeta-summon",
+        "restoangel-inresponse"
+      ],
+      "Golden Slippers": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Faction Banner": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse"
+      ],
+      "Linen Belt": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Soft-soled Linen Boots": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Red Mageweave Gloves": [
+        "canigeta-summon"
+      ],
+      "Azure Silk Pants": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Dreamweave Vest": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Black Mageweave Headband": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchanter's Cowl": [
+        "canigeta-summon"
+      ],
+      "Simple Linen Pants": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Spidersilk Boots": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Handstitched Linen Britches": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Heavy Woolen Cloak": [
+        "canigeta-summon"
+      ],
+      "Shadow Circlet": [
+        "canigeta-summon"
+      ],
+      "White Linen Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Filigreed Shadow Circlet": [
+        "canigeta-summon"
+      ],
+      "Heavy Woolen Pants": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Novice Ardent's Sash": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Linen Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Gilded Slippers": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Green Linen Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "White Linen Robe": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Brown Linen Pants": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Boots of the Enchanter": [
+        "canigeta-summon"
+      ],
+      "Earthen Silk Belt": [
+        "canigeta-summon"
+      ],
+      "Dreamweave Gloves": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Heavy Woolen Gloves": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Red Linen Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Enchanted Mageweave Pouch": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Soul Pouch": [
+        "canigeta-summon"
+      ],
+      "Tuxedo Pants": [
+        "canigeta-summon",
+        "restoangel-inresponse"
+      ],
+      "Simple Linen Boots": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Green Linen Bracers": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Red Woolen Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Bolt of Mageweave": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Bolt of Runecloth": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Heavy Linen Gloves": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Blue Overalls": [
+        "canigeta-summon",
+        "restoangel-inresponse"
+      ],
+      "Long Silken Cloak": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Azure Silk Vest": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Simple Dress": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Small Silk Pack": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Novice Arcanist's Sash": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Barbaric Linen Vest": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Brown Linen Robe": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Woolen Reagent Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Woolen Cape": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Runecloth Boots": [
+        "canigeta-summon"
+      ],
+      "Linen Cloak": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Robe of Power": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Dreamweave Circlet": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Gloves of Meditation": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Woolen Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Orange Mageweave Shirt": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Crimson Silk Vest": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Brown Linen Shirt": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Black Mageweave Vest": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Lesser Wizard's Robe": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "White Woolen Dress": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Runecloth Robe": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Crimson Silk Gloves": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Simple Kilt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Shadow Gown": [
+        "canigeta-summon"
+      ],
+      "Black Mageweave Leggings": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Green Woolen Vest": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Black Mageweave Gloves": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Linen Boots": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Crimson Silk Robe": [
+        "canigeta-summon"
+      ],
+      "Crimson Silk Pantaloons": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Azure Silk Hood": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Bolt of Woolen Cloth": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Orange Martial Shirt": [
+        "canigeta-summon"
+      ],
+      "Black Mageweave Shoulders": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Crimson Silk Belt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Black Slippers": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Double-stitched Woolen Shoulders": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Bolt of Linen Cloth": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Frostweave Gloves": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Brown Linen Vest": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Radiant Slippers": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Red Linen Bag": [
+        "canigeta-summon"
+      ],
+      "Formal White Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Red Mageweave Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Black Mageweave Robe": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Gray Woolen Shirt": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Linen Reagent Bag": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Fiery Cord": [
+        "plucky-recks"
+      ],
+      "Runecloth Headband": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Black Cord": [
+        "plucky-recks"
+      ],
+      "Red Linen Robe": [
+        "plucky-recks",
+        "thick-hogs"
+      ],
+      "Filigreed Pristine Gown": [
+        "plucky-recks"
+      ],
+      "Red Mageweave Vest": [
+        "plucky-recks"
+      ],
+      "Golden Cord": [
+        "plucky-recks"
+      ],
+      "Black Silk Pack": [
+        "plucky-recks"
+      ],
+      "Radiant Gloves": [
+        "plucky-recks"
+      ],
+      "Brightcloth Robe": [
+        "plucky-recks"
+      ],
+      "Filigreed Silky Leggings": [
+        "plucky-recks"
+      ],
+      "Reinforced Woolen Shoulders": [
+        "plucky-recks"
+      ],
+      "Azure Shoulders": [
+        "plucky-recks",
+        "restoangel-inresponse"
+      ],
+      "Brightcloth Cloak": [
+        "plucky-recks"
+      ],
+      "Runecloth Pants": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Runecloth Cuffs": [
+        "plucky-recks"
+      ],
+      "Brightcloth Gloves": [
+        "plucky-recks"
+      ],
+      "Mooncloth": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Earthen Silk Gloves": [
+        "annie-turvy"
+      ],
+      "Wizardweave Turban": [
+        "annie-turvy"
+      ],
+      "Green Silk Pack": [
+        "annie-turvy"
+      ],
+      "Felcloth Shoulders": [
+        "annie-turvy"
+      ],
+      "Felcloth Robe": [
+        "annie-turvy"
+      ],
+      "Runed Stygian Boots": [
+        "annie-turvy"
+      ],
+      "Runecloth Bag": [
+        "annie-turvy"
+      ],
+      "Ghostweave Mantle": [
+        "annie-turvy"
+      ],
+      "Felcloth Boots": [
+        "annie-turvy"
+      ],
+      "Runecloth Shoulders": [
+        "annie-turvy"
+      ],
+      "Earthenweave Crown": [
+        "annie-turvy"
+      ],
+      "Golden Gloves": [
+        "annie-turvy"
+      ],
+      "Rich Purple Silk Shirt": [
+        "annie-turvy"
+      ],
+      "Felcloth Bag": [
+        "annie-turvy"
+      ],
+      "Felcloth Hood": [
+        "annie-turvy"
+      ],
+      "Phoenix Gloves": [
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Runecloth Reagent Bag": [
+        "annie-turvy"
+      ],
+      "Mooncloth Bag": [
+        "annie-turvy"
+      ],
+      "Runecloth Gloves": [
+        "annie-turvy"
+      ],
+      "Green Woolen Bag": [
+        "restoangel-inresponse"
+      ],
+      "Pristine Leggings": [
+        "restoangel-inresponse"
+      ],
+      "Greater Adept's Robe": [
+        "restoangel-inresponse"
+      ],
+      "Pristine Circlet": [
+        "restoangel-inresponse"
+      ],
+      "Filigreed Shining Circlet": [
+        "restoangel-inresponse"
+      ]
+    },
+    "Enchanting": {
+      "Enchant Bracer - Lesser Intellect": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Bracer - Intellect": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Boots - Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Runed Truesilver Rod": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Minor Striking": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchanted Lute": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Chest - Greater Intellect": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Boots - Minor Speed": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Boots - Lesser Agility": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Minor Mana Oil": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Enchant Shield - Lesser Spirit": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Weapon - Insight": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Lesser Magic Wand": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Cloak - Fire Resistance": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Demonslaying": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Strength": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Minor Protection": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Gloves - Agility": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Shield - Lesser Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Chest - Lesser Stats": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Lesser Fire Resistance": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Chest - Stamina": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Minor Wizard Oil": [
+        "canigeta-summon",
+        "restoangel-inresponse"
+      ],
+      "Enchant Chest - Inferior Stamina": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant 2H Weapon - Minor Impact": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Weapon - Revelation": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Greater Mystic Wand": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Lesser Intellect": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Chest - Intellect": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Bracer - Spirit": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Runed Silver Rod": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Lesser Wizard Oil": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Enchant Bracer - Lesser Stamina": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank",
+        "neo-squid"
+      ],
+      "Enchant Bracer - Inferior Stamina": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Boots - Lesser Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Boots - Minor Agility": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Lesser Protection": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Chest - Lesser Absorption": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Cloak - Minor Resistance": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Dust to Motes": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Chest - Minor Stats": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Bracer - Greater Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Chest - Minor Absorption": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Novice's Practice Wand": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Bracer - Minor Agility": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Cloak - Resistance": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Striking": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Runed Copper Rod": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant Boots - Greater Agility": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Shield - Spirit": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Minor Stamina": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Boots - Minor Stamina": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Chest - Superior Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Greater Defense": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Chest - Lesser Stamina": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Chest - Minor Intellect": [
+        "canigeta-summon",
+        "annie-turvy",
+        "restoangel-inresponse"
+      ],
+      "Enchant 2H Weapon - Lesser Impact": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Runed Arcanite Rod": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Minor Agility": [
+        "canigeta-summon"
+      ],
+      "Enchant Shield - Minor Stamina": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Greater Magic Wand": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank",
+        "restoangel-inresponse"
+      ],
+      "Enchant Cloak - Defense": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Runed Golden Rod": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Bracer - Strength": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Lesser Mystic Wand": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Disenchant": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Glimmering Staff": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Enchant Weapon - Recovery": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Lesser Mana Oil": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Wizard Oil": [
+        "canigeta-summon",
+        "plucky-recks"
+      ],
+      "Orb of Mystic Insight": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Chest - Greater Stamina": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Lesser Striking": [
+        "canigeta-summon",
+        "annie-turvy",
+        "wind-tank"
+      ],
+      "Enchant Bracer - Minor Deflect": [
+        "canigeta-summon",
+        "plucky-recks",
+        "annie-turvy",
+        "thick-hogs",
+        "wind-tank",
+        "restoangel-inresponse",
+        "neo-squid"
+      ],
+      "Enchant 2H Weapon - Impact": [
+        "canigeta-summon",
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Superior Spirit": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Fiery Weapon": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Shield - Greater Stamina": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Superior Stamina": [
+        "plucky-recks",
+        "annie-turvy"
+      ],
+      "Enchant Shield - Stamina": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Major Intellect": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Greater Strength": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Greater Spellpower": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Superior Striking": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Greater Agility": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Mining": [
+        "annie-turvy"
+      ],
+      "Enchant Necklace - Healing Power": [
+        "annie-turvy"
+      ],
+      "Enchant Necklace - Strength": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Crusader": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Advanced Skinning": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Lesser Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Minor Strength": [
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Lesser Agility": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Advanced Herbalism": [
+        "annie-turvy"
+      ],
+      "Enchant Boots - Lesser Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Lesser Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Mana Regeneration": [
+        "annie-turvy"
+      ],
+      "Enchant Chest - Lesser Intellect": [
+        "annie-turvy"
+      ],
+      "Enchant Necklace - Spell Power": [
+        "annie-turvy"
+      ],
+      "Enchanted Thorium": [
+        "annie-turvy"
+      ],
+      "Enchant Chest - Superior Intellect": [
+        "annie-turvy"
+      ],
+      "Enchant Off-Hand - Wisdom": [
+        "annie-turvy"
+      ],
+      "Enchant Chest - Major Intellect": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Major Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Chest - Stats": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Greater Strength": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Spellblasting": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Riding Skill": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Healing Power": [
+        "annie-turvy"
+      ],
+      "Enchant Chest - Major Stamina": [
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Greater Resistance": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Lesser Beastslayer": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Greater Striking": [
+        "annie-turvy"
+      ],
+      "Enchant Boots - Greater Stamina": [
+        "annie-turvy"
+      ],
+      "Enchant Boots - Agility": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Superior Impact": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Unholy Weapon": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Greater Intellect": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Icy Chill": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Advanced Mining": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Superior Agility": [
+        "annie-turvy"
+      ],
+      "Enchant Boots - Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Minor Haste": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Lesser Strength": [
+        "annie-turvy"
+      ],
+      "Enchant Shield - Greater Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Deflection": [
+        "annie-turvy"
+      ],
+      "Enchant Shield - Lesser Protection": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Superior Strength": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Greater Impact": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Minor Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Boots - Speed": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Minor Beastslayer": [
+        "annie-turvy"
+      ],
+      "Enchant Necklace - Agility": [
+        "annie-turvy"
+      ],
+      "Enchant Weapon - Lesser Elemental Slayer": [
+        "annie-turvy"
+      ],
+      "Enchant Bracer - Greater Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Shield - Frost Resistance": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Herbalism": [
+        "annie-turvy"
+      ],
+      "Enchant Cloak - Lesser Shadow Resistance": [
+        "annie-turvy"
+      ],
+      "Enchanted Leather": [
+        "annie-turvy"
+      ],
+      "Enchant Shield - Superior Spirit": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Fishing": [
+        "annie-turvy"
+      ],
+      "Enchant Gloves - Skinning": [
+        "annie-turvy"
+      ],
+      "Molten Heart of the Mountain": [
+        "annie-turvy"
+      ],
+      "Enchant 2H Weapon - Agility": [
+        "annie-turvy"
+      ],
+      "Arcane Salvager": [
+        "wind-tank"
       ]
     },
     "Leatherworking": {
@@ -3538,8 +4844,8 @@
         "squid-zero",
         "pope-feratu",
         "capo-shoots",
-        "mrs-capo",
         "emo-erling",
+        "mrs-capo",
         "wind-tank",
         "swiftx-shadow",
         "the-parttimedad"
@@ -3549,8 +4855,8 @@
         "squid-zero",
         "pope-feratu",
         "capo-shoots",
-        "mrs-capo",
         "emo-erling",
+        "mrs-capo",
         "wind-tank",
         "swiftx-shadow",
         "the-parttimedad",
@@ -3558,1312 +4864,6 @@
       ],
       "Field Guide": [
         "pope-feratu"
-      ]
-    },
-    "Tailoring": {
-      "Mageweave Bag": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Blue Linen Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Runecloth Belt": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Shadow Gloves": [
-        "canigeta-summon"
-      ],
-      "Stylish Red Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Cindercloth Robe": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Fiery Slippers": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Azure Silk Belt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Crimson Silk Cloak": [
-        "canigeta-summon"
-      ],
-      "Silk Headband": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Phoenix Pants": [
-        "canigeta-summon",
-        "restoangel-inresponse"
-      ],
-      "White Swashbuckler's Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Felcloth Pants": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Earthen Vest": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Woolen Boots": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Cindercloth Boots": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Simple Black Dress": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Runecloth Cloak": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Reinforced Linen Cape": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Bolt of Silk Cloth": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Frothing Slippers": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Green Silken Shoulders": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Black Mageweave Boots": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Green Silk Armor": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Red Mageweave Headband": [
-        "canigeta-summon"
-      ],
-      "Red Swashbuckler's Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Pearl-clasped Cloak": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Tuxedo Jacket": [
-        "canigeta-summon",
-        "restoangel-inresponse"
-      ],
-      "Golden Slippers": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Faction Banner": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs"
-      ],
-      "Linen Belt": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Soft-soled Linen Boots": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Red Mageweave Gloves": [
-        "canigeta-summon"
-      ],
-      "Azure Silk Pants": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Dreamweave Vest": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Black Mageweave Headband": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchanter's Cowl": [
-        "canigeta-summon"
-      ],
-      "Simple Linen Pants": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Spidersilk Boots": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Handstitched Linen Britches": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Heavy Woolen Cloak": [
-        "canigeta-summon"
-      ],
-      "Shadow Circlet": [
-        "canigeta-summon"
-      ],
-      "White Linen Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Filigreed Shadow Circlet": [
-        "canigeta-summon"
-      ],
-      "Heavy Woolen Pants": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Novice Ardent's Sash": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Linen Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Gilded Slippers": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Green Linen Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "White Linen Robe": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Brown Linen Pants": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Boots of the Enchanter": [
-        "canigeta-summon"
-      ],
-      "Earthen Silk Belt": [
-        "canigeta-summon"
-      ],
-      "Dreamweave Gloves": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Heavy Woolen Gloves": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Red Linen Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Enchanted Mageweave Pouch": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Soul Pouch": [
-        "canigeta-summon"
-      ],
-      "Tuxedo Pants": [
-        "canigeta-summon",
-        "restoangel-inresponse"
-      ],
-      "Simple Linen Boots": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Green Linen Bracers": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Red Woolen Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Bolt of Mageweave": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Bolt of Runecloth": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Heavy Linen Gloves": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Blue Overalls": [
-        "canigeta-summon",
-        "restoangel-inresponse"
-      ],
-      "Long Silken Cloak": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Azure Silk Vest": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Simple Dress": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Small Silk Pack": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Novice Arcanist's Sash": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Barbaric Linen Vest": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Brown Linen Robe": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Woolen Reagent Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Woolen Cape": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Runecloth Boots": [
-        "canigeta-summon"
-      ],
-      "Linen Cloak": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Robe of Power": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Dreamweave Circlet": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Gloves of Meditation": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Woolen Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Orange Mageweave Shirt": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Crimson Silk Vest": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Brown Linen Shirt": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Black Mageweave Vest": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Lesser Wizard's Robe": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "White Woolen Dress": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Runecloth Robe": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Crimson Silk Gloves": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Simple Kilt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Shadow Gown": [
-        "canigeta-summon"
-      ],
-      "Black Mageweave Leggings": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Green Woolen Vest": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Black Mageweave Gloves": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Linen Boots": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Crimson Silk Robe": [
-        "canigeta-summon"
-      ],
-      "Crimson Silk Pantaloons": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Azure Silk Hood": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Bolt of Woolen Cloth": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "neo-squid"
-      ],
-      "Orange Martial Shirt": [
-        "canigeta-summon"
-      ],
-      "Black Mageweave Shoulders": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Crimson Silk Belt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Black Slippers": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Double-stitched Woolen Shoulders": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Bolt of Linen Cloth": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Frostweave Gloves": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Brown Linen Vest": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Radiant Slippers": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Red Linen Bag": [
-        "canigeta-summon"
-      ],
-      "Formal White Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Red Mageweave Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Black Mageweave Robe": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Gray Woolen Shirt": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Linen Reagent Bag": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Fiery Cord": [
-        "plucky-recks"
-      ],
-      "Runecloth Headband": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Black Cord": [
-        "plucky-recks"
-      ],
-      "Red Linen Robe": [
-        "plucky-recks",
-        "thick-hogs"
-      ],
-      "Filigreed Pristine Gown": [
-        "plucky-recks"
-      ],
-      "Red Mageweave Vest": [
-        "plucky-recks"
-      ],
-      "Golden Cord": [
-        "plucky-recks"
-      ],
-      "Black Silk Pack": [
-        "plucky-recks"
-      ],
-      "Radiant Gloves": [
-        "plucky-recks"
-      ],
-      "Brightcloth Robe": [
-        "plucky-recks"
-      ],
-      "Filigreed Silky Leggings": [
-        "plucky-recks"
-      ],
-      "Reinforced Woolen Shoulders": [
-        "plucky-recks"
-      ],
-      "Azure Shoulders": [
-        "plucky-recks",
-        "restoangel-inresponse"
-      ],
-      "Brightcloth Cloak": [
-        "plucky-recks"
-      ],
-      "Runecloth Pants": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Runecloth Cuffs": [
-        "plucky-recks"
-      ],
-      "Brightcloth Gloves": [
-        "plucky-recks"
-      ],
-      "Mooncloth": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Earthen Silk Gloves": [
-        "annie-turvy"
-      ],
-      "Wizardweave Turban": [
-        "annie-turvy"
-      ],
-      "Green Silk Pack": [
-        "annie-turvy"
-      ],
-      "Felcloth Shoulders": [
-        "annie-turvy"
-      ],
-      "Felcloth Robe": [
-        "annie-turvy"
-      ],
-      "Runed Stygian Boots": [
-        "annie-turvy"
-      ],
-      "Runecloth Bag": [
-        "annie-turvy"
-      ],
-      "Ghostweave Mantle": [
-        "annie-turvy"
-      ],
-      "Felcloth Boots": [
-        "annie-turvy"
-      ],
-      "Runecloth Shoulders": [
-        "annie-turvy"
-      ],
-      "Earthenweave Crown": [
-        "annie-turvy"
-      ],
-      "Golden Gloves": [
-        "annie-turvy"
-      ],
-      "Rich Purple Silk Shirt": [
-        "annie-turvy"
-      ],
-      "Felcloth Bag": [
-        "annie-turvy"
-      ],
-      "Felcloth Hood": [
-        "annie-turvy"
-      ],
-      "Phoenix Gloves": [
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Runecloth Reagent Bag": [
-        "annie-turvy"
-      ],
-      "Mooncloth Bag": [
-        "annie-turvy"
-      ],
-      "Runecloth Gloves": [
-        "annie-turvy"
-      ],
-      "Green Woolen Bag": [
-        "restoangel-inresponse"
-      ],
-      "Pristine Leggings": [
-        "restoangel-inresponse"
-      ],
-      "Greater Adept's Robe": [
-        "restoangel-inresponse"
-      ],
-      "Pristine Circlet": [
-        "restoangel-inresponse"
-      ],
-      "Filigreed Shining Circlet": [
-        "restoangel-inresponse"
-      ]
-    },
-    "Enchanting": {
-      "Enchant Bracer - Lesser Intellect": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Bracer - Intellect": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Boots - Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Runed Truesilver Rod": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Minor Striking": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchanted Lute": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs"
-      ],
-      "Enchant Chest - Greater Intellect": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Boots - Minor Speed": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Boots - Lesser Agility": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Minor Mana Oil": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Enchant Shield - Lesser Spirit": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Weapon - Insight": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Lesser Magic Wand": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant Cloak - Fire Resistance": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Demonslaying": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Strength": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Minor Protection": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant Gloves - Agility": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Shield - Lesser Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Chest - Lesser Stats": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Lesser Fire Resistance": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Chest - Stamina": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Minor Wizard Oil": [
-        "canigeta-summon",
-        "restoangel-inresponse"
-      ],
-      "Enchant Chest - Inferior Stamina": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant 2H Weapon - Minor Impact": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "neo-squid"
-      ],
-      "Enchant Weapon - Revelation": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Greater Mystic Wand": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Lesser Intellect": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Chest - Intellect": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Bracer - Spirit": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Runed Silver Rod": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "neo-squid"
-      ],
-      "Lesser Wizard Oil": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Enchant Bracer - Lesser Stamina": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank",
-        "neo-squid"
-      ],
-      "Enchant Bracer - Inferior Stamina": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant Boots - Lesser Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Boots - Minor Agility": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Lesser Protection": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Chest - Lesser Absorption": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Cloak - Minor Resistance": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Dust to Motes": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant Chest - Minor Stats": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Bracer - Greater Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Chest - Minor Absorption": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "neo-squid"
-      ],
-      "Novice's Practice Wand": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant Bracer - Minor Agility": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant Cloak - Resistance": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Striking": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Runed Copper Rod": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant Boots - Greater Agility": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Shield - Spirit": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Minor Stamina": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant Boots - Minor Stamina": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Chest - Superior Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Greater Defense": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Chest - Lesser Stamina": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant Chest - Minor Intellect": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse"
-      ],
-      "Enchant 2H Weapon - Lesser Impact": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Runed Arcanite Rod": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Minor Agility": [
-        "canigeta-summon"
-      ],
-      "Enchant Shield - Minor Stamina": [
-        "canigeta-summon",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Greater Magic Wand": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank"
-      ],
-      "Enchant Cloak - Defense": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Runed Golden Rod": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Bracer - Strength": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Lesser Mystic Wand": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Disenchant": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Glimmering Staff": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Enchant Weapon - Recovery": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Lesser Mana Oil": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Wizard Oil": [
-        "canigeta-summon",
-        "plucky-recks"
-      ],
-      "Orb of Mystic Insight": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Chest - Greater Stamina": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Lesser Striking": [
-        "canigeta-summon",
-        "annie-turvy",
-        "wind-tank"
-      ],
-      "Enchant Bracer - Minor Deflect": [
-        "canigeta-summon",
-        "plucky-recks",
-        "annie-turvy",
-        "restoangel-inresponse",
-        "wind-tank",
-        "thick-hogs",
-        "neo-squid"
-      ],
-      "Enchant 2H Weapon - Impact": [
-        "canigeta-summon",
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Superior Spirit": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Fiery Weapon": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Shield - Greater Stamina": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Superior Stamina": [
-        "plucky-recks",
-        "annie-turvy"
-      ],
-      "Enchant Shield - Stamina": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Major Intellect": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Greater Strength": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Greater Spellpower": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Superior Striking": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Greater Agility": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Mining": [
-        "annie-turvy"
-      ],
-      "Enchant Necklace - Healing Power": [
-        "annie-turvy"
-      ],
-      "Enchant Necklace - Strength": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Crusader": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Advanced Skinning": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Lesser Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Minor Strength": [
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Lesser Agility": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Advanced Herbalism": [
-        "annie-turvy"
-      ],
-      "Enchant Boots - Lesser Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Lesser Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Mana Regeneration": [
-        "annie-turvy"
-      ],
-      "Enchant Chest - Lesser Intellect": [
-        "annie-turvy"
-      ],
-      "Enchant Necklace - Spell Power": [
-        "annie-turvy"
-      ],
-      "Enchanted Thorium": [
-        "annie-turvy"
-      ],
-      "Enchant Chest - Superior Intellect": [
-        "annie-turvy"
-      ],
-      "Enchant Off-Hand - Wisdom": [
-        "annie-turvy"
-      ],
-      "Enchant Chest - Major Intellect": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Major Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Chest - Stats": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Greater Strength": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Spellblasting": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Riding Skill": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Healing Power": [
-        "annie-turvy"
-      ],
-      "Enchant Chest - Major Stamina": [
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Greater Resistance": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Lesser Beastslayer": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Greater Striking": [
-        "annie-turvy"
-      ],
-      "Enchant Boots - Greater Stamina": [
-        "annie-turvy"
-      ],
-      "Enchant Boots - Agility": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Superior Impact": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Unholy Weapon": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Greater Intellect": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Icy Chill": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Advanced Mining": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Superior Agility": [
-        "annie-turvy"
-      ],
-      "Enchant Boots - Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Minor Haste": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Lesser Strength": [
-        "annie-turvy"
-      ],
-      "Enchant Shield - Greater Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Deflection": [
-        "annie-turvy"
-      ],
-      "Enchant Shield - Lesser Protection": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Superior Strength": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Greater Impact": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Minor Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Boots - Speed": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Minor Beastslayer": [
-        "annie-turvy"
-      ],
-      "Enchant Necklace - Agility": [
-        "annie-turvy"
-      ],
-      "Enchant Weapon - Lesser Elemental Slayer": [
-        "annie-turvy"
-      ],
-      "Enchant Bracer - Greater Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Shield - Frost Resistance": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Herbalism": [
-        "annie-turvy"
-      ],
-      "Enchant Cloak - Lesser Shadow Resistance": [
-        "annie-turvy"
-      ],
-      "Enchanted Leather": [
-        "annie-turvy"
-      ],
-      "Enchant Shield - Superior Spirit": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Fishing": [
-        "annie-turvy"
-      ],
-      "Enchant Gloves - Skinning": [
-        "annie-turvy"
-      ],
-      "Molten Heart of the Mountain": [
-        "annie-turvy"
-      ],
-      "Enchant 2H Weapon - Agility": [
-        "annie-turvy"
-      ],
-      "Arcane Salvager": [
-        "wind-tank"
       ]
     },
     "Engineering": {
@@ -5082,8 +5082,8 @@
       ],
       "Minor Arcane Elixir": [
         "toppsy-turvy",
-        "zeik-soulfly",
         "george-oleary",
+        "zeik-soulfly",
         "needmore-zyns"
       ],
       "Elixir of Giant Growth": [
@@ -5094,8 +5094,8 @@
       ],
       "Elixir of Minor Defense": [
         "toppsy-turvy",
-        "zeik-soulfly",
         "george-oleary",
+        "zeik-soulfly",
         "needmore-zyns"
       ],
       "Elixir of Lesser Defense": [
@@ -5135,8 +5135,8 @@
       ],
       "Elixir of Minor Force": [
         "toppsy-turvy",
-        "zeik-soulfly",
         "george-oleary",
+        "zeik-soulfly",
         "needmore-zyns"
       ],
       "Minor Mana Potion": [
@@ -5224,17 +5224,17 @@
       "total": 25,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
-        "annie-turvy",
         "hotdog-nomustard",
-        "restoangel-inresponse",
+        "plucky-recks",
+        "annie-turvy",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "swiftx-shadow"
       ],
       "first": 1794550690000,
@@ -5247,10 +5247,10 @@
         "scott-frost",
         "canigeta-summon",
         "squid-zero",
-        "pope-feratu",
+        "hotdog-nomustard",
         "plucky-recks",
         "annie-turvy",
-        "hotdog-nomustard",
+        "pope-feratu",
         "restoangel-inresponse"
       ],
       "first": 1794073195000,
@@ -5260,18 +5260,18 @@
       "total": 15,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "toppsy-turvy",
-        "the-parttimedad"
+        "the-parttimedad",
+        "toppsy-turvy"
       ],
       "first": 1793920466000,
       "seen": null
@@ -5280,19 +5280,19 @@
       "total": 19,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
-        "pope-feratu",
+        "orken-magorken",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "restoangel-inresponse",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "toppsy-turvy",
-        "the-parttimedad"
+        "the-parttimedad",
+        "toppsy-turvy"
       ],
       "first": 1794299959000,
       "seen": null
@@ -5304,9 +5304,9 @@
         "scott-frost",
         "canigeta-summon",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow",
         "udderly-baked"
@@ -5318,12 +5318,12 @@
       "total": 17,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5334,23 +5334,23 @@
       "total": 30,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
-        "annie-turvy",
         "hotdog-nomustard",
-        "mrs-capo",
+        "plucky-recks",
+        "annie-turvy",
+        "pope-feratu",
+        "capo-shoots",
         "mr-capo",
-        "restoangel-inresponse",
+        "mrs-capo",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "zeik-soulfly",
-        "the-parttimedad"
+        "the-parttimedad",
+        "zeik-soulfly"
       ],
       "first": 1794087023000,
       "seen": null
@@ -5359,20 +5359,20 @@
       "total": 17,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "restoangel-inresponse",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "toppsy-turvy",
-        "the-parttimedad"
+        "the-parttimedad",
+        "toppsy-turvy"
       ],
       "first": 1793948659000,
       "seen": null
@@ -5383,16 +5383,16 @@
         "needmore-beers",
         "scott-frost",
         "canigeta-summon",
+        "hotdog-nomustard",
+        "annie-turvy",
         "pope-feratu",
         "capo-shoots",
-        "annie-turvy",
-        "hotdog-nomustard",
-        "restoangel-inresponse",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
-        "toppsy-turvy",
-        "the-parttimedad"
+        "the-parttimedad",
+        "toppsy-turvy"
       ],
       "first": 1794032583000,
       "seen": null
@@ -5401,16 +5401,16 @@
       "total": 15,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
-        "annie-turvy",
+        "orken-magorken",
         "hotdog-nomustard",
-        "restoangel-inresponse",
+        "plucky-recks",
+        "annie-turvy",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
         "toppsy-turvy",
@@ -5423,11 +5423,11 @@
       "total": 10,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
-        "pope-feratu",
+        "orken-magorken",
         "annie-turvy",
+        "pope-feratu",
         "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow"
@@ -5439,15 +5439,15 @@
       "total": 15,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "annie-turvy",
         "hotdog-nomustard",
-        "restoangel-inresponse",
+        "annie-turvy",
+        "pope-feratu",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow"
       ],
@@ -5458,17 +5458,17 @@
       "total": 25,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
-        "plucky-recks",
-        "capo-shoots",
-        "annie-turvy",
         "hotdog-nomustard",
-        "restoangel-inresponse",
+        "plucky-recks",
+        "annie-turvy",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "swiftx-shadow"
       ],
       "first": 1794550690000,
@@ -5478,13 +5478,13 @@
       "total": 23,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5495,32 +5495,32 @@
       "total": 23,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
-        "restoangel-inresponse",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
+        "restoangel-inresponse",
         "swiftx-shadow"
       ],
       "first": 1795380089000,
       "seen": "2026-11-19T05:51:33.057Z"
     },
     "Princess Theradras kills (Maraudon)": {
-      "total": 33,
+      "total": 36,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
+        "annie-turvy",
         "pope-feratu",
         "capo-shoots",
-        "annie-turvy",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5531,13 +5531,13 @@
       "total": 24,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow",
         "udderly-baked"
@@ -5549,14 +5549,14 @@
       "total": 18,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
-        "capo-shoots",
         "annie-turvy",
+        "pope-feratu",
+        "capo-shoots",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5567,12 +5567,12 @@
       "total": 25,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5583,13 +5583,13 @@
       "total": 160,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow",
         "udderly-baked"
@@ -5601,13 +5601,13 @@
       "total": 94,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow",
         "udderly-baked"
@@ -5619,13 +5619,13 @@
       "total": 76,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
         "canigeta-summon",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow"
       ],
@@ -5636,12 +5636,12 @@
       "total": 89,
       "members": [
         "needmore-beers",
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "squid-zero",
-        "pope-feratu",
         "plucky-recks",
         "annie-turvy",
+        "pope-feratu",
         "wind-tank",
         "swiftx-shadow",
         "udderly-baked"
@@ -5652,8 +5652,8 @@
     "Onyxia kills (Onyxia's Lair)": {
       "total": 4,
       "members": [
-        "orken-magorken",
         "scott-frost",
+        "orken-magorken",
         "pope-feratu",
         "swiftx-shadow"
       ],
@@ -5664,11 +5664,11 @@
       "total": 15,
       "members": [
         "canigeta-summon",
+        "annie-turvy",
         "pope-feratu",
         "capo-shoots",
-        "annie-turvy",
-        "restoangel-inresponse",
         "wind-tank",
+        "restoangel-inresponse",
         "cameron-croucher",
         "swiftx-shadow",
         "toppsy-turvy"
@@ -5681,8 +5681,8 @@
       "members": [
         "cameron-croucher",
         "toppsy-turvy",
-        "zeik-soulfly",
         "george-oleary",
+        "zeik-soulfly",
         "squid-tanks",
         "mrs-capo",
         "mr-capo",
