@@ -199,7 +199,8 @@ const real={
   del:(c,sub,raid)=>call("/api/signup?character="+encodeURIComponent(c)+(sub?"&sub="+encodeURIComponent(sub):"")+(raid?"&raid="+encodeURIComponent(raid):""),{method:"DELETE"}),
   status:b=>call("/api/signup/status",{method:"POST",body:JSON.stringify(b)}),
   slot:b=>call("/api/signup/slot",{method:"POST",body:JSON.stringify(b)}),
-  addraid:b=>call("/api/signup/raid",{method:"POST",body:JSON.stringify(b)})
+  addraid:b=>call("/api/signup/raid",{method:"POST",body:JSON.stringify(b)}),
+  manual:b=>call("/api/signup/manual",{method:"POST",body:JSON.stringify(b)})
 };
 let demoRows=null;
 function demoSeed(){
@@ -228,6 +229,9 @@ const demo={
   },
   async status(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(r)for(const x of(b.raid?[b.raid]:raidList(r.raid))){r.statuses[x]=b.status;if(b.status!=="approved")delete r.slots[x]}return{ok:true}},
   async addraid(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(r&&r.raid!==b.raid&&r.raid!=="both"){r.statuses[b.raid]="pending";r.raid="both"}return{ok:true}},
+  async manual(b){if(!demoRows)demoSeed();const r=demoRows.find(r=>key(r.character)===key(b.character));
+    if(r){if(raidList(r.raid).includes(b.raid))throw new Error(r.character+" is already on that list.");r.raid="both";r.statuses[b.raid]="approved";if(b.slot)r.slots[b.raid]=b.slot;return{ok:true}}
+    demoRows.push({character:b.character,raid:b.raid,roles:[b.slot==="heal"||b.slot==="bak-heal"?"Healer":/main|off|tank/.test(b.slot||"")?"Tank":"DPS"],nights:["wednesday","thursday"],statuses:{[b.raid]:"approved"},slots:b.slot?{[b.raid]:b.slot}:{},verified:false,manual:true,mine:false,sub:"manual",battletag:"Added by YourName#1234",updated:Date.now()});return{ok:true}},
   async slot(b){const r=demoRows.find(r=>r.sub===b.sub&&key(r.character)===key(b.character));if(!r)return{ok:true};
     if(b.slot){r.statuses[b.raid]="approved";r.slots[b.raid]=b.slot}else delete r.slots[b.raid];return{ok:true}}
 };
@@ -308,12 +312,22 @@ function addFromOther(raid){
   if(!others.length)return"";
   return`<div class="addraid" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select class="slotsel" data-addsel="${raid}" aria-label="Add a player to ${esc(SHORT[raid])}"><option value="">Add a player from ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}…</option>${others.map(s=>`<option value="${esc(s.sub)}|${esc(s.character)}">${esc(s.character)}</option>`).join("")}</select><button class="mini" data-addraid="${raid}" type="button">Add to ${esc(SHORT[raid])}</button></div>`;
 }
+// Officers: add any guild member by hand (someone who has not signed up themselves). They go in approved, in the slot picked.
+function addManual(raid){
+  if(!S.me.officer)return"";
+  const on=new Set(S.signups.filter(s=>raidList(s.raid).includes(raid)).map(s=>key(s.character)));
+  const names=S.roster.filter(m=>m.level>=10&&!on.has(key(full(m)))).map(full).sort((a,b)=>a.localeCompare(b));
+  const lay=S.layout[raid]||{},used={};
+  S.signups.forEach(o=>{const v=slotOf(o,raid);if(v)used[bucket(v)]=(used[bucket(v)]||0)+1});
+  const opts=SLOT_IDS.map(v=>{const b=bucket(v),full=(used[b]||0)>=(lay[b]||0);return`<option value="${v}"${v==="dps"&&!full?" selected":""}${full?" disabled":""}>${esc(SLOT_LABEL[v])} (${used[b]||0}/${lay[b]||0})</option>`}).join("");
+  return`<div class="addraid" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input class="slotsel" list="dl-${raid}" data-mansel="${raid}" placeholder="Add a guild member…" aria-label="Guild member to add to ${esc(SHORT[raid])}" autocomplete="off" style="min-width:12em"><datalist id="dl-${raid}">${names.map(n=>`<option value="${esc(n)}"></option>`).join("")}</datalist><select class="slotsel" data-manslot="${raid}" aria-label="Roster slot"><option value="">No slot yet</option>${opts}</select><button class="mini" data-manual="${raid}" type="button">Add member</button></div>`;
+}
 function lineup(){
   const col=raid=>{
     const rows=S.signups.filter(s=>s.raid===raid||s.raid==="both"),cap=S.caps[raid];
     const ok=rows.filter(s=>stOf(s,raid)==="approved").length,wait=rows.filter(s=>stOf(s,raid)==="pending").length,need=rows.filter(s=>stOf(s,raid)==="approved"&&!slotOf(s,raid)).length;
     return`<div class="card"><h3>${esc(RAIDS[raid])}</h3><span class="muted">${ok} of ${cap} confirmed${wait?" · "+wait+" waiting":""}${S.me.officer&&need?" · "+need+" need a slot":""}</span>
-      ${rows.length?`<ul class="lu">`+rows.filter(s=>stOf(s,raid)!=="declined"||S.me.officer).map(s=>`<li><span class="nm">${charLink(s.character)}</span>${s.roles.map(roleChip).join("")}<span class="st ${stOf(s,raid)}">${stOf(s,raid)}</span>${slotOf(s,raid)&&!S.me.officer?`<span class="chip ok">${esc(SLOT_LABEL[slotOf(s,raid)])}</span>`:""}${s.raid==="both"?`<span class="muted" title="This player signed up for both raids. Each raid is approved on its own.">+ ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}</span>`:""}${s.verified?"":'<span class="chip warn" title="Claimed from the roster, not confirmed by Battle.net">unverified</span>'}${S.me.officer?`<span class="sp">${slotPicker(s,raid)}<button class="mini" data-set="approved" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Approve</button><button class="mini" data-set="declined" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Decline</button><button class="mini" data-del="${esc(s.character)}" data-sub="${esc(s.sub)}" data-raid="${raid}" type="button"${s.raid==="both"?` title="Takes them out of ${esc(SHORT[raid])} only. They stay signed up for ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}."`:""}>Remove</button></span>`:""}</li>`).join("")+`</ul>`:`<p class="muted" style="margin:10px 0 0">Nobody yet. Be the first!</p>`}${addFromOther(raid)}</div>`;
+      ${rows.length?`<ul class="lu">`+rows.filter(s=>stOf(s,raid)!=="declined"||S.me.officer).map(s=>`<li><span class="nm">${charLink(s.character)}</span>${s.roles.map(roleChip).join("")}<span class="st ${stOf(s,raid)}">${stOf(s,raid)}</span>${slotOf(s,raid)&&!S.me.officer?`<span class="chip ok">${esc(SLOT_LABEL[slotOf(s,raid)])}</span>`:""}${s.raid==="both"?`<span class="muted" title="This player signed up for both raids. Each raid is approved on its own.">+ ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}</span>`:""}${s.verified?"":s.manual?'<span class="chip" title="Added by an officer, not signed up by the player">added by officer</span>':'<span class="chip warn" title="Claimed from the roster, not confirmed by Battle.net">unverified</span>'}${S.me.officer?`<span class="sp">${slotPicker(s,raid)}<button class="mini" data-set="approved" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Approve</button><button class="mini" data-set="declined" data-raid="${raid}" data-c="${esc(s.character)}" data-sub="${esc(s.sub)}" type="button">Decline</button><button class="mini" data-del="${esc(s.character)}" data-sub="${esc(s.sub)}" data-raid="${raid}" type="button"${s.raid==="both"?` title="Takes them out of ${esc(SHORT[raid])} only. They stay signed up for ${esc(SHORT[raid==="barrow"?"hyjal":"barrow"])}."`:""}>Remove</button></span>`:""}</li>`).join("")+`</ul>`:`<p class="muted" style="margin:10px 0 0">Nobody yet. Be the first!</p>`}${addFromOther(raid)}${addManual(raid)}</div>`;
   };
   return`<h3 class="sec">Raid line-up</h3><div class="lineup">${col("barrow")}${col("hyjal")}</div>`;
 }
@@ -386,6 +400,12 @@ view.addEventListener("click",async e=>{
     if(t.dataset.addraid){
       const sel=view.querySelector(`select[data-addsel="${t.dataset.addraid}"]`),v=sel&&sel.value;if(!v)return;
       const i=v.indexOf("|");await api.addraid({sub:v.slice(0,i),character:v.slice(i+1),raid:t.dataset.addraid});await refresh();render();return
+    }
+    if(t.dataset.manual){
+      const raid=t.dataset.manual,inp=view.querySelector(`input[data-mansel="${raid}"]`),typed=(inp&&inp.value||"").trim();if(!typed)return;
+      const m=S.byName[key(typed)];if(!m||m.level<10){S.notice=`"${typed}" is not on the guild roster (level 10 and up). Pick a name from the list.`;render();return}
+      const sel=view.querySelector(`select[data-manslot="${raid}"]`);
+      await api.manual({character:full(m),raid,slot:sel?sel.value:""});await refresh();S.notice="";render();return
     }
     if(t.dataset.set){await api.status({sub:t.dataset.sub,character:t.dataset.c,raid:t.dataset.raid,status:t.dataset.set});await refresh();render()}
   }catch(err){if(err.message!=="auth"){S.notice=err.message}render()}

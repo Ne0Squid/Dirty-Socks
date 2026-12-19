@@ -630,7 +630,7 @@ async function handleApi(req, url, env, who, ctx) {
   if (path === "/api/signups" && method === "GET") {
     const items = await store.list("signup:");
     const out = items.map(({ value: s }) => {
-      const row = { character: s.character, raid: s.raid, roles: s.roles, nights: s.nights, statuses: statusesOf(s), slots: slotsOf(s), verified: s.verified, mine: s.sub === who.sub, updated: s.updated };
+      const row = { character: s.character, raid: s.raid, roles: s.roles, nights: s.nights, statuses: statusesOf(s), slots: slotsOf(s), verified: s.verified, ...(s.manual ? { manual: true } : {}), mine: s.sub === who.sub, updated: s.updated };
       if (officer || s.sub === who.sub) { row.note = s.note; row.battletag = s.battletag; }
       if (officer) row.sub = s.sub;
       return row;
@@ -720,6 +720,42 @@ async function handleApi(req, url, env, who, ctx) {
     const cur = statusesOf(s), slots = slotsOf(s); cur[b.raid] = "pending";
     const { status: _legacy, ...rest } = s;
     await store.put(k, { ...rest, raid: "both", statuses: cur, slots, updated: Date.now() });
+    return json({ ok: true });
+  }
+
+  // Officer adds a guild member by hand (someone who hasn't signed up themselves). The row is kept under the account "manual",
+  // starts approved, and goes straight into the chosen slot if one is given. If that character already has a sign-up, the raid is added to it instead.
+  if (path === "/api/signup/manual" && method === "POST") {
+    if (!officer) return json({ error: "Officers only." }, 403);
+    let b; try { b = await req.json(); } catch { return json({ error: "bad request" }, 400); }
+    const raid = b.raid, character = clean(b.character, 80);
+    if (raid !== "barrow" && raid !== "hyjal") return json({ error: "Choose a raid." }, 400);
+    if (!character) return json({ error: "Choose a character." }, 400);
+    const slot = b.slot === "" || b.slot == null ? "" : String(b.slot);
+    if (slot && !SLOTS.includes(slot)) return json({ error: "bad slot" }, 400);
+    const names = await rosterNames(env);
+    if (names && !names.has(key(character))) return json({ error: "That character is not on the guild roster (level 10 and up)." }, 400);
+    const all = await store.list("signup:");
+    const existing = all.find(({ value: o }) => key(o.character) === key(character));
+    if (existing && raidsOf(existing.value.raid).includes(raid)) return json({ error: `${existing.value.character} is already on the ${raid === "barrow" ? "Barrow Deeps" : "Hyjal Summit"} list. Use the slot picker on their row.` }, 409);
+    const k = existing ? existing.key : `signup:manual:${key(character)}`;
+    if (slot) {
+      let taken = 0;
+      for (const { key: other, value: o } of all) if (other !== k && slotsOf(o)[raid] && bucket(slotsOf(o)[raid]) === bucket(slot)) taken++;
+      if (taken >= LAYOUT[raid][bucket(slot)]) return json({ error: "That part of the roster is full. Pick another slot or move someone first." }, 409);
+    }
+    const now = Date.now();
+    if (existing) {
+      const s = existing.value, cur = statusesOf(s), slots = slotsOf(s), { status: _legacy, ...rest } = s;
+      cur[raid] = "approved"; if (slot) slots[raid] = slot;
+      await store.put(k, { ...rest, raid: "both", statuses: cur, slots, updated: now });
+      return json({ ok: true, merged: true });
+    }
+    const roleOfSlot = { main: "Tank", off: "Tank", heal: "Healer", dps: "DPS", "bak-tank": "Tank", "bak-heal": "Healer", "bak-dps": "DPS" };
+    const roles = slot ? [roleOfSlot[slot]] : [...new Set((Array.isArray(b.roles) ? b.roles : []).filter((r) => ROLES.includes(r)))];
+    const row = { sub: "manual", battletag: `Added by ${who.bt || "an officer"}`, manual: true, character, raid, roles: roles.length ? roles : ["DPS"], nights: [...NIGHTS], note: "", verified: false,
+      statuses: { [raid]: "approved" }, slots: slot ? { [raid]: slot } : {}, created: now, updated: now };
+    await store.put(k, row);
     return json({ ok: true });
   }
 

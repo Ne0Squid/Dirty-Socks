@@ -11,6 +11,7 @@ const req = (path, { method = "GET", token, body, origin = SITE } = {}) =>
 const roster = [
   { name: "Squid", surname: "Zero", level: 60, cls: "Druid" }, { name: "Scott", surname: "Frost", level: 58, cls: "Paladin" },
   { name: "Tiny", surname: "Alt", level: 5, cls: "Mage" }, { name: "Needmore", surname: "Beers", level: 57, cls: "Warrior" },
+  { name: "Hexy", surname: "Hud", level: 60, cls: "Priest" }, ...[0, 1, 9].map((i) => ({ name: "Heal", surname: "Bot " + i, level: 60, cls: "Priest" })),
 ];
 const accounts = {
   codeA: { sub: "1001", battletag: "Squid#1234", chars: [{ name: "Squid", surname: "Zero", id: 1, level: 60, playable_class: { name: "Druid" }, faction: { name: "Horde" } }, { name: "Neo", surname: "Squid", id: 2, level: 12, playable_class: { name: "Rogue" } }] },
@@ -348,6 +349,39 @@ console.log("officer adds a player to the other raid");
   ok(a.raid === "both" && a.statuses.barrow === "pending" && a.statuses.hyjal === before.statuses.hyjal, "now both raids; the new one waits, the old one keeps its answer", JSON.stringify(a));
   ok((await add(O.token, { ...X, raid: "barrow" })).status === 200 && (await get("Scott Frost")).statuses.barrow === "pending", "adding twice changes nothing");
   ok((await slot(O.token, { ...X, raid: "barrow", slot: "dps" })).status === 200, "and he can now be placed in Barrow");
+}
+
+console.log("officer adds a guild member by hand");
+{
+  const man = (token, body) => fetchW(req("/api/signup/manual", { method: "POST", token, body }));
+  const list = async () => (await (await fetchW(req("/api/signups", { token: O.token }))).json()).signups;
+  const get = async (name) => (await list()).find((s) => s.character === name);
+  ok((await man(A.token, { character: "Hexy Hud", raid: "barrow", slot: "dps" })).status === 403, "a non-officer cannot add someone by hand");
+  ok((await man(O.token, { character: "Hexy Hud", raid: "both" })).status === 400, "only a real raid");
+  ok((await man(O.token, { character: "", raid: "barrow" })).status === 400, "a character is needed");
+  ok((await man(O.token, { character: "Hexy Hud", raid: "barrow", slot: "nope" })).status === 400, "only a real slot");
+  ok((await man(O.token, { character: "Ghost Person", raid: "barrow" })).status === 400 && (await man(O.token, { character: "Tiny Alt", raid: "barrow" })).status === 400, "only guild members level 10 and up");
+  const r = await man(O.token, { character: "Hexy Hud", raid: "barrow", slot: "dps" });
+  ok(r.status === 200, "officer adds Hexy Hud to Barrow as DPS");
+  const h = await get("Hexy Hud");
+  ok(h && h.manual === true && h.sub === "manual" && h.raid === "barrow" && h.statuses.barrow === "approved" && h.slots.barrow === "dps" && h.roles[0] === "DPS", "the row is approved, placed, marked as added by hand", JSON.stringify(h));
+  ok((await man(O.token, { character: "hexy  hud", raid: "barrow" })).status === 409, "adding the same character to the same raid again is refused");
+  ok((await man(O.token, { character: "Hexy Hud", raid: "hyjal", slot: "dps" })).status === 200, "the same person can be added to Hyjal too");
+  const h2 = await get("Hexy Hud");
+  ok(h2.raid === "both" && h2.slots.hyjal === "dps" && h2.slots.barrow === "dps", "one row, both raids, both slots", JSON.stringify(h2));
+  ok((await list()).filter((s) => s.character === "Hexy Hud").length === 1, "no duplicate row");
+  const pub = (await (await fetchW(req("/api/roster"))).json()).raids;
+  ok(pub.barrow.some((x) => x.character === "Hexy Hud" && x.slot === "dps") && pub.hyjal.some((x) => x.character === "Hexy Hud"), "shows on the public raid roster");
+  // someone who already signed up themselves gets the raid added to their own row
+  const me = await get("Scott Frost");
+  ok(me && me.raid === "both", "Scott Frost is already on both raids from the test above");
+  ok((await man(O.token, { character: "Scott Frost", raid: "hyjal" })).status === 409, "a player already on that raid is not added again");
+  // a full part of the roster is refused
+  for (let i = 0; i < 2; i++) await man(O.token, { character: "Heal Bot " + i, raid: "barrow", slot: "heal" });
+  ok((await man(O.token, { character: "Heal Bot 9", raid: "barrow", slot: "heal" })).status === 409, "a full part of the roster is refused");
+  // officers can remove a hand-added player with the normal Remove button
+  ok((await fetchW(req("/api/signup?character=Heal%20Bot%200&sub=manual", { method: "DELETE", token: O.token }))).status === 200 && !(await get("Heal Bot 0")), "Remove works on hand-added rows");
+  await fetchW(req("/api/signup?character=Heal%20Bot%201&sub=manual", { method: "DELETE", token: O.token }));
 }
 
 console.log("news + web admins");
