@@ -34,7 +34,9 @@ jobs:
             git commit -m "Update raid loot"
             # GitHub itself sometimes rejects a push for a moment, so try a few times.
             for attempt in 1 2 3 4; do
-              git pull --rebase origin main && git push && exit 0
+              # Our files were just rebuilt from fresh data, so if another run changed them meanwhile, keep ours ("theirs" in a rebase).
+              git pull --rebase -X theirs origin main && git push && exit 0
+              git rebase --abort 2>/dev/null || true
               echo "Push attempt $attempt failed, retrying..."
               sleep $((attempt * 15))
             done
