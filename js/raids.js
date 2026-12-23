@@ -10,7 +10,10 @@ window.DS_RAIDS={
     "Bandalar":Date.parse("2026-12-16T12:00:00-05:00"), // Hyjal Summit, first kill
     "Ancient of Decay":Date.parse("2026-12-16T12:00:00-05:00"),
     "Time-Lost Battalion":Date.parse("2026-12-16T12:00:00-05:00"),
-    "Kathris the Haunted":Date.parse("2026-12-16T12:00:00-05:00")
+    "Kathris the Haunted":Date.parse("2026-12-16T12:00:00-05:00"),
+    "Well of Sorrow":Date.parse("2026-12-22T12:00:00-05:00"),
+    "Amethrax":Date.parse("2026-12-22T12:00:00-05:00"),
+    "Ravus and Darlissa":Date.parse("2026-12-22T12:00:00-05:00")
   },
   open:new Date("2026-12-09T18:00:00-05:00"), // raids unlock for level 60 characters: 6:00 PM Eastern (EST), the same moment for everyone, whatever their time zone
   raids:[ // bosses: a name, or [name, ...other words the kill statistic might use]
