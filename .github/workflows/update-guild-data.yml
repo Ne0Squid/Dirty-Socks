@@ -26,12 +26,20 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+      - name: Fetch raid kills from Warcraft Logs
+        # A Warcraft Logs hiccup must never stop the guild data from being saved.
+        continue-on-error: true
+        run: node scripts/raid-kills.mjs
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add guild-data.json
           if [ -d characters ]; then git add characters; fi
+          git add js/raid-kills.js data/raid-kills.json
           if ! git diff --cached --quiet; then
             git commit -m "Update guild data"
             # GitHub itself sometimes rejects a push for a moment (e.g. "fatal error in commit_refs_rules"), so try a few times.

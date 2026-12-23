@@ -24,7 +24,7 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 
 | Job | When | What it does |
 |---|---|---|
-| **Update guild data** (`update-guild-data.yml`) | Every hour at :30, started by the Worker, plus GitHub's own hourly schedule as a backup | Reads the guild from Blizzard and writes `guild-data.json` and `characters/`. |
+| **Update guild data** (`update-guild-data.yml`) | Every hour at :30, started by the Worker, plus GitHub's own hourly schedule as a backup | Reads the guild from Blizzard and writes `guild-data.json` and `characters/`. Also reads the guild's Warcraft Logs reports (`scripts/raid-kills.mjs`) and writes each raid boss's first kill to `js/raid-kills.js`, which ticks bosses off on the home page and Hall of Fame. |
 | **Update raid loot** (`update-raid-loot.yml`) | 05:30 and 17:30 UTC, started by the Worker, plus GitHub's own schedule as a backup | `scripts/raid-loot.mjs` reads wowtbc.gg's raid loot tables and adds new items and Wowhead ids to `data/dungeon-loot.json`. It never removes items, and drops an id if Wowhead's name for it differs. |
 | **Update item stats** | Daily 09:17 | Refreshes `data/item-stats.json`. |
 | **Build news pages** | Nightly | Rebuilds `news/`. |
@@ -37,13 +37,13 @@ Status of the Worker's triggers: `https://dirty-socks-login.andrew15butt.workers
 
 ## Secrets (repo Settings, Secrets and variables, Actions)
 
-`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`, `SESSION_SECRET`, `DISCORD_WEBHOOK_URL`, `DISCORD_NEWS_WEBHOOK_URL`, `DISCORD_PATCH_WEBHOOK_URL`, `WEB_ADMIN_SUBS`, `GH_DISPATCH_TOKEN`. The Deploy login worker job copies them to Cloudflare, so after changing one, run that workflow (Actions tab) or push any change under `worker/`.
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`, `SESSION_SECRET`, `DISCORD_WEBHOOK_URL`, `DISCORD_NEWS_WEBHOOK_URL`, `DISCORD_PATCH_WEBHOOK_URL`, `WEB_ADMIN_SUBS`, `GH_DISPATCH_TOKEN`, `WCL_CLIENT_ID`, `WCL_CLIENT_SECRET` (a Warcraft Logs API client for raid kills; not needed by the Worker). The Deploy login worker job copies them to Cloudflare, so after changing one, run that workflow (Actions tab) or push any change under `worker/`.
 
 `GH_DISPATCH_TOKEN` is a fine-grained GitHub token (this repo only, Actions: read and write) that lets the Worker start the jobs above. It was created in December 2026 and **expires after at most a year**. When it does, `/api/guild-trigger` shows `401` under `lastRun`, and the jobs fall back to GitHub's unreliable schedule. To renew: GitHub, Settings, Developer settings, Fine-grained tokens, regenerate it, replace the secret, and run Deploy login worker.
 
 ## Hand edits
 
-- **Tick a raid boss as killed:** Blizzard doesn't send raid kill stats for this expansion yet, so `js/raids.js` has `DS_RAIDS.byHand`, for example `"Chillhowl": Date.parse("2026-12-12T12:00:00-05:00")`. The home page then shows "Cleared <date>" and the Hall of Fame lists the earliest one as the first kill. Remove an entry once Blizzard's data catches up if you want it to come from there.
+- **Tick a raid boss as killed:** kills come from Warcraft Logs by themselves once a raid is logged. For a kill that wasn't logged, `js/raids.js` has `DS_RAIDS.byHand`, for example `"Chillhowl": Date.parse("2026-12-12T12:00:00-05:00")`. The home page then shows "Cleared <date>" and the Hall of Fame lists the earliest one as the first kill. Remove an entry once Blizzard's data catches up if you want it to come from there.
 - **Raid roster pins:** `data/raid-roster.json`.
 - **Dungeon and raid loot:** `data/dungeon-loot.json`. The refresher only adds, so hand-added items stay.
 - **BiS lists:** `data/bis.json` (normally written by the refresh below).
