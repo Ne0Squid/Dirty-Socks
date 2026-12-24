@@ -583,7 +583,7 @@ async function patchFeedRun0(env) {
   return { sent };
 }
 
-// ---- BiS checklist: the gear a player has ticked off on the Pre-Raid BiS page. Private: only the owner can read or change it. ----
+// ---- BiS checklist: the gear a player has ticked off on the Best in Slot page. Private: only the owner can read or change it. ----
 // Stored per account as { specs: { "resto-druid": ["i:Head", "e:Head", "a:Head:Bad Hat", ...] } }. The worker does not need to know the lists (they live on the site),
 // it only keeps short, cleaned text keys and caps how many of them there can be.
 const BIS_SPECS_MAX = 40, BIS_TICKS_MAX = 150, BIS_KEY_LEN = 100, BIS_WRITES_PER_HOUR = 300;

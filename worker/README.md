@@ -103,7 +103,7 @@ file's entries once you place everyone from the sign-up page, otherwise a pinned
 If the feed cannot be reached the page simply shows the pinned names. Slot counts live in `LAYOUT` in `src/index.js` and in
 `RAIDS` in `raid-roster.html`; change both together if a raid size changes.
 
-## BiS checklist (private ticks on the Pre-Raid BiS page)
+## BiS checklist (private ticks on the Best in Slot page)
 When a player is logged in, every BiS item, enchant and alternative on /bis gets a tick box, with progress bars on top
 (BiS items, Enchants, and Slots covered by a BiS item or an alternative).
 - **Private.** Ticks are stored under the player's own login and `GET /api/bis` only ever returns the caller's own data. Officers and Web Admins cannot see them either.

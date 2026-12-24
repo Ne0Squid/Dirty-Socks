@@ -14,7 +14,7 @@ Source for **www.dirtysocks.net**, the guild site for *Dirty Socks* (Horde, WoW 
 | `news/` | Static news pages, rebuilt nightly by `scripts/build-news.mjs` (don't edit by hand). |
 | `images/` | Pictures used by the pages. |
 | `worker/` | The Cloudflare Worker (Battle.net login, sign-ups, news, BiS ticks). See `worker/README.md`. |
-| `scripts/` | Scripts the workflows run (guild data, item stats, raid loot, patch-notes feed, news page builder) and `wowhead-bis.mjs`, the Pre-Raid BiS refresher (see below). |
+| `scripts/` | Scripts the workflows run (guild data, item stats, raid loot, patch-notes feed, news page builder) and `wowhead-bis.mjs`, the Best in Slot refresher (see below). |
 | `tests/` | Tests for the news formatter, the news builder, the character data, the raid loot refresher and the BiS refresher. |
 | `.github/workflows/` | The scheduled and push-triggered jobs. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `google*.html` | Domain, crawler and search-console files. They must stay in the root. |
@@ -74,7 +74,7 @@ node scripts/raid-loot.mjs --check   # compare data/dungeon-loot.json with wowtb
 node scripts/wowhead-bis.mjs check     # is data/bis.json still well-formed?
 ```
 
-## Pre-Raid BiS refresh (`data/bis.json`)
+## Best in Slot refresh (`data/bis.json`)
 
 All 28 specs on `/bis` come from Wowhead's *WoW: Forever* BiS guides (`wowhead.com/forever/guide/classes/<class>/<spec>/bis-gear`; Feral uses `bis-gear-dps` and `bis-gear-tank`). `scripts/wowhead-bis.mjs` reads a guide, maps its per-slot tables (BiS, Great, Good, Option rows) onto the slots the page already has, and writes the same JSON shape the page expects, with exact item ids so the tooltips link to Wowhead.
 
