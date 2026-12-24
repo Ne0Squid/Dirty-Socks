@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raid BiS – Dirty Socks</title>
+<meta name="description" content="Raid best in slot gear lists for every class and spec in WoW Forever.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="images/favicon.png?v=2" type="image/png">
+<link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dirty Socks">
+<meta property="og:title" content="Raid BiS – Dirty Socks">
+<meta property="og:description" content="Raid best in slot gear lists for every class and spec in WoW Forever.">
+<meta property="og:url" content="https://www.dirtysocks.net/raid-bis">
+<link rel="canonical" href="https://www.dirtysocks.net/raid-bis">
+<meta property="og:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raid BiS – Dirty Socks">
+<meta name="twitter:description" content="Raid best in slot gear lists for every class and spec in WoW Forever.">
+<meta name="twitter:image" content="https://www.dirtysocks.net/images/og-image.jpg?v=3">
+<script src="js/faction.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3ead7;--surface:#fffaf0;--text:#2a2118;--muted:#6b5b45;--accent:#a3171b;--accent-text:#fffaf0;--line:#d9c9a5;--hero:#e8d9b5;--blue:#2f6fa8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d11;--surface:#10151c;--text:#ece6d8;--muted:#9a9484;--accent:#db433b;--accent-text:#0b0807;--line:#232732;--hero:#191011;--blue:#6aa9e0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+main.wrap{padding-top:34px}
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{padding:44px 0}
+h2{font-size:1.6rem;color:var(--accent);margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:9px 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:.9rem;border:0;cursor:pointer;font-family:inherit}
+#entries{display:grid;gap:14px;margin-top:18px}
+#more{margin:16px auto 0;display:block}
+footer{padding:0 max(20px,calc((100% - 1200px)/2));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 40px;padding:36px 0 30px}
+.fcol h3{font-family:Cinzel,Georgia,serif;font-size:.95rem;letter-spacing:.06em;color:var(--text);margin:0 0 12px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcol li a{color:var(--muted);font-weight:400;font-size:.92rem}.fcol li a:hover{color:var(--accent);text-decoration:none}
+.fbrandlink{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.25rem;letter-spacing:.03em}.fbrandlink:hover{text-decoration:none}
+.fbrandlink img{height:54px;width:auto;display:block}
+.ftag{margin:10px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data-faction="alliance"] .fbrandlink .fl-horde{display:none}
+.fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
+.fbase .tm{text-align:right}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
+</style>
+<style>
+.pick{display:flex;flex-direction:column;gap:12px}
+.cls{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#0b0807}
+.chip[aria-pressed="true"] i{background:#0b0807}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.spec .chip{font-weight:400;font-size:.85rem;padding:5px 12px}
+@media (min-width:960px){#classes{flex-wrap:nowrap;gap:6px}#classes .chip{padding:7px 11px;gap:6px;font-size:.88rem}}
+.head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin:26px 0 8px}
+.head h3{font-size:1.4rem}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.who .tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600}
+.bwrap{overflow-x:auto}
+table.bis{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
+.bis th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.bis td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+.bis tr:first-child td{border-top:0}
+.bis .slot{color:var(--muted);white-space:nowrap}
+.bis .item{font-weight:600}
+.bis .alt{color:var(--muted)}.bis .alt div+div{margin-top:4px}
+.note{margin-top:14px}
+/* consumables, under the gear list */
+.cons{margin-top:30px}
+.cons h3{font-size:1.25rem;margin-bottom:4px}
+.cons>.muted{margin:0 0 12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cg{padding:14px 16px}
+.cg h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.cg h4 b{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
+.cg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.cg li{font-size:.92rem;line-height:1.35}
+.cg li:first-child>a,.cg li:first-child>span[data-tip]{font-weight:600}
+.cg li .ce{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
+.cg li .best{display:inline-block;margin-left:6px;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:999px;padding:0 6px;vertical-align:2px}
+.upd{margin:-6px 0 18px;font-weight:600}.upd a{text-decoration:none}.upd a:hover{text-decoration:underline}.upd .muted{font-weight:400;margin-left:6px}
+/* ticking off gear (logged-in players) */
+:root{--ok:#2f9d5c}
+.ar{display:flex;gap:9px;align-items:flex-start}.ar+.ar{margin-top:5px}.ar>div{min-width:0}
+.tk{display:inline-flex;flex:none;padding-top:1px}
+.tk input{width:18px;height:18px;margin:0;accent-color:var(--ok);cursor:pointer}
+.tk input:disabled{cursor:default}.tk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eq{display:inline-block;margin-left:8px;font-size:.64rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:999px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.bis tr.got{background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.bis tr.part{background:color-mix(in srgb,#d9a441 8%,transparent)}
+.prog{margin:0 0 14px;display:grid;gap:14px}
+.pst-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 26px}
+.pst b{font-family:Cinzel,Georgia,serif;font-size:1.3rem}.pst span{display:block;color:var(--muted);font-size:.8rem}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:7px}.pbar i{display:block;height:100%;background:var(--ok);transition:width .25s}
+.pfoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.pfoot .muted{margin:0;flex:1 1 300px}
+.pstat{min-height:1.3em;font-size:.85rem;color:var(--muted)}.pstat.bad{color:var(--accent)}
+.ghostbtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}.ghostbtn:hover{border-color:var(--accent);color:var(--accent)}
+.ghostbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.askrow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}.askrow p{margin:0;flex:1 1 280px}
+@media (max-width:760px){
+  .bwrap{overflow:visible}
+  table.bis{min-width:0}.bis thead{display:none}
+  .bis tr{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 0;border-top:1px solid var(--line)}.bis tr:first-child{border-top:0}
+  .bis td{border:0;padding:0}
+  .bis td[data-l]:not(.item):not(.slot)::before{content:attr(data-l) ": ";color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+  .bis td:empty{display:none}
+  .bis tr.got,.bis tr.part{margin:0 -10px;padding:12px 10px}
+}
+</style>
+</head>
+<body>
+<nav></nav>
+<script src="js/nav.js"></script>
+
+<h1 class="sr">Dirty Socks</h1>
+
+<main class="wrap">
+<section>
+  <h2>Raid Best in Slot</h2>
+  <p class="muted" style="margin:-6px 0 18px">The best gear to chase from the raids, for every class and spec. Pick your class and spec to see the list.</p>
+  <div class="pick"><div class="cls" id="classes" role="group" aria-label="Class"></div><div class="cls spec" id="specs" role="group" aria-label="Spec"></div></div>
+  <div id="view" aria-live="polite"></div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand"><div class="fbrandlink"><img class="fl-horde" src="images/logo-horde-sm.png" alt="" width="52" height="54"><img class="fl-alliance" src="images/logo-alliance-sm.png" alt="" width="52" height="54"><span>Dirty Socks</span></div><p class="ftag">Socks ain’t clean</p></div>
+    <div class="fcol"><h3>Navigation</h3><ul><li><a href="/">Home</a></li><li><a href="/news">News</a></li><li><a href="/roster">Roster</a></li><li><a href="/raid-roster">Raid Roster</a></li><li><a href="/hall-of-fame">Hall of Fame</a></li></ul></div>
+    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Pre-Raid BiS</a></li><li><a href="/raid-bis">Raid BiS</a></li><li><a href="/bis-updates">BiS Updates</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
+    <div class="fcol"><h3>Links</h3><ul><li><a href="https://discord.gg/M8pxZVJV4t" target="_blank" rel="noopener">Discord</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
+</footer>
+
+<script src="js/auth-config.js"></script>
+<script src="js/tooltips.js?v=2"></script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS={Druid:"#ff7d0a",Hunter:"#abd473",Mage:"#3fc7eb",Paladin:"#f58cba",Priest:"#c8c8c8",Rogue:"#fff569",Shaman:"#0070de",Warlock:"#8788ee",Warrior:"#c79c6e"};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let DATA=[],GUILD=[],CONS=null,cur=null;
+const fullName=m=>m.surname&&m.name.length<=3?m.name+" "+m.surname:m.name;
+function pick(id,fromHash){
+  const s=DATA.find(x=>x.id===id)||DATA[0];cur=s;
+  if(!fromHash){try{history.replaceState(null,"","#"+s.id)}catch(_){}}
+  store.set("ds-raid-bis-last",s.id);
+  document.getElementById("classes").innerHTML=[...new Set(DATA.map(x=>x.cls))].map(c=>`<button type="button" class="chip" style="--c:${COLORS[c]}" aria-pressed="${c===s.cls}" data-cls="${c}"><i></i>${c}</button>`).join("");
+  document.getElementById("specs").innerHTML=DATA.filter(x=>x.cls===s.cls).map(x=>`<button type="button" class="chip" style="--c:${COLORS[x.cls]}" aria-pressed="${x.id===s.id}" data-id="${x.id}"><i></i>${esc(x.label)}</button>`).join("");
+  draw(s);
+}
+// ---- Ticking off gear: only for logged-in players. Ticks are saved to their login (private); gear their characters are wearing is ticked automatically. ----
+const API=((location.hostname==="localhost"&&new URLSearchParams(location.search).get("api"))||window.DS_API||"").replace(/\/+$/,"");
+const tok=()=>{try{return localStorage.getItem("ds-session")}catch(_){return null}};
+const ticks={state:"out",specs:{},eq:{},stat:"",bad:false,confirm:false};   // eq: class -> Map(item name -> the character wearing it)
+const slugOf=m=>(m.name+"-"+(m.surname||"")).toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-");
+const norm=n=>String(n).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+// "A / B", "A (where it drops)", "A (Horde: B)": every item name a line could mean
+const itemNames=str=>{const out=[];String(str).split(" / ").forEach(p=>{p.replace(/\([^)]*\)/g,"|").split(/\||\s(?:and|or)\s/).forEach(x=>{if(x.trim())out.push(x)});const h=p.match(/\(Horde: ([^)]+)\)/);if(h)out.push(h[1])});return out.map(norm).filter(Boolean)};
+const altName=a=>String(a).split(/ \/ | \(/)[0].trim();
+// A tick belongs to the item itself, not just the slot, so when the list changes an item a tick for the old one no longer counts.
+const tk=n=>norm(n||"").slice(0,48);
+const kI=it=>"i:"+it.slot+":"+tk(it.item),kE=it=>"e:"+it.slot+":"+tk(it.enchant),kA=(it,a)=>"a:"+it.slot+":"+altName(a);
+const validKeys=s=>{const v=new Set();s.items.forEach(x=>{v.add(kI(x));if(x.enchant)v.add(kE(x));x.alts.forEach(a=>v.add(kA(x,a)))});return v};
+const worn=(s,str)=>{const m=ticks.eq[s.cls];if(!m)return "";for(const n of itemNames(str)){if(m.has(n))return m.get(n)}return ""};
+const haveOf=s=>new Set(ticks.state==="in"?ticks.specs[s.id]||[]:[]);
+function calc(s){
+  const have=haveOf(s);let it=0,en=0,enT=0,cov=0;
+  s.items.forEach(x=>{
+    const got=have.has(kI(x))||!!worn(s,x.item);if(got)it++;
+    if(s.enchants&&x.enchant){enT++;if(have.has(kE(x)))en++}
+    if(got||x.alts.some(a=>have.has(kA(x,a))||worn(s,a)))cov++;
+  });
+  return{it,total:s.items.length,en,enT,cov};
+}
+const box=(key,on,auto,label)=>`<span class="tk"><input type="checkbox" data-k="${esc(key)}"${on||auto?" checked":""}${auto?" disabled":""} aria-label="${esc(label)}"></span>`;
+const eqTag=who=>who?`<span class="eq" title="Worn by ${esc(who)} right now (from the Armory, updated about every hour)">Equipped</span>`:"";
+function progHtml(s){
+  const c=calc(s),pc=n=>Math.round(100*n/Math.max(1,c.total));
+  const st=(big,label,n,t)=>`<div class="pst"><b>${big}</b><span>${label}</span><div class="pbar"><i style="width:${Math.round(100*n/Math.max(1,t))}%"></i></div></div>`;
+  const ok=validKeys(s),cleared=(ticks.specs[s.id]||[]).filter(k=>ok.has(k)).length;
+  return `<div class="pst-row">${st(`${c.it} / ${c.total}`,"BiS items",c.it,c.total)}${c.enT?st(`${c.en} / ${c.enT}`,"Enchants",c.en,c.enT):""}${st(`${c.cov} / ${c.total}`,"Slots covered (BiS or an alternative)",c.cov,c.total)}</div>
+  <div class="pfoot"><p class="muted">Tick what you already have, bank and bags included. ${ticks.eq[s.cls]?`Gear your ${esc(s.cls)} is wearing is ticked for you.`:""} Your ticks are private and follow you to any device.</p>
+  ${ticks.confirm?`<span class="askrow"><span>Clear your ${cleared} tick${cleared==1?"":"s"} on this list?</span><button type="button" class="ghostbtn" data-clear="yes">Yes, clear</button><button type="button" class="ghostbtn" data-clear="no">Keep them</button></span>`:cleared?`<button type="button" class="ghostbtn" data-clear="ask">Clear my ticks</button>`:""}</div>
+  <div class="pstat${ticks.bad?" bad":""}" role="status">${esc(ticks.stat)}</div>`;
+}
+function paint(s){   // refresh the progress card and the row colors without redrawing the table
+  const p=document.getElementById("prog");if(!p||ticks.state!=="in")return;
+  p.innerHTML=progHtml(s);
+  const have=haveOf(s);
+  document.querySelectorAll("#view tr[data-slot]").forEach(tr=>{
+    const it=s.items.find(x=>x.slot===tr.dataset.slot);if(!it)return;
+    const got=have.has(kI(it))||!!worn(s,it.item),part=!got&&it.alts.some(a=>have.has(kA(it,a))||worn(s,a));
+    tr.classList.toggle("got",got);tr.classList.toggle("part",part);
+  });
+}
+function draw(s){
+  const members=GUILD.filter(m=>m.cls===s.cls&&m.spec&&s.specs.some(n=>m.spec.toLowerCase().includes(n.toLowerCase())));
+  const on=ticks.state==="in",have=haveOf(s);
+  const top=on?`<div class="card prog" id="prog"></div>`:false?`<div class="card prog"><div class="askrow"><p class="muted">Log in with Battle.net to tick off the gear you already have. Your ticks are private, saved to your login, and follow you to any device.</p><button type="button" class="btn" data-login>Log in</button></div></div>`:"";
+  const row=it=>{
+    const w=on?worn(s,it.item):"",gotI=have.has(kI(it))||!!w,part=on&&!gotI&&it.alts.some(a=>have.has(kA(it,a))||worn(s,a));
+    const item=on?`<div class="ar">${box(kI(it),have.has(kI(it)),!!w,"I have "+it.item)}<div>${DSTips.line(it.item,it.id)}${eqTag(w)}</div></div>`:DSTips.line(it.item,it.id);
+    const ench=!s.enchants?"":`<td data-l="Enchant">${on&&it.enchant?`<div class="ar">${box(kE(it),have.has(kE(it)),false,"I have the enchant on my "+it.slot)}<div>${DSTips.enchant(it.enchant,it.enchantRef)}</div></div>`:DSTips.enchant(it.enchant,it.enchantRef)}</td>`;
+    const alts=it.alts.map(a=>{const aw=on?worn(s,a):"";return on?`<div class="ar">${box(kA(it,a),have.has(kA(it,a)),!!aw,"I am using "+altName(a)+" for "+it.slot)}<div>${DSTips.line(a,(it.altIds||{})[a])}${eqTag(aw)}</div></div>`:`<div>${DSTips.line(a,(it.altIds||{})[a])}</div>`}).join("");
+    return `<tr data-slot="${esc(it.slot)}"${gotI?' class="got"':part?' class="part"':""}><td class="slot" data-l="Slot">${esc(it.slot)}</td><td class="item" data-l="BiS">${item}</td><td data-l="From">${esc(it.where||"")}</td>${ench}<td class="alt" data-l="Alternatives">${alts}</td></tr>`;
+  };
+  document.getElementById("view").innerHTML=`<div class="head"><h3 style="color:${COLORS[s.cls]}">${esc(s.label)} ${s.cls}</h3></div>
+  ${members.length?`<div class="who"><span class="muted">In the guild:</span>${members.map(m=>`<span class="tag" style="color:${COLORS[m.cls]};border-color:${COLORS[m.cls]}55">${esc(fullName(m))}</span>`).join("")}</div>`:""}
+  ${top}<div class="card bwrap"><table class="bis"><thead><tr><th>Slot</th><th>BiS item</th><th>Where to get it</th>${s.enchants?"<th>Enchant</th>":""}<th>Alternatives</th></tr></thead><tbody>
+  ${s.items.map(row).join("")}
+  </tbody></table></div>
+  ${consHtml(s)}`;
+  if(on)paint(s);
+}
+// Consumables for the spec (data/consumables.json): one box per group, best pick first.
+const CCOL={K:"#c06bff",E:"#4a9bff",W:"#9aa0b4",F:"#d9a441",P:"#db433b",O:"#2f9d5c"};
+function consHtml(s){
+  const c=CONS&&CONS.specs[s.id];if(!c)return "";
+  const boxes=CONS.groups.filter(g=>(c[g.key]||[]).length).map(g=>`<div class="card cg" style="--cc:${CCOL[g.key]||"var(--muted)"}"><h4><b></b>${esc(g.label)}</h4><ul>${c[g.key].map((id,i)=>{const it=CONS.items[id]||[String(id),""];return `<li>${DSTips.span(it[0],id)}${i===0&&c[g.key].length>1&&(g.key==="K"||g.key==="F")?'<span class="best">Best</span>':""}${it[1]?`<span class="ce">${esc(it[1])}</span>`:""}</li>`}).join("")}</ul></div>`).join("");
+  return `<section class="cons" aria-label="Consumables"><h3>Consumables</h3><p class="muted">What to bring to a raid as a ${esc(s.label)} ${esc(s.cls)}. Elixirs, food and the weapon buff stack with each other; potions share one cooldown.</p><div class="cgrid">${boxes}</div></section>`;
+}
+// saving: a short pause after the last tick, then the whole list for that spec goes to the login service
+const timers={};
+const setStat=(t,bad)=>{ticks.stat=t;ticks.bad=!!bad;const e=document.querySelector("#prog .pstat");if(e){e.textContent=t;e.classList.toggle("bad",!!bad)}};
+function queueSave(id){clearTimeout(timers[id]);setStat("Saving…");timers[id]=setTimeout(()=>save(id),500)}
+async function save(id,keep){
+  clearTimeout(timers[id]);delete timers[id];
+  try{
+    const r=await fetch(API+"/api/bis",{method:"PUT",keepalive:!!keep,headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({spec:id,have:ticks.specs[id]||[]})});
+    if(r.status===401){ticks.state="out";if(cur)draw(cur);return}
+    if(!r.ok){setStat((await r.json().catch(()=>({}))).error||"Could not save that. Try again.",true);return}
+    if(!timers[id])setStat("Saved ✓");
+  }catch(_){setStat("Could not save. Check your connection and tick it again.",true)}
+}
+addEventListener("pagehide",()=>Object.keys(timers).forEach(id=>save(id,true)));
+function loadTicks(){
+  return Promise.resolve();   // Raid BiS has no tick-off list (Pre-Raid BiS ticks are saved per spec and would clash)
+  const t=tok();
+  if(!t||!API){ticks.state="out";return Promise.resolve()}
+  const head={Authorization:"Bearer "+t};
+  return Promise.all([fetch(API+"/api/bis",{headers:head}),fetch(API+"/api/me",{headers:head})]).then(async([b,m])=>{
+    if(!b.ok)throw 0;
+    ticks.specs=(await b.json()).specs||{};ticks.state="in";
+    const chars=m.ok?((await m.json()).characters||[]):[];
+    // gear they are wearing: the character pages the site already keeps for guild members (refreshed hourly)
+    const mine=GUILD.filter(g=>g.level>=10&&chars.some(c=>slugOf(c)===slugOf(g)));
+    await Promise.all(mine.map(g=>fetch("characters/"+slugOf(g)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+      if(!j||!Array.isArray(j.equipment))return;
+      const map=ticks.eq[g.cls]||(ticks.eq[g.cls]=new Map());
+      j.equipment.forEach(e=>{if(e&&e.name&&!map.has(norm(e.name)))map.set(norm(e.name),fullName(g))});
+    })));
+  }).catch(()=>{ticks.state="out"});
+}
+addEventListener("ds-session-end",()=>{ticks.state="out";ticks.specs={};ticks.eq={};if(cur)draw(cur)});
+document.getElementById("view").addEventListener("change",e=>{
+  const c=e.target.closest&&e.target.closest("input[data-k]");if(!c||ticks.state!=="in"||c.disabled||!cur)return;
+  const ok=validKeys(cur),set=new Set((ticks.specs[cur.id]||[]).filter(k=>ok.has(k)));c.checked?set.add(c.dataset.k):set.delete(c.dataset.k);   // ticks for items the list no longer has are dropped here
+  ticks.specs[cur.id]=[...set];ticks.confirm=false;paint(cur);queueSave(cur.id);
+});
+document.getElementById("view").addEventListener("click",e=>{
+  if(e.target.closest("[data-login]")){const b=document.querySelector(".acct-btn[data-a=login]");if(b)b.click();return}
+  const k=e.target.closest("[data-clear]");if(!k||!cur)return;
+  const v=k.dataset.clear;
+  if(v==="ask"){ticks.confirm=true;paint(cur)}
+  else if(v==="no"){ticks.confirm=false;paint(cur)}
+  else{ticks.confirm=false;ticks.specs[cur.id]=[];paint(cur);draw(cur);queueSave(cur.id)}
+});
+document.getElementById("classes").addEventListener("click",e=>{const b=e.target.closest("[data-cls]");if(!b)return;const first=DATA.find(x=>x.cls===b.dataset.cls);pick(first.id)});
+document.getElementById("specs").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(DATA.some(x=>x.id===id))pick(id,true)});
+Promise.all([fetch("data/raid-bis.json",{cache:"no-cache"}).then(r=>r.json()),fetch("guild-data.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([b,g])=>{
+  DATA=b.specs;GUILD=(g.roster||[]);
+  const h=location.hash.slice(1),last=store.get("ds-raid-bis-last");
+  pick(DATA.some(x=>x.id===h)?h:DATA.some(x=>x.id===last)?last:"resto-druid",true);
+  DSTips.ready(()=>{if(cur)draw(cur)});
+  fetch("data/consumables.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.specs){CONS=j;if(cur)draw(cur)}}).catch(()=>{});
+  return loadTicks().then(()=>{if(cur)draw(cur)});
+}).catch(()=>{document.getElementById("view").innerHTML='<p class="muted">Could not load the gear lists. Try refreshing the page.</p>'});
+</script>
+</body>
+</html>
