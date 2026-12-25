@@ -104,3 +104,7 @@ Things to know:
 - The tracker list has no post text, so the page loads the newest five posts' text straight away and the rest when opened.
 - `scripts/blue-posts.mjs` turns posts into entries: keeps hotfix / patch-notes / known-issues topics, takes the day from the bold date line each post opens with (the topic is renamed daily, so its title is no guide), counts changes per section, and cleans the HTML (`safeHtml`: formatting tags only, no attributes, https links only). `markClasses` tags each class's block so `css/blue-notes.css` can colour it; the class buttons filter the notes.
 - If nothing has ever been saved and Blizzard's forum can't be reached, the page says the notes couldn't be loaded and links to the forum.
+
+## Beta redesign (`beta/`)
+
+`https://www.dirtysocks.net/beta/` is a preview of the redesign. It reads the same live data as the real site (`guild-data.json`, `characters/`, `data/`, `js/raids.js` and the login service's public lists). Its sign-up and officer pages are a demo and save nothing. Portraits in `beta/img/` are a snapshot from December 24, 2026. It is hidden from search engines (`noindex`). Deleting the folder removes the beta and affects nothing else.
