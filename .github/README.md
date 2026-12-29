@@ -111,5 +111,5 @@ Things to know:
 
 ## Officer desk and winter theme
 
-- `officers.html` + `js/officers.js` is the officer desk at `/officers`: approve or decline sign-ups, place players, add or remove guild members. It uses the same login and `/api/signup` calls as the sign-up page, and the Worker checks officer access (`OFFICER_SUBS`) on every call. It is the first live page in the `/beta/` design.
+- `officers.html` + `js/officers.js` is the officer desk at `/officers`: approve or decline sign-ups, place players, add or remove guild members. It uses the same login and `/api/signup` calls as the sign-up page, and the Worker checks officer access (`OFFICER_SUBS`) on every call. It is styled like the other live pages.
 - The Winter Veil theme (`css/christmas.css`, `js/christmas.js`) is switched off in `js/nav.js`: set `ON=true` there to bring it back for Dec 21 to Jan 3. `?xmas=1` on any page still previews it.
