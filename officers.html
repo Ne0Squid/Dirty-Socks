@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Officer Desk – Dirty Socks</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0607">
+<link rel="icon" href="images/favicon.png?v=2" type="image/png">
+<link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<script src="js/faction.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* The officer desk uses the redesign from /beta/. The shared menu and footer pick up the same colours through the usual names (--surface, --line, ...). */
+:root{color-scheme:dark;--bg:#120b0c;--up:#1b1213;--hi:#271a1b;--line:#3a282a;--text:#f6f1f0;--muted:#b7a7a5;--surface:#0b0607;--btn:#d01f25;--btnh:#e3262b;--bar:#e3262b;--dp:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html:root[data-theme="dark"]{--accent:#ff6b66;--accent-text:#14090a}
+html:root[data-theme="dark"][data-faction="alliance"]{--bg:#081022;--up:#0f1a31;--hi:#182643;--line:#273859;--text:#f0f4fb;--muted:#a3b1cb;--surface:#040916;--btn:#1f62d8;--btnh:#2f7bff;--bar:#2f7bff;--accent:#7fb0ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.w{padding-inline:max(20px,calc((100% - 1240px)/2))}
+.splash{position:relative;isolation:isolate;background:var(--surface) url(images/dungeon-tiles/blackrock-depths.webp) center 38%/cover;padding-block:clamp(84px,9vw,128px) 26px}
+.splash::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent),transparent 85%),linear-gradient(transparent,var(--bg))}
+h1,h2,h3{margin:0;text-wrap:balance}main h1,main h2,main h3{font-family:var(--dp);font-weight:800;text-transform:uppercase;line-height:.98}
+h1{font-size:clamp(40px,5vw,64px)}main h2{font-size:clamp(30px,3.2vw,40px)}main h3{font-size:25px}.splash p{margin:8px 0 0;font-size:18px;max-width:60ch}
+main p{margin:0}.dim{color:var(--muted)}.sm{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#desk{padding-block:18px 60px;min-height:46vh}#desk a{color:var(--accent)}
+#desk button,#desk select{font:inherit;color:inherit;cursor:pointer}#desk :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:7px;border:1px solid var(--btn);background:var(--btn);color:#fff!important;font-weight:700!important;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn.g{background:none;border-color:var(--line);color:var(--text)!important}.btn.g:hover{background:var(--hi)}.btn:disabled{opacity:.55;cursor:default}
+#desk select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--up);font-size:16px;max-width:100%}#desk select.need{border-color:#ffc23d}
+.panel{background:var(--up);border:1px solid var(--line);border-radius:10px}.note{padding:14px 18px;margin-bottom:18px;border-color:var(--bar)}
+.ask{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:18px 20px;border-color:var(--bar)}.ask+.ask{margin-top:10px}.ask p{margin-top:5px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:30px}.tabs button{flex:none;min-height:46px;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}.tabs button:hover{color:var(--text)}.tabs button[aria-pressed=true]{color:var(--text);border-color:var(--bar)}
+.fill{display:flex;flex-wrap:wrap;gap:8px 30px;margin:18px 0}.fill b{font:800 28px/1 var(--dp);margin-right:7px}
+.tb{padding:6px 20px}table{border-collapse:collapse;width:100%}th{text-align:left;color:var(--muted);font-size:14px;font-weight:500}td,th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}td:last-child{text-align:right;padding-right:0}td a{color:var(--text)!important;font-weight:700;text-decoration:none}td a:hover{text-decoration:underline}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{border:0;padding:4px 0 4px 6em;display:flow-root}td::before{content:attr(data-l);float:left;margin-left:-6em;color:var(--muted)}td:last-child{text-align:left}td:empty{display:none}.ask .row{width:100%}}
+footer{padding:0 max(20px,calc((100% - 1200px)/2));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 40px;padding:36px 0 30px}
+.fcol h3{font-family:Cinzel,Georgia,serif;font-size:.95rem;letter-spacing:.06em;color:var(--text);margin:0 0 12px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcol li a{color:var(--muted);font-weight:400;font-size:.92rem}.fcol li a:hover{color:var(--accent);text-decoration:none}
+.fbrandlink{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-family:Cinzel,Georgia,serif;font-weight:800;font-size:1.25rem;letter-spacing:.03em}.fbrandlink:hover{text-decoration:none}
+.fbrandlink img{height:54px;width:auto;display:block}
+.ftag{margin:10px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+html:root:not([data-faction="alliance"]) .fbrandlink .fl-alliance,html:root[data-faction="alliance"] .fbrandlink .fl-horde{display:none}
+.fbase{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px 0 24px;border-top:1px solid var(--line)}
+.fbase .tm{text-align:right}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;padding:28px 0 22px}.fbrand{grid-column:1/-1}.fbase{justify-content:center;text-align:center}.fbase .tm{text-align:center}}
+</style>
+</head>
+<body>
+<nav></nav>
+<script src="js/nav.js"></script>
+<main>
+<section class="splash w"><h1>Officer desk</h1><p>Approve sign-ups, place players and add anyone from the guild.</p></section>
+<section class="w" id="desk" aria-live="polite"><p class="dim">Loading the desk…</p></section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand"><div class="fbrandlink"><img class="fl-horde" src="images/logo-horde-sm.png" alt="" width="52" height="54"><img class="fl-alliance" src="images/logo-alliance-sm.png" alt="" width="52" height="54"><span>Dirty Socks</span></div><p class="ftag">Socks ain’t clean</p></div>
+    <div class="fcol"><h3>Navigation</h3><ul><li><a href="/">Home</a></li><li><a href="/news">News</a></li><li><a href="/roster">Roster</a></li><li><a href="/raid-roster">Raid Roster</a></li><li><a href="/hall-of-fame">Hall of Fame</a></li></ul></div>
+    <div class="fcol"><h3>Tools</h3><ul><li><a href="/bis">Best in Slot</a></li><li><a href="/bis-updates">BiS Updates</a></li><li><a href="/dungeon-loot">Dungeon Loot</a></li><li><a href="/patch-notes">Patch Notes</a></li></ul></div>
+    <div class="fcol"><h3>Links</h3><ul><li><a href="https://discord.gg/M8pxZVJV4t" target="_blank" rel="noopener">Discord</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr"></span> <a href="/">Dirty Socks</a></span><span class="tm">World of Warcraft® is a registered trademark of Blizzard Entertainment, Inc.</span></div>
+</footer>
+<script src="js/auth-config.js"></script>
+<script src="js/officers.js?v=1"></script>
+</body>
+</html>

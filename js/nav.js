@@ -124,6 +124,7 @@
         +'<div class="acct-menu" role="menu"><div class="acct-who">Signed in as<b>'+esc(bt||"your Battle.net account")+'</b>'+(c.officer?'<span>Officer</span>':'')+'</div>'
         +(ch?'<a href="/character?c='+encodeURIComponent(String(ch.n).toLowerCase().replace(/['’]/g,"").replace(/\s+/g,"-"))+(location.hostname==="localhost"&&Q.get("api")?"&api="+encodeURIComponent(Q.get("api")):"")+'" role="menuitem">My character</a>':'')
         +'<a href="/signup" role="menuitem">Raid sign-up</a>'
+        +(c.officer?'<a href="/officers'+(location.hostname==="localhost"&&Q.get("api")?"?api="+encodeURIComponent(Q.get("api")):"")+'" role="menuitem">Officer desk</a>':'')
         +(c.wa?'<a href="/post-news'+(location.hostname==="localhost"&&Q.get("api")?"?api="+encodeURIComponent(Q.get("api")):"")+'" role="menuitem">Post news</a>':'')   // only people who may post ever get this link
         +'<button type="button" role="menuitem" data-a="out">Sign out</button></div>';
     }
@@ -172,10 +173,10 @@
   if(window.DS_API!==undefined||(location.hostname==="localhost"&&Q.get("api")))start();
   else{var cfg=document.createElement("script");cfg.src=new URL("auth-config.js",base).href;cfg.onload=cfg.onerror=start;document.head.appendChild(cfg)}
 })();
-// Seasonal theme: Winter Veil / Christmas. Auto-on Dec 21 - Jan 3; ?xmas=1 forces it, ?xmas=off hides it.
+// Seasonal theme: Winter Veil / Christmas. Switched off. Set ON to true to bring it back for Dec 21 - Jan 3; ?xmas=1 on any page still previews it.
 (function(){
-  var q=location.search,n=new Date(),m=n.getMonth(),dd=n.getDate();
-  var season=(m===11&&dd>=21)||(m===0&&dd<=3);
+  var ON=false,q=location.search,n=new Date(),m=n.getMonth(),dd=n.getDate();
+  var season=ON&&((m===11&&dd>=21)||(m===0&&dd<=3));
   if(/xmas=off/.test(q)||!(season||/xmas=1/.test(q)))return;
   var l=document.createElement("link");l.rel="stylesheet";l.href="css/christmas.css";document.head.appendChild(l);
   var j=document.createElement("script");j.src="js/christmas.js";document.body.appendChild(j);

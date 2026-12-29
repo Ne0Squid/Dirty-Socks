@@ -108,3 +108,8 @@ Things to know:
 ## Beta redesign (`beta/`)
 
 `https://www.dirtysocks.net/beta/` is a preview of the redesign. It reads the same live data as the real site (`guild-data.json`, `characters/`, `data/`, `js/raids.js` and the login service's public lists). Its sign-up and officer pages are a demo and save nothing. Portraits in `beta/img/` are a snapshot from December 24, 2026. It is hidden from search engines (`noindex`). Deleting the folder removes the beta and affects nothing else.
+
+## Officer desk and winter theme
+
+- `officers.html` + `js/officers.js` is the officer desk at `/officers`: approve or decline sign-ups, place players, add or remove guild members. It uses the same login and `/api/signup` calls as the sign-up page, and the Worker checks officer access (`OFFICER_SUBS`) on every call. It is the first live page in the `/beta/` design.
+- The Winter Veil theme (`css/christmas.css`, `js/christmas.js`) is switched off in `js/nav.js`: set `ON=true` there to bring it back for Dec 21 to Jan 3. `?xmas=1` on any page still previews it.
