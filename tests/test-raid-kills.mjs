@@ -12,11 +12,11 @@ ok(matchBoss(idx, "Bandalar, Summit Guardian")?.name === "Bandalar", "a title af
 ok(matchBoss(idx, "Del'lynar Songwood")?.name === "Del’lynar Songwood", "straight and curly apostrophes match");
 ok(matchBoss(idx, "Ravus")?.name === "Ravus and Darlissa", "another name for the same encounter matches");
 ok(matchBoss(idx, "Onyxia")?.name === "Onyxia", "Onyxia matches");
-ok(matchBoss(idx, "Umbrinoth") === null && matchBoss(idx, "Bandit") === null, "unknown or short names do not match by accident");
+ok(matchBoss(idx, "Mystery Boss") === null && matchBoss(idx, "Bandit") === null, "unknown or short names do not match by accident");
 
 const open = raids.open.getTime(), day = 86400000;
 const reports = [
-  { code: "AAA", startTime: open + 3 * day, fights: [{ name: "Deepscar Matriarch", kill: true, startTime: 600000 }, { name: "Khalith the Dreadspinner", kill: false, startTime: 900000 }, { name: "Umbrinoth", kill: true, startTime: 1 }] },
+  { code: "AAA", startTime: open + 3 * day, fights: [{ name: "Deepscar Matriarch", kill: true, startTime: 600000 }, { name: "Khalith the Dreadspinner", kill: false, startTime: 900000 }, { name: "Mystery Boss", kill: true, startTime: 1 }] },
   { code: "BBB", startTime: open + 2 * day, fights: [{ name: "Chillhowl", kill: true, startTime: 1000 }, { name: "Bandalar, Summit Guardian", kill: true, startTime: 2000 }] },
   { code: "OLD", startTime: open - 30 * day, fights: [{ name: "Onyxia", kill: true, startTime: 0 }] },
 ];
@@ -25,7 +25,7 @@ ok(kills.Chillhowl?.at === open + 2 * day + 1000 && kills.Chillhowl.report === "
 ok(!kills["Khalith the Dreadspinner"], "wipes are not kills");
 ok(kills.Bandalar?.raid === "Hyjal Summit", "records which raid the boss is in");
 ok(!kills.Onyxia, "kills from before the raids opened are ignored");
-ok(unknown.length === 1 && unknown[0] === "Umbrinoth", "kills we cannot place are listed so they can be added to the boss list");
+ok(unknown.length === 1 && unknown[0] === "Mystery Boss", "kills we cannot place are listed so they can be added to the boss list");
 
 // the generated file merges into DS_RAIDS.byHand, replacing a hand-ticked date
 const box = { window: { DS_RAIDS: { byHand: { Chillhowl: 5, "Elder Tangleclaw": 7 } } } };
